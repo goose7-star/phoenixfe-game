@@ -7,7 +7,7 @@ const WEAP={
   sword:{tn:'Sabie',names:['Sabie scurtă','Spadă','Sabie de cavaler'],aps:1.5,range:46,arc:1.8,dmgF:1},
   axe:{tn:'Topor',names:['Topor','Secure de luptă','Bardă grea'],aps:1.0,range:52,arc:2.2,dmgF:1.45},
   bow:{tn:'Arc',names:['Arc scurt','Arc compus','Arc lung de tisă'],aps:1.55,range:0,arc:0,dmgF:.85},
-  staff:{tn:'Toiag',names:['Toiag de stejar','Baston runic','Toiag de cristal'],aps:1.3,range:0,arc:0,dmgF:.8}
+  staff:{tn:'Toiag',names:['Toiag de stejar','Baston ferecat','Toiag de sare'],aps:1.3,range:0,arc:0,dmgF:.8}
 };
 const ARM={
   helm:{tn:'Coif',names:['Coif','Coif cu nazal','Coif cu coarne'],ar:5},
@@ -46,9 +46,9 @@ const LEG=[
   {slot:'helm',n:'Coroana Jarului',powers:[P('fbRadius',60,'Exploziile Sferei de foc sunt cu 60% mai mari.')]}
 ];
 const SETS=[
- {id:'jar',r:0,nt:3,n:'Jarul Pustnicului',color:'#ff6a2a',lore:'Un sihastru a ars în cripte, dar flacăra lui n-a murit.',
-  pieces:{weapon:{wtype:'staff',n:'Toiagul Pustnicului',stats:{dmgPct:18,fire:15,maxMp:30}},helm:{n:'Gluga de Cenușă',stats:{maxHp:40,fire:10,mpRegen:1.5}},
-   armor:{n:'Rasa Pârjolită',stats:{maxHp:70,armor:12,fire:8}},gloves:{n:'Mănușile Scânteii',stats:{aps:6,fire:10}},amulet:{n:'Talismanul de Jar',stats:{cdr:6,fire:12,maxMp:20}}},
+ {id:'jar',r:0,nt:3,n:'Jarul Pustnicului',color:'#ff6a2a',lore:'Un sihastru a ars în ocne, dar flacăra lui n-a murit.',
+  pieces:{weapon:{wtype:'staff',n:'Lampa Pustnicului',stats:{dmgPct:18,fire:15,maxMp:30}},helm:{n:'Coiful de Cenușă',stats:{maxHp:40,fire:10,mpRegen:1.5}},
+   armor:{n:'Zalele Pârjolite',stats:{maxHp:70,armor:12,fire:8}},gloves:{n:'Mănușile Scânteii',stats:{aps:6,fire:10}},amulet:{n:'Talismanul de Jar',stats:{cdr:6,fire:12,maxMp:20}}},
   bonuses:{2:{stats:{fire:20}},3:{powers:[P('procFireball',15,'15% șansă ca atacul de bază să arunce o Sferă de foc gratuită.')]},
    5:{powers:[P('fbSplit',3,'Sfera de foc se desparte în 3 proiectile.'),P('fbRadius',40,'Raza exploziei de foc crește cu 40%.')]}},
   awaken:{stats:{fire:50,cdr:10},powers:[P('procFireball',15,'Șansa de Sferă de foc gratuită crește la 30%.')]}},
@@ -71,7 +71,7 @@ const SETS=[
    5:{stats:{critDmg:60},powers:[P('bossDmg',35,'+35% daune împotriva boșilor.'),P('stunChance',10,'10% șansă să amețești ținta la lovire.')]}},
   awaken:{powers:[P('execute',40,'Execuția: +100% daune sub 40% viață.',40)]}},
  {id:'sange',r:4,nt:11,n:'Răsuflarea Roșie',color:'#d0103a',lore:'Fiecare picătură vărsată se întoarce acasă.',
-  pieces:{weapon:{wtype:'axe',n:'Securea Roșie',stats:{dmgPct:28,lifeHit:25}},helm:{n:'Coroana Însetată',stats:{maxHp:300,lifeHit:15}},
+  pieces:{weapon:{wtype:'axe',n:'Securea Roșie',stats:{dmgPct:28,lifeHit:25}},helm:{n:'Coroana Lacomă',stats:{maxHp:300,lifeHit:15}},
    armor:{n:'Mantia Purpurie',stats:{maxHp:450,armorPct:12,hpRegen:15}},gloves:{n:'Strânsoarea Sângerie',stats:{aps:10,dmgPct:10}},amulet:{n:'Pecetea Răsuflării',stats:{maxHp:250,critDmg:30,cdr:8}}},
   bonuses:{2:{stats:{maxHp:600,aps:10}},3:{powers:[P('lifesteal',6,'Furi 6% din daunele provocate ca viață.'),P('cleave360',1,'Atacurile corp la corp lovesc în cerc complet.')]},
    5:{powers:[P('whirlDmg',60,'Lovitura circulară: +60% daune.'),P('whirlRadius',35,'Raza Loviturii circulare crește cu 35%.'),P('thorns',25,'Reflectă 25% din daunele primite corp la corp.')]}},
@@ -147,7 +147,7 @@ const EN={
   caster:{n:'Descântătoare',hpM:.9,dmgM:1.2,sp:58,r:11,ai:'ranged',cd:2.4,ps:150,homing:true}
 };
 const BOSSES={
-  bone:{n:'Gardianul Osos',title:'Paznicul criptelor',sp:48,r:26},
+  bone:{n:'Străjerul de Oase',title:'Paznicul ocnelor',sp:48,r:26},
   witch:{n:'Vrăjitoarea Cenușie',title:'Cea care țese spirale',sp:75,r:20},
   ice:{n:'Colosul de Gheață',title:'Inima înghețată',sp:44,r:30}
 };

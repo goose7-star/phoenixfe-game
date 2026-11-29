@@ -125,7 +125,7 @@ function showTitle(){
     const g=G();
     els.titleIn.innerHTML=`<div class="tag">${esc(GAME_TAG)}</div>
     <h1>${esc(GAME_TITLE).replace(' lui ','<span>lui ')}${GAME_TITLE.includes(' lui ')?'</span>':''}</h1>
-    <p class="blurb">Coboară sub muntele lui Morvan cu ultima flacără a Phoenixului. Eroul luptă singur; tu alegi drumul, armura și momentul renașterii.</p>
+    <p class="blurb">Coboară sub muntele lui Morvan cu ultima flacără a Phoenixului. Felinarul te poartă singur la luptă; tu alegi drumul, armura și momentul renașterii.</p>
     <div class="divider"></div>
     <ul class="title-menu">
       ${has?`<li><button class="first" data-act="continue">Continuă<small>Nivelul ${g?g.level:1}${g&&g.R?` · Renașterea ${roman(g.R)}`:''}</small></button></li>`:''}
@@ -156,7 +156,7 @@ function renderTab(){
 const secT=(t,ic)=>`<div class="section-title">${ic?`<span class="rune-mark">${IC[ic]}</span>`:''}${esc(t)}</div>`;
 
 function tabDung(){
-  const g=G();let h='<p class="lead">Ucide numărul cerut de creaturi; apoi stăpânul adâncului iese la luptă. Eroul luptă singur, tu doar alegi unde coboară.</p>';
+  const g=G();let h='<p class="lead">Ucide numărul cerut de creaturi; apoi stăpânul adâncului iese la luptă. Felinarul te poartă singur la luptă; tu alegi unde cobori.</p>';
   let lastR=-1;
   dungeons().forEach((d,i)=>{
     if(d.minReborn!==lastR){lastR=d.minReborn;h+=secT(d.minReborn?`Renașterea ${roman(d.minReborn)}`:'Prima coborâre','t_dung')}
@@ -280,10 +280,10 @@ function tabSettings(){
   const sw=(k,v,label,d)=>`<div class="setting"><div><div class="nm">${label}</div>${d?`<p>${d}</p>`:''}</div><button class="switch" role="switch" aria-checked="${!!v}" data-act="auto" data-k="${k}" aria-label="${label}"></button></div>`;
   const seg=(k,opts,v,label,d)=>`<div class="setting"><div><div class="nm">${label}</div>${d?`<p>${d}</p>`:''}</div><div class="seg">${opts.map(([val,t])=>`<button data-act="autoSeg" data-k="${k}" data-v="${val}" aria-pressed="${String(v)===String(val)}">${t}</button>`).join('')}</div></div>`;
   let h=secT('Luptă automată','t_set');
-  h+=sw('on',a.on,'Eroul luptă singur','Merge spre inamici, atacă și folosește abilitățile bifate. Tasta T.');
+  h+=sw('on',a.on,'Luptă automată','Merge spre inamici, atacă și folosește abilitățile bifate. Tasta T.');
   h+=seg('targetPriority',[['nearest','Cel mai apropiat'],['lowestHp','Cel mai slăbit'],['elite','Elitele'],['caster','Cei de departe']],a.targetPriority,'Pe cine lovește întâi');
   h+=seg('potionAt',[[25,'25%'],[40,'40%'],[60,'60%']],a.potionAt,'Bea poțiune sub','Procent din viață.');
-  h+=sw(autoKey('repeat'),autoGet('repeat'),'Repetă temnița','După boss, pornește singur din nou în 4 secunde.');
+  h+=sw(autoKey('repeat'),autoGet('repeat'),'Repetă coborârea','După boss, pornește singur din nou în 4 secunde.');
   h+=sw(autoKey('next'),autoGet('next'),'Treci la următoarea','Dacă e deschisă, merge mai adânc în loc să repete.');
   h+=secT('Prada','t_bag');
   const as=a.autoSell||{};
@@ -333,16 +333,16 @@ function showReward(sum){
   let h=`<h1>${sum.win?'Răsplata':'Coborâre încheiată'}</h1><div class="sub">${esc(d.n||'')}${sum.win&&d.bossN?` · ${esc(d.bossN)} a căzut`:''}</div>
   <div class="loot-grid">${loot.map((it,i)=>`<button class="loot ${rarClass(it)}" ${rarStyle(it)} style="--i:${i}" data-act="card" data-uid="${it.uid}"><span class="plate">${itemIcon(it)}<span>${esc(it.name)}${it.plus?` +${it.plus}`:''}</span></span></button>`).join('')||'<p class="empty">Niciun obiect de data asta. Aurul și materialele au ajuns în pungă.</p>'}</div>
   <div class="totals">${chip('gold',sum.gold||0)}<span class="chip" style="--cc:var(--xp)"><i></i>${fmt(sum.xp||0)} XP</span>${Object.entries(sum.mats||{}).filter(([k,v])=>v).map(([k,v])=>chip(k,v)).join('')}</div>
-  <div class="actions"><button class="btn btn-primary" data-act="again">Repetă temnița</button>${nx?`<button class="btn" data-act="next" data-id="${nx.id}">Mai adânc: ${esc(nx.n)}</button>`:''}<button class="btn btn-ghost" data-act="toDung">Alege altă temniță</button></div>
+  <div class="actions"><button class="btn btn-primary" data-act="again">Repetă coborârea</button>${nx?`<button class="btn" data-act="next" data-id="${nx.id}">Mai adânc: ${esc(nx.n)}</button>`:''}<button class="btn btn-ghost" data-act="toDung">Alege alt adânc</button></div>
   <div class="countdown" id="cdLine" hidden></div>`;
   els.rewardIn.innerHTML=h;els.reward.hidden=false;
   if(autoGet('next')&&nx)startCountdown(4,`Cobor în ${'{s}'}s spre ${nx.n}`,()=>startRun(nx.id));
-  else if(autoGet('repeat'))startCountdown(4,'Repet temnița în {s}s',()=>startRun(d.id));
+  else if(autoGet('repeat'))startCountdown(4,'Cobor din nou în {s}s',()=>startRun(d.id));
 }
 function showDeath(){
   const r=Game.run||{};const d=r.d||{};
   els.death.innerHTML=`<h1>Felinarul a pâlpâit</h1><div class="sub">Ai căzut în ${esc(d.n||'adânc')}. Prada adunată rămâne a ta; jumătate din aurul acestei coborâri s-a pierdut.</div>
-  <div class="actions"><button class="btn btn-primary" data-act="retry">Reia temnița</button><button class="btn btn-ghost" data-act="toDung">Alege altă temniță</button></div><div class="countdown" id="cdLine" hidden></div>`;
+  <div class="actions"><button class="btn btn-primary" data-act="retry">Reia coborârea</button><button class="btn btn-ghost" data-act="toDung">Alege alt adânc</button></div><div class="countdown" id="cdLine" hidden></div>`;
   els.death.hidden=false;
   if(autoGet('repeat'))startCountdown(5,'Reiau în {s}s',()=>{els.death.hidden=true;Game.retry()});
 }
@@ -385,7 +385,7 @@ function hud(){
       set('qv',(boss.hp/boss.maxHp).toFixed(3),v=>els.quota.style.setProperty('--v',v));
     }else if(r.bossSpawned){
       set('qmode','clear',()=>{els.quota.classList.remove('is-boss');els.quota.classList.add('is-clear')});
-      set('qc','clear',()=>els.qCount.textContent='Temniță curățată');set('qw','w'+r.d.n,()=>els.qWhere.textContent=r.d.n);set('qv','1',()=>els.quota.style.setProperty('--v',1));
+      set('qc','clear',()=>els.qCount.textContent='Adânc curățat');set('qw','w'+r.d.n,()=>els.qWhere.textContent=r.d.n);set('qv','1',()=>els.quota.style.setProperty('--v',1));
     }else{
       set('qmode','kills',()=>els.quota.classList.remove('is-boss','is-clear'));
       set('qc',`${r.kills}/${r.quota}`,()=>els.qCount.innerHTML=`<span>Uciși <b>${r.kills}</b> / ${r.quota}</span>`);
@@ -423,7 +423,7 @@ function act(b,e){
     case 'closeSheet':return closeSheet();
     case 'closeCard':return closeCard();
     case 'card':return openCard(uid,b.dataset.slot);
-    case 'run':{const d=dungeons().find(x=>x.id===b.dataset.id);if(!d)return;const s=safe(()=>Game.dungeonState(d),{unlocked:true});if(!s.unlocked){toast(s.reason||'Temnița e încă închisă','#e5594d');return}closeSheet();startRun(d.id);return}
+    case 'run':{const d=dungeons().find(x=>x.id===b.dataset.id);if(!d)return;const s=safe(()=>Game.dungeonState(d),{unlocked:true});if(!s.unlocked){toast(s.reason||'Adâncul e încă închis','#e5594d');return}closeSheet();startRun(d.id);return}
     case 'equip':res(Game.equip(uid));closeCard();break;
     case 'unequip':res(Game.unequip(b.dataset.slot));closeCard();break;
     case 'sell':res(Game.sell(uid));closeCard();break;

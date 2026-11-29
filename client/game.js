@@ -239,7 +239,7 @@ Game.upgrade=(uid,o={})=>{const inf=Game.upgradeInfo(uid);if(inf.max)return fail
     const chance=Math.min(100,inf.chance+(useLuck?10:0));const from=it.plus;
     if(rng()*100<chance){it.plus++;it.fail=0;return ok(`Succes! ${it.name} +${it.plus}`,{success:true,from,to:it.plus})}
     it.fail=(it.fail||0)+1;let msg='Întărirea a eșuat.';
-    if(inf.to>=10){if(useProt){G.mats.protect--;msg+=' Sulul de Protecție a păstrat nivelul.'}else{it.plus=Math.max(0,it.plus-1);msg+=` Obiectul a scăzut la +${it.plus}.`}}
+    if(inf.to>=10){if(useProt){G.mats.protect--;msg+=' Pecetea de Ocrotire a păstrat nivelul.'}else{it.plus=Math.max(0,it.plus-1);msg+=` Obiectul a scăzut la +${it.plus}.`}}
     toast(msg,'#e5594d');return {ok:true,success:false,msg,from,to:it.plus}})};
 Game.evolve=uid=>{const inf=Game.evolveInfo(uid);if(inf.max)return fail('Piesa are deja ★5.');if(!inf.can)return fail('Nu ai destule materiale.');
   return commit(G=>{const it=Game.findItem(uid).it;const c=inf.cost;G.mats.praf-=c.praf;G.mats.cristal-=c.cristal;G.mats.esenta-=c.esenta;G.gold-=c.gold;it.stars++;return ok(`${it.name} a evoluat la ★${it.stars}!`,{stars:it.stars})})};
