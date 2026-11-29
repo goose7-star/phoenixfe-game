@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{position:absolute;inset:0}</style>
+<canvas id="gl"></canvas><canvas id="ov"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../render.js"></script>
+<script>
+const q=new URLSearchParams(location.search);const theme=+(q.get('theme')||0),boss=q.get('boss');
+const MW=56,MH=56,T=32,map=new Uint8Array(MW*MH).fill(1);
+const room=(x,y,w,h)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)map[j*MW+i]=0};
+room(10,10,22,16);room(32,16,10,2);room(42,8,10,14);
+let id=1;const nid=()=>id++;
+const P={id:nid(),x:20*T,y:18*T,r:11,face:-.6,walk:0,hp:80,mp:40,swing:null,whirlT:0,inv:0,hurtT:0};
+const en=[];const types=['skeleton','bat','archer','brute','caster'];
+types.forEach((t,i)=>en.push({id:nid(),type:t,n:'x',x:(14+i*3.2)*T,y:13*T,r:[12,9,11,17,11][i],hp:20,maxHp:30,wind:0,flash:0,frozen:0,slow:0,vuln:0,ph:i}));
+en.push({id:nid(),type:'brute',elite:true,n:'Hoitar Ferecat',x:26*T,y:22*T,r:20,hp:50,maxHp:90,wind:0,flash:0,frozen:0,slow:0,vuln:0,ph:0});
+if(boss)en.push({id:nid(),boss:true,kind:boss,n:'Boss',x:24*T,y:13*T,r:28,hp:900,maxHp:1000,wind:0,flash:0,frozen:0,slow:0,vuln:0,ph:0,charge:boss==='ice'?{dx:-1,dy:.5,wind:.4}:null});
+const Game={P,S:{wtype:q.get('w')||'sword',pw:{}},world:{map,MW,MH,T,theme,rooms:[{x:10,y:10,w:22,h:16}]},enemies:en,
+ projs:[{id:nid(),x:22*T,y:16*T,a:-.5,k:'fire'},{id:nid(),x:18*T,y:20*T,a:.3,k:'arrowE'},{id:nid(),x:23*T,y:20*T,a:2,k:'orbW'},{id:nid(),x:16*T,y:17*T,a:1,k:'shard'}],
+ hazards:[{id:nid(),x:17*T,y:22*T,r:60,t:.5,delay:1,c:'#e0c080'}],
+ drops:[{id:nid(),x:21*T,y:20*T,kind:'item',item:{name:'Lama Amurgului',rarity:'legendary'},b:0},{id:nid(),x:19*T,y:21*T,kind:'gold',b:0},{id:nid(),x:22*T,y:21*T,kind:'mat',mat:'praf',b:0},{id:nid(),x:18*T,y:16*T,kind:'potion',b:0}],
+ fx:[{id:nid(),type:'spawn',x:28*T,y:16*T,r0:10,r1:50,t:.3,dur:1},{id:nid(),type:'ring',x:20*T,y:18*T,r0:10,r1:120,t:.2,dur:.45,c:'#9fdcff',w:8},{id:nid(),type:'bolt',pts:[{x:20*T,y:18*T},{x:14*T,y:13*T},{x:17*T,y:13*T}],t:.05,dur:.22}],
+ parts:Array.from({length:60},()=>({x:20*T+Math.random()*80,y:18*T+Math.random()*80,vx:0,vy:0,t:0,life:1,c:'#ffb04a',s:3})),
+ texts:[{x:14*T,y:13*T,t:'124',c:'#ffd45a',a:.2,life:1,big:true},{x:20*T,y:18*T,t:'-12',c:'#ff6a5a',a:.3,life:.8}]};
+Render.init(document.getElementById('gl'),document.getElementById('ov'));
+Render.buildMap(Game.world);
+if(q.get('reborn'))Render.playReborn();
+let last=performance.now(),frames=0;
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;Game.P.walk+=dt*8;for(const p of Game.parts)p.t=Math.min(.9,p.t+dt*.2);Render.frame(dt,Game);frames++;window.__frames=frames;requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+window.__s2w=()=>Render.screenToWorld(640,380);
+</script>
