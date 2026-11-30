@@ -1,6 +1,6 @@
 # VELTHARIS – Identitate vizuală și simboluri (propunere)
 
-Statut: **PROPUNERE, neaprobată, neimplementată.** Respectă `docs/IDENTITY.md` și regulile de originalitate din `docs/ARCHITECTURE.md` (fără glugă și robă cu toiag pentru erou, fără cercuri de rune aurii sub personaje, fără doi ochi luminoși, fără Cinzel, fără buton roșu rotunjit tip „Joacă gratis”).
+Statut: **simbol aprobat (direcția A); restul propunere; nimic implementat în joc.** Respectă `docs/IDENTITY.md` și regulile de originalitate din `docs/ARCHITECTURE.md` (fără glugă și robă cu toiag pentru erou, fără cercuri de rune aurii sub personaje, fără doi ochi luminoși, fără Cinzel, fără buton roșu rotunjit tip „Joacă gratis”).
 
 ## Paletă
 
@@ -31,7 +31,7 @@ Schițele sunt în `docs/identity/` (SVG). Toate pornesc de la cele Șapte Ancor
 | B · Cele șapte lanțuri | `sigil-b-cele-sapte-lanturi.svg` | Șapte lanțuri/ancore care coboară și converg într-un singur punct de lumină; unul e rupt și decolorat | Suveranii au legat Abisul; unul dintre ei (NUL'KAR) a cedat | Cea mai puternică senzație de „coborâre”; mai greu de citit ca iconiță mică |
 | C · Sigiliul gol | `sigil-c-sigiliul-gol.svg` | Șapte ancore stilizate în jurul unui heptagon gol, negru, cu chenar crimson; o ancoră e întoarsă și stinsă | Abisul viu în centru, Suveranii în jur; unul a trădat | Cel mai „heraldic”; dispunerea circulară trebuie să rămână heptagonală și fără glife pe sol, ca să nu amintească de cercurile de rune ale jocului de referință |
 
-Recomandare: **A** pentru logo și semnul Ascension (se împarte natural în 7 segmente), cu B ca imagine de fundal pentru ecranul de titlu.
+**Decizie (2026-11-30):** direcția **A – Ancora ruptă** este simbolul principal al universului. Direcția **B** poate fi dezvoltată doar ca motiv de fundal pentru ecranul principal, cu contrast scăzut, fără să concureze cu simbolul principal. Direcția C nu se folosește. Specificația completă: `docs/identity/SYMBOL-SPEC.md`.
 
 ## Tipografie
 

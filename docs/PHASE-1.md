@@ -1,6 +1,6 @@
 # Faza 1 – Fundația VELTHARIS (plan)
 
-Statut: **PLAN, neînceput.** Cere aprobarea proprietarului. Regula de bază: `docs/IDENTITY.md`.
+Statut: **PLAN, neînceput.** Direcția, numele și simbolul au fost aprobate pe 2026-11-30; implementarea cere aprobarea explicită separată a proprietarului. Regula de bază: `docs/IDENTITY.md`.
 
 **Ce face Faza 1:** schimbă identitatea jucabilă (nume, texte, simboluri, efectele legate de Phoenix) și migrează salvările.
 **Ce NU face:** nu schimbă nicio mecanică, număr, drop, echilibru, abilitate sau comportament; nu adaugă clase, facțiuni, regiuni sau tab-uri noi; nu integrează echipamentul 3D; nu schimbă numele repository-ului sau domeniul.
@@ -56,7 +56,7 @@ Numărate cu `git grep -iE "phoenix|fenix|morvan"`. Nu se modifică până la ap
 
 ## 3. Tabelul complet de redenumiri (de aprobat înainte de implementare)
 
-Regula: se schimbă doar **numele afișate**. Niciun identificator salvat nu se schimbă (vezi secțiunea 3.1). Numele comune (tipuri de arme și armuri, afixe, butoane) rămân în română; numele proprii și sistemele trec în engleză. Numele marcate cu † înlocuiesc propuneri inițiale semnalate la verificarea de originalitate (`docs/NAMES-ORIGINALITY.md`).
+Regula: se schimbă doar **numele afișate**. Niciun identificator salvat nu se schimbă (vezi secțiunea 3.1). Numele comune (tipuri de arme și armuri, afixe, butoane) rămân în română; numele proprii și sistemele trec în engleză. Numele marcate cu † au fost aprobate de proprietar pe 2026-11-30 în locul propunerilor inițiale semnalate la verificarea de originalitate (`docs/NAMES-ORIGINALITY.md`).
 
 ### Titlu, erou, sisteme, tab-uri
 
@@ -83,7 +83,7 @@ Regula: se schimbă doar **numele afișate**. Niciun identificator salvat nu se 
 | `ger` | Bastionul Ghețarului | Relic of Ithrael – Frozen Memory | weapon: Lama Ghețarului → Blade of Kept Memory; helm: Coiful de Chiciură → Rimebound Helm; armor: Platoșa Ghețarului → Plate of Remembrance; boots: Cizmele Polare → Stillfrost Greaves; ring: Inelul Iernii → Ring of the Long Winter |
 | `furtuna` | Cântecul Vijeliei | Relic of Aureth – Stolen Hours | weapon: Arcul Tunetului → Aureth's Hourbow; gloves: Mănușile Descărcării → Gauntlets of the Quick Second; boots: Pașii Vijeliei → Stridesteal Boots; ring: Inelul Scânteii → Ring of Borrowed Time; amulet: Pandantivul Norilor → Pendant of the Storm Hour |
 | `umbra` | Pașii Amurgului | Relic of Maltheron – Last Breath | weapon: Lama Amurgului → Maltheron's Final Edge; helm: Masca fără Chip → Faceless Mourning Mask; gloves: Ghearele Nopții → Talons of the Last Hour; boots: Tălpile Tăcerii → Soles of Quiet Endings; ring: Inelul Ultimei Răsuflări → Ring of the Last Breath |
-| `sange` | Răsuflarea Roșie | Relic of Sylvara – Living Wound | weapon: Securea Roșie → Sylvara's Living Axe; helm: Coroana Lacomă → Crown of Hunger; armor: Mantia Purpurie → Mantle of Open Veins; gloves: Strânsoarea Sângerie → Grip of the Blooming Wound; amulet: Pecetea Răsuflării → Heartseed Seal |
+| `sange` | Răsuflarea Roșie | Relic of Syrelath – Living Wound | weapon: Securea Roșie → Syrelath's Living Axe; helm: Coroana Lacomă → Crown of Hunger; armor: Mantia Purpurie → Mantle of Open Veins; gloves: Strânsoarea Sângerie → Grip of the Blooming Wound; amulet: Pecetea Răsuflării → Heartseed Seal |
 | `morvan` | Aripile Phoenixului | Relic of Varkhen – Dominion | weapon: Sceptrul Renașterii → Varkhen's Scepter of Command; helm: Coroana de Jar → Crown of Dominion; armor: Pieptarul Penelor → Dominion Plate; ring: Inelul Cenușii → Seal of Will; amulet: Ochiul Phoenixului → Eye of Varkhen |
 
 Lore-ul fiecărui set se înlocuiește cu identitatea din `docs/LORE.md`; statisticile și bonusurile rămân identice.
@@ -192,7 +192,8 @@ Tipurile de arme și armuri (Sabie, Topor, Arc, Toiag, Coif, Armură, Mănuși, 
 
 - **Identificatorii persistați (salvați) sunt înghețați în Faza 1**: id-urile de set (inclusiv `morvan`), temnițe, materiale, abilități, puteri, sloturi, câmpurile salvării. Nu se redenumesc. Planul anterior de a schimba `morvan` în `varkhen` este **retras**.
 - **Identificatorii care nu se salvează** (nume de funcții și constante precum `startPhoenix`, `PHOENIX_C`, comentarii) pot fi redenumiți: nu ating salvările.
-- Criteriul A1 privește textul vizibil. Excepțiile permise sunt fixe și listate: id-ul de set `morvan` și cheia `morvan-save-v3`. Un test verifică faptul că niciun identificator intern nu ajunge în textul afișat.
+- Excepțiile tehnice permise sunt inventariate în `docs/LEGACY-EXCEPTIONS.md` (E1–E7). Detaliile despre câmpurile salvate, cheia nouă, întreruperi și revenire: `docs/SAVES-AND-IDS.md`.
+- Textele vechi salvate în obiecte (`name`, `lore`, `powers[].d`) rămân în salvare, dar pentru seturi și legendare interfața afișează numele din catalogul nou, căutat după identificatori (vezi `docs/SAVES-AND-IDS.md`, secțiunea 3).
 - Curățarea id-urilor (de exemplu `morvan` → `varkhen`) poate fi o etapă separată, cu alias: codul citește ambele forme, scrie forma nouă, cu backup și rollback. Nu face parte din Faza 1 și cere aprobare separată.
 
 ## 4. Planul de migrare (fără pierderea mecanicilor sau a salvărilor)
@@ -201,8 +202,8 @@ Tipurile de arme și armuri (Sabie, Topor, Arc, Toiag, Coif, Armură, Mănuși, 
 | --- | --- | --- |
 | P1.1 | Toate textele vizibile se mută într-un singur fișier, `client/strings.ro.js` (structura plată din `client/`); `ui.js`, `data.js`, `game.js` citesc de acolo. Textele rămân identice în acest pas | ui-ux, game-systems |
 | P1.2 | Tabelul de redenumiri finalizat (inclusiv piesele de set, negustorii, fierturile) și aprobat de proprietar | game-director |
-| P1.3 | Aplicarea redenumirilor doar în `strings.ro.js`; id-urile nu se schimbă | ui-ux |
-| P1.4 | Salvări v4: cheia `veltharis-save`, `{schema:4, migratedFrom:3, migratedAt, data}`, unde `data` este obiectul v3 copiat identic (niciun id nu se schimbă); cheia `morvan-save-v3` nu se modifică și nu se șterge; rollback din Setări | engine |
+| P1.3 | Aplicarea redenumirilor doar în `strings.ro.js`; id-urile nu se schimbă. Numele și lore-ul pieselor de set și ale legendarelor se afișează din catalog după (`set`, `slot`), respectiv (`slot`, `wtype`), nu din textul salvat | ui-ux, game-systems |
+| P1.4 | Salvări v4 după `docs/SAVES-AND-IDS.md`: cheia `veltharis-save`, `{schema:4, migratedFrom:3, migratedAt, sourceHash, data}`, unde `data` este obiectul v3 copiat identic; cheia `morvan-save-v3` nu se modifică și nu se șterge; reluare sigură după întrerupere; revenire din Setări | engine |
 | P1.5 | Identitatea vizuală: wordmark, semnul Ascension, efectul Ascension, lumina felinarului, paleta (după `docs/VISUAL_IDENTITY.md` aprobat) | rendering, ui-ux |
 | P1.6 | Identificatorii tehnici și comentariile (`startPhoenix`, `PHOENIX_C`, antetele) | engine, rendering, ui-ux |
 | P1.7 | Documentele: `ARCHITECTURE.md` rescris, `README.md`, `package.json` (`description`) | game-director |
@@ -222,19 +223,19 @@ Migrarea v3 → v4 **nu schimbă progresul, inventarul, echipamentul sau economi
 
 **Restaurarea salvării vechi:** butonul „Revino la salvarea veche” din Setări (și `SaveManager.restore()`) șterge doar `veltharis-save`; jocul pornește din nou din `morvan-save-v3`, care e identică octet cu octet cu cea dinaintea migrării. Testele de acceptare A4 verifică toate acestea pe fiecare fixture.
 
-## 5. Criterii de acceptare pentru Faza 1 (măsurabile, verificate prin rulare)
+## 5. Criterii de acceptare pentru Faza 1 (finale; verificate prin rulare)
 
 | # | Criteriu | Cum se verifică |
 | --- | --- | --- |
-| A1 | 0 apariții ale /phoenix\|fenix\|morvan/i și ale motivelor de pasăre (pană, pene, aripi de foc, cenușă ca renaștere) în textele vizibile | Test automat pe `dist/index.html` și pe toate numele din date; excepții permise: cheia veche în codul și testele de migrare |
+| A1 | **Zero referințe Phoenix și Morvan** în: textele vizibile, interfață, poveste și lore, numele obiectelor și recompenselor, simboluri și efecte vizuale, identitatea grafică a jocului. Nici motive de pasăre (pene, aripi, cenușă ca renaștere, flăcări ca simbol de renaștere) | (1) Test automat pe `dist/index.html`: textul randat al fiecărui ecran și tab, plus toate numele și lore-ul din date, fără /phoenix\|fenix\|morvan/i și fără cuvintele-motiv; (2) test pe fiecare fixture cu piese vechi: textele salvate vechi nu apar pe ecran; (3) revizie vizuală cu capturi a efectelor, simbolurilor și modelelor. Singurele apariții permise sunt excepțiile E1–E7 din `docs/LEGACY-EXCEPTIONS.md`, care rămân exclusiv în codul tehnic de compatibilitate și în teste |
 | A2 | 0 trimiteri la phoenixfe.ro sau la compania Phoenix în joc | Test automat pe fișierul construit |
-| A3 | Mecanici neschimbate | Simularea pe semințele 1–200 dă exact aceleași rezultate (victorie, durată, ucideri, aur, xp) ca baseline-ul M0, salvat ca fixture; toate testele de economie trec neschimbate |
-| A4 | Salvări | Pentru fiecare fixture v3 (inclusiv salvări noi capturate din joc real): `data` din v4 este identic în profunzime cu obiectul v3; statisticile calculate (`Game.S`, `statsList()`) sunt identice înainte și după; aceeași acțiune de economie cu aceeași sămânță dă același rezultat pe v3 și pe v4; cheia `morvan-save-v3` rămâne identică octet cu octet; rollback-ul restaurează exact salvarea veche |
-| A5 | Fiecare nume din tabelul aprobat e aplicat | Test care compară numele din joc cu tabelul |
+| A3 | Mecanici neschimbate | `node docs/baseline/generate.js` produce un fișier identic octet cu octet cu `docs/baseline/m0-d1-seeds-1-200.json` (configurația din `docs/baseline/README.md`); toate testele de economie trec neschimbate |
+| A4 | Salvări | Pentru fiecare fixture v3 (inclusiv salvări noi capturate din joc real): `data` din v4 e identic în profunzime cu v3; `sourceHash` corect; statisticile calculate (`Game.S`, `statsList()`) identice înainte și după; aceeași acțiune de economie cu aceeași sămânță dă același rezultat; o migrare întreruptă (cheie nouă coruptă sau incompletă) se reia fără pierdere; cheia `morvan-save-v3` rămâne identică octet cu octet; revenirea restaurează exact salvarea veche |
+| A5 | Fiecare nume din tabelul aprobat e aplicat | Test care compară numele din joc cu tabelul din secțiunea 3 |
 | A6 | Limba | Nume proprii și sisteme în engleză, interfața în română; niciun text vizibil în afara `strings.ro.js` (test) |
-| A7 | Identitate vizuală | Capturi înainte/după (titlu, HUD, tab-ul Ascension, efectul Ascension); fără pasăre, pene, aripi de foc sau siluetă Phoenix; revizie de originalitate trecută |
+| A7 | Identitate vizuală | Simbolul A conform `docs/identity/SYMBOL-SPEC.md`; Relic of Varkhen fără nicio urmă din setul Phoenix (conform `docs/LORE.md`); capturi înainte/după (titlu, HUD, tab-ul Ascension, efectul Ascension, relicva Varkhen); revizie de originalitate trecută |
 | A8 | Regresie | Teste unitare și E2E verzi, CI verde pe HEAD, raport QA semnat |
-| A9 | Documente | Nicio contradicție cu `docs/IDENTITY.md` în afara arhivei istorice (verificare cu `git grep`) |
+| A9 | Documente | Nicio contradicție cu `docs/IDENTITY.md` în afara documentelor listate la E6 (verificare cu `git grep`) |
 
 ## 6. Riscuri
 

@@ -55,4 +55,4 @@ Mecanicile rămân exact cum sunt; se schimbă doar numele.
 
 ## 6. Ce rămâne neschimbat până la aprobarea Fazei 1
 
-Prototipul din `client/` conține încă Phoenix și Morvan. Ele nu se modifică până când Faza 1 nu este aprobată (`docs/PHASE-1.md`). Cheia de salvare `morvan-save-v3` este un identificator tehnic invizibil pentru jucător; se păstrează ca sursă și backup la migrarea salvărilor.
+Prototipul din `client/` conține încă Phoenix și Morvan. Ele nu se modifică până când Faza 1 nu este aprobată (`docs/PHASE-1.md`). Cheia de salvare `morvan-save-v3` și ceilalți identificatori vechi necesari compatibilității pot rămâne **exclusiv** în codul tehnic de compatibilitate și în teste, inventariați în `docs/LEGACY-EXCEPTIONS.md`; nu ajung niciodată în conținutul vizibil jucătorului.
