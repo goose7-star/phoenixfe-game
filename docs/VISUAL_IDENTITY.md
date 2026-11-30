@@ -21,6 +21,18 @@ Ember-ul (portocaliu-foc) folosit azi ca accent principal se retrage; focul răm
 - **Semnul Ascension:** heptagonul cu segmente umplute, câte unul pe treaptă (R0–R5). Al șaptelea segment, al lui NUL'KAR, rămâne mereu gol.
 - **Fragmentul Abisului:** o lumină rece, crăpată, în felinarul personajului. Nu flacără, nu pană, nu pasăre.
 
+## Trei direcții pentru simbolul VELTHARIS (de ales una)
+
+Schițele sunt în `docs/identity/` (SVG). Toate pornesc de la cele Șapte Ancore, folosesc bronz, crimson și lumină rece, fără litere, fără auriu și fără cerc de rune.
+
+| Direcție | Fișier | Ce arată | Ce spune | Riscuri |
+| --- | --- | --- | --- | --- |
+| A · Ancora ruptă | `sigil-a-ancora-rupta.svg` | Heptagon de 7 noduri legate; latura de jos ruptă; din ruptură coboară o linie punctată de lumină rece spre un punct | Sfâșierea și „ceva a rămas dedesubt” | Cel mai simplu și mai ușor de recunoscut la dimensiuni mici; trebuie evitat să pară un simbol tehnic (hartă, rețea) |
+| B · Cele șapte lanțuri | `sigil-b-cele-sapte-lanturi.svg` | Șapte lanțuri/ancore care coboară și converg într-un singur punct de lumină; unul e rupt și decolorat | Suveranii au legat Abisul; unul dintre ei (NUL'KAR) a cedat | Cea mai puternică senzație de „coborâre”; mai greu de citit ca iconiță mică |
+| C · Sigiliul gol | `sigil-c-sigiliul-gol.svg` | Șapte ancore stilizate în jurul unui heptagon gol, negru, cu chenar crimson; o ancoră e întoarsă și stinsă | Abisul viu în centru, Suveranii în jur; unul a trădat | Cel mai „heraldic”; dispunerea circulară trebuie să rămână heptagonală și fără glife pe sol, ca să nu amintească de cercurile de rune ale jocului de referință |
+
+Recomandare: **A** pentru logo și semnul Ascension (se împarte natural în 7 segmente), cu B ca imagine de fundal pentru ecranul de titlu.
+
 ## Tipografie
 
 - Wordmark: **VELTHARIS** în Grenze 700, majuscule, spațiere largă; sub el **BEYOND THE ABYSS**, mai mic.
