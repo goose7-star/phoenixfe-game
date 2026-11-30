@@ -1,0 +1,95 @@
+{
+  "v": 3,
+  "level": 1,
+  "xp": 0,
+  "R": 1,
+  "gold": 59,
+  "mats": {
+    "stone": 161,
+    "praf": 391,
+    "cristal": 25,
+    "esenta": 27,
+    "protect": 0,
+    "luck": 0
+  },
+  "potions": 0,
+  "ranks": {
+    "whirl": 1,
+    "fireball": 1,
+    "frost": 0,
+    "chain": 0,
+    "dash": 1,
+    "vigor": 0,
+    "precision": 0
+  },
+  "equip": {
+    "weapon": {
+      "uid": 1,
+      "slot": "weapon",
+      "wtype": "sword",
+      "T": 1,
+      "rarity": "common",
+      "name": "Sabie ruginită",
+      "base": {
+        "min": 6,
+        "max": 9,
+        "aps": 1.5
+      },
+      "aff": {},
+      "plus": 0,
+      "stars": 0,
+      "fail": 0
+    },
+    "helm": null,
+    "armor": null,
+    "gloves": null,
+    "boots": null,
+    "ring": null,
+    "amulet": null
+  },
+  "bag": [],
+  "nextUid": 4,
+  "auto": {
+    "on": true,
+    "targetPriority": "nearest",
+    "skills": {
+      "whirl": true,
+      "fireball": true,
+      "frost": true,
+      "chain": true,
+      "dash": true
+    },
+    "potion": true,
+    "potionAt": 40,
+    "repeat": true,
+    "next": false,
+    "autoSell": {
+      "common": true,
+      "magic": false,
+      "rare": false,
+      "legendary": false
+    },
+    "autoProtect": true
+  },
+  "speed": 1,
+  "bossKills": {
+    "d3": 1
+  },
+  "cur": "d4",
+  "elix": {
+    "furie": 0,
+    "noroc": 0,
+    "minte": 0
+  },
+  "shop": {
+    "gearMagic": 4,
+    "gearRare": 2,
+    "praf": 20
+  },
+  "pity": 0,
+  "stats": {
+    "kills": 37,
+    "runs": 1,
+    "deaths": 1
+  }
+}

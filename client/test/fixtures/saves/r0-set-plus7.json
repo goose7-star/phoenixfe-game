@@ -1,0 +1,133 @@
+{
+  "v": 3,
+  "level": 2,
+  "xp": 1,
+  "R": 0,
+  "gold": 9994373,
+  "mats": {
+    "stone": 1985,
+    "praf": 5002,
+    "cristal": 500,
+    "esenta": 12,
+    "protect": 200,
+    "luck": 0
+  },
+  "potions": 0,
+  "ranks": {
+    "whirl": 1,
+    "fireball": 1,
+    "frost": 0,
+    "chain": 0,
+    "dash": 1,
+    "vigor": 0,
+    "precision": 0
+  },
+  "equip": {
+    "weapon": {
+      "uid": 1,
+      "slot": "weapon",
+      "wtype": "sword",
+      "T": 1,
+      "rarity": "common",
+      "name": "Sabie ruginită",
+      "base": {
+        "min": 6,
+        "max": 9,
+        "aps": 1.5
+      },
+      "aff": {},
+      "plus": 0,
+      "stars": 0,
+      "fail": 0
+    },
+    "helm": {
+      "uid": 7,
+      "slot": "helm",
+      "T": 3,
+      "rarity": "set",
+      "name": "Coiful de Cenușă",
+      "base": {
+        "armor": 10
+      },
+      "aff": {
+        "maxHp": 40,
+        "fire": 10,
+        "mpRegen": 1.5
+      },
+      "plus": 7,
+      "stars": 0,
+      "fail": 0,
+      "set": "jar",
+      "setStats": true,
+      "lore": "Un sihastru a ars în ocne, dar flacăra lui n-a murit."
+    },
+    "armor": null,
+    "gloves": null,
+    "boots": null,
+    "ring": null,
+    "amulet": null
+  },
+  "bag": [
+    {
+      "uid": 3,
+      "slot": "armor",
+      "T": 1,
+      "rarity": "rare",
+      "name": "Mușcătura Ciorii",
+      "base": {
+        "armor": 11
+      },
+      "aff": {
+        "fire": 11,
+        "mpRegen": 1.6,
+        "maxHp": 15,
+        "lifeHit": 1
+      },
+      "plus": 0,
+      "stars": 0,
+      "fail": 0
+    }
+  ],
+  "nextUid": 8,
+  "auto": {
+    "on": true,
+    "targetPriority": "nearest",
+    "skills": {
+      "whirl": true,
+      "fireball": true,
+      "frost": true,
+      "chain": true,
+      "dash": true
+    },
+    "potion": true,
+    "potionAt": 40,
+    "repeat": true,
+    "next": false,
+    "autoSell": {
+      "common": true,
+      "magic": false,
+      "rare": false,
+      "legendary": false
+    },
+    "autoProtect": true
+  },
+  "speed": 1,
+  "bossKills": {},
+  "cur": "d1",
+  "elix": {
+    "furie": 0,
+    "noroc": 0,
+    "minte": 0
+  },
+  "shop": {
+    "gearMagic": 4,
+    "gearRare": 2,
+    "praf": 20
+  },
+  "pity": 0,
+  "stats": {
+    "kills": 39,
+    "runs": 1,
+    "deaths": 1
+  }
+}

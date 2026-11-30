@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Teste unitare și de simulare
+        run: npm test
+      - name: Build (fișier unic)
+        run: npm run build
+      - name: Teste E2E (Playwright)
+        run: npm run test:e2e
+      - name: Încarcă fișierul construit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: joc-index-html
+          path: dist/index.html
+          if-no-files-found: warn
