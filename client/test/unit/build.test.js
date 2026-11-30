@@ -32,7 +32,7 @@ test('every inlined <script>/<style> is byte-identical to its source file', () =
 
 test('inlined blocks keep the load order of index.html', () => {
   const order = [...built.matchAll(/<script>\n/g)].map(m => m.index);
-  const names = ['data.js', 'game.js', 'render.js', 'ui.js', 'main.js'];
+  const names = ['strings.ro.js', 'data.js', 'game.js', 'render.js', 'ui.js', 'main.js'];
   const pos = names.map(n => built.indexOf(fs.readFileSync(path.join(CLIENT, n), 'utf8').slice(0, 80)));
   assert.deepEqual([...pos].sort((a, b) => a - b), pos);
   assert.equal(order.length, names.length);

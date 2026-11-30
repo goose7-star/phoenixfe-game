@@ -17,7 +17,7 @@ function loadGame({ seed, save, mathRandom } = {}) {
   if (mathRandom) sandbox.Math.random = mathRandom;
   sandbox.window = sandbox;
   const ctx = vm.createContext(sandbox);
-  for (const f of ['data.js', 'game.js']) vm.runInContext(fs.readFileSync(path.join(CLIENT, f), 'utf8'), ctx, { filename: f });
+  for (const f of ['strings.ro.js', 'data.js', 'game.js']) vm.runInContext(fs.readFileSync(path.join(CLIENT, f), 'utf8'), ctx, { filename: f });
   const Game = sandbox.Game || sandbox.window.Game;
   if (seed !== undefined) Game.seed(seed);
   return { Game, store, ctx, sandbox };

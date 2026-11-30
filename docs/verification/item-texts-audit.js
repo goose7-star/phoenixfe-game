@@ -13,6 +13,7 @@ function load(seed) {
   const store = {};
   const sb = { console, Math: Object.create(Math), localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } } };
   sb.window = sb; const ctx = vm.createContext(sb);
+  vm.runInContext(fs.readFileSync(C('strings.ro.js'), 'utf8'), ctx);
   vm.runInContext(fs.readFileSync(C('data.js'), 'utf8'), ctx);
   let src = fs.readFileSync(C('game.js'), 'utf8');
   const end = src.lastIndexOf('})();'); if (end < 0) throw new Error('structura game.js s-a schimbat');

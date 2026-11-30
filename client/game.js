@@ -4,6 +4,7 @@
    randomness goes through rng(); combat randomness uses crand() (cosmetic/simulation only). */
 (function(){
 'use strict';
+const STR=window.STR,TX=STR.game; // textele: client/strings.ro.js
 const D=window.DATA;
 const Game={};window.Game=Game;
 
@@ -57,7 +58,7 @@ Game.mobHp=t=>36*Math.pow(1.55,t-1);
 Game.mobDmg=t=>5*Math.pow(1.44,t-1);
 Game.dungeonState=d=>{d=typeof d==='string'?DUN[d]:d;const G=Game.G;
   const unlocked=G.R>=d.minReborn&&(G.R>d.minReborn||G.level>=d.minLevel);
-  const reason=unlocked?'':G.R<d.minReborn?`Necesită Renașterea ${d.minReborn}`:`Necesită nivelul ${d.minLevel}`;
+  const reason=unlocked?'':G.R<d.minReborn?TX.needReborn(d.minReborn):TX.needLevel(d.minLevel);
   return {unlocked,reason,cleared:(G.bossKills[d.id]||0)>0}};
 Game.shopT=()=>{let t=1;for(const d of D.DUNGEONS)if(Game.dungeonState(d).unlocked)t=Math.max(t,d.mobTier);return t};
 
@@ -77,9 +78,9 @@ function addAff(it,n){
   const pool=D.AFFIX.filter(a=>(!a.only||a.only.includes(it.slot))&&(!a.no||!a.no.includes(it.slot))&&!(a.k in it.aff));
   for(let i=0;i<n&&pool.length;i++){const a=pool.splice(Math.floor(rng()*pool.length),1)[0];it.aff[a.k]=rollAff(it,a.k)}
 }
-const SUF=['de Lup','de Urs','de Vultur','de Foc','de Ger','de Fulger','de Spini','de Os','de Umbră','de Fier'];
-const RA=['Mușcătura','Strigătul','Umbra','Gheara','Furia','Șoapta','Pecetea','Jalea','Rana','Tăcerea'];
-const RB=['Lupului','Cenușii','Abisului','Ciorii','Regelui','Lunii','Sângelui','Iernii','Cetății','Felinarului'];
+const SUF=STR.gen.suf;
+const RA=STR.gen.ra;
+const RB=STR.gen.rb;
 function genItem(G,T,rarity){
   let it;
   if(rarity==='legendary'){const L=rpick(D.LEG);it=baseItem(G,L.slot,T,L.wtype);it.name=L.n;it.powers=L.powers.map(p=>({...p}));addAff(it,4)}
@@ -146,8 +147,8 @@ Game.findItem=uid=>{const G=Game.G;for(const s of D.SLOTS)if(G.equip[s]&&G.equip
 Game.itemLines=(it,cmp)=>{
   const e=Game.itemEff(it),c=cmp?Game.itemEff(cmp):null,out=[];
   const d=(a,b)=>c?(a>b?'up':a<b?'down':undefined):undefined;
-  if(e.min!==undefined){out.push({text:`${e.min}–${e.max} daune`,cls:d(e.min+e.max,(c&&c.min!==undefined)?c.min+c.max:0)});out.push({text:`${String(e.aps).replace('.',',')} atacuri pe secundă`})}
-  if(e.armor)out.push({text:`${e.armor} armură`,cls:d(e.armor,c?c.armor||0:0)});
+  if(e.min!==undefined){out.push({text:TX.lineDmg(e.min,e.max),cls:d(e.min+e.max,(c&&c.min!==undefined)?c.min+c.max:0)});out.push({text:TX.lineAps(String(e.aps).replace('.',','))})}
+  if(e.armor)out.push({text:TX.lineArmor(e.armor),cls:d(e.armor,c?c.armor||0:0)});
   for(const k in e.aff)out.push({text:statText(k,e.aff[k]),cls:c?d(e.aff[k],c.aff[k]||0):undefined});
   if(it.powers)for(const p of it.powers)out.push({text:p.d,cls:'power'});
   return out;
@@ -155,15 +156,15 @@ Game.itemLines=(it,cmp)=>{
 Game.setInfo=id=>{const s=SET[id],G=Game.G;const sc=setCounts(G)[id]||{count:0,minStar:0};const tiers=[];
   for(const n of [2,3,5]){const b=s.bonuses[n];const parts=[];for(const k in (b.stats||{}))parts.push(statText(k,b.stats[k]));for(const p of (b.powers||[]))parts.push(p.d);tiers.push({n,text:parts.join(' · '),on:sc.count>=n})}
   const aw=[];for(const k in (s.awaken.stats||{}))aw.push(statText(k,s.awaken.stats[k]));for(const p of (s.awaken.powers||[]))aw.push(p.d);
-  const awakened=sc.count>=5&&sc.minStar>=5;tiers.push({n:'★',text:'Set Trezit (5 piese ★5): '+aw.join(' · '),on:awakened});
+  const awakened=sc.count>=5&&sc.minStar>=5;tiers.push({n:'★',text:TX.setAwake(aw.join(' · ')),on:awakened});
   return {set:s,count:sc.count,minStar:sc.count?sc.minStar:0,awakened,tiers,pieces:Object.keys(s.pieces).map(sl=>({slot:sl,n:s.pieces[sl].n,owned:!!(G.equip[sl]&&G.equip[sl].set===id)}))}};
 Game.statsList=()=>{const s=S,G=Game.G;const T=Game.run?Game.run.d.mobTier:Game.shopT();const dr=Math.min(75,Math.round(100*s.armor/(s.armor+50*Math.pow(1.45,T-1))));
   const dps=(s.wmin+s.wmax)/2*s.atkSpd*s.dmgMul*(1+s.crit/100*s.critDmg/100);
-  return [['Daune armă',`${Math.round(s.wmin*s.dmgMul)}–${Math.round(s.wmax*s.dmgMul)}`],['Daune pe secundă',fmtV(Math.round(dps*10)/10)],['Viață',s.maxHp],['Mană',s.maxMp],
-    ['Armură',`${s.armor} (−${dr}%)`],['Reducere daune',`${Math.round(s.pw.dmgReduce||0)}%`],['Șansă critică',`${fmtV(Math.round(s.crit*10)/10)}%`],['Daune critice',`+${Math.round(s.critDmg)}%`],
-    ['Viteză de atac',`${s.atkSpd.toFixed(2).replace('.',',')}/s`],['Viteză de mișcare',`+${Math.round(s.ms)}%`],['Viață pe secundă',fmtV(Math.round(s.hpRegen*10)/10)],
-    ['Viață la lovitură',Math.round(s.lifeHit)],['Furt de viață',`${Math.round(s.pw.lifesteal||0)}%`],['Reîncărcare',`−${Math.round(s.cdr)}%`],
-    ['Foc / Gheață / Fulger',`+${Math.round(s.fire)}% / +${Math.round(s.cold)}% / +${Math.round(s.light)}%`],['Aur găsit',`+${Math.round(s.gold)}%`],['Renaștere',G.R]]};
+  return [[TX.stats.wdmg,`${Math.round(s.wmin*s.dmgMul)}–${Math.round(s.wmax*s.dmgMul)}`],[TX.stats.dps,fmtV(Math.round(dps*10)/10)],[TX.stats.hp,s.maxHp],[TX.stats.mp,s.maxMp],
+    [TX.stats.armor,`${s.armor} (−${dr}%)`],[TX.stats.dr,`${Math.round(s.pw.dmgReduce||0)}%`],[TX.stats.crit,`${fmtV(Math.round(s.crit*10)/10)}%`],[TX.stats.critDmg,`+${Math.round(s.critDmg)}%`],
+    [TX.stats.aps,`${s.atkSpd.toFixed(2).replace('.',',')}/s`],[TX.stats.ms,`+${Math.round(s.ms)}%`],[TX.stats.hpRegen,fmtV(Math.round(s.hpRegen*10)/10)],
+    [TX.stats.lifeHit,Math.round(s.lifeHit)],[TX.stats.lifesteal,`${Math.round(s.pw.lifesteal||0)}%`],[TX.stats.cdr,`−${Math.round(s.cdr)}%`],
+    [TX.stats.elem,`+${Math.round(s.fire)}% / +${Math.round(s.cold)}% / +${Math.round(s.light)}%`],[TX.stats.gold,`+${Math.round(s.gold)}%`],[TX.stats.reborn,G.R]]};
 const upgGold=(target,T)=>Math.round(60*T*Math.pow(1.32,target));
 Game.upgradeInfo=uid=>{const f=Game.findItem(uid);if(!f)return {can:false};const it=f.it,G=Game.G;const to=it.plus+1;
   if(to>15)return {can:false,from:it.plus,to:it.plus,max:true};
@@ -173,11 +174,11 @@ Game.evolveInfo=uid=>{const f=Game.findItem(uid);if(!f||!f.it.set)return {can:fa
   const c=D.STAR.COST[it.stars+1];const cost={praf:c.praf,cristal:c.cristal,esenta:c.esenta,gold:c.gold*SET[it.set].nt};
   return {can:G.mats.praf>=cost.praf&&G.mats.cristal>=cost.cristal&&G.mats.esenta>=cost.esenta&&G.gold>=cost.gold,from:it.stars,to:it.stars+1,cost}};
 const gateFor=R=>D.DUNGEONS.find(d=>d.gate&&d.minReborn===R);
-Game.rebornInfo=()=>{const G=Game.G,R=G.R;if(R>=5)return {R,next:null,ok:false,reqs:[{text:'Ai atins ultima Renaștere.',ok:true}],rewards:[],set:null};
+Game.rebornInfo=()=>{const G=Game.G,R=G.R;if(R>=5)return {R,next:null,ok:false,reqs:[{text:TX.rebornLast,ok:true}],rewards:[],set:null};
   const gate=gateFor(R),fee=5000*(R+1)*(R+1);
-  const reqs=[{text:`Nivelul ${D.MAX_LEVEL[R]} (acum ${G.level})`,ok:G.level>=D.MAX_LEVEL[R]},{text:`Învinge gardianul din ${gate.n}`,ok:(G.bossKills[gate.id]||0)>0},{text:`${fee} aur (ai ${Math.floor(G.gold)})`,ok:G.gold>=fee}];
-  const nb=D.REBORN_BONUS[R+1];const rewards=[`${10+5*(R+1)} ${D.MATS.esenta.n}`,`+${3*(R+1)} puncte de abilitate`,`Limita rangului abilităților: ${12+2*R}`,
-    ...Object.keys(nb).map(k=>statText(k,nb[k])+' (permanent, total)'),`Se deschide setul ${D.SETS[R+1].n}`,'Noi adâncuri'];
+  const reqs=[{text:TX.reqLevel(D.MAX_LEVEL[R],G.level),ok:G.level>=D.MAX_LEVEL[R]},{text:TX.reqGate(gate.n),ok:(G.bossKills[gate.id]||0)>0},{text:TX.reqGold(fee,Math.floor(G.gold)),ok:G.gold>=fee}];
+  const nb=D.REBORN_BONUS[R+1];const rewards=[TX.rewMat(10+5*(R+1),D.MATS.esenta.n),TX.rewPoints(3*(R+1)),TX.rewCap(12+2*R),
+    ...Object.keys(nb).map(k=>TX.rewStat(statText(k,nb[k]))),TX.rewSet(D.SETS[R+1].n),TX.rewDepths];
   return {R,next:R+1,ok:reqs.every(r=>r.ok),reqs,rewards,set:D.SETS[R+1],fee}};
 
 // ---- loot & pickups (economy) ----
@@ -190,8 +191,8 @@ function addLootItem(G,it,summary){ // auto-sell + bag cap
 // called by sim when a drop is collected
 function collect(d){const run=Game.run;return commit(G=>{
   if(d.kind==='gold'){G.gold+=d.amt;if(run)run.gold+=d.amt;emitText(`+${d.amt}`,'#e8b94a',d)}
-  else if(d.kind==='potion'){G.potions++;emitText('+1 poțiune','#e0566a',d)}
-  else if(d.kind==='mat'){G.mats[d.mat]+=d.n;if(run)run.mats[d.mat]=(run.mats[d.mat]||0)+d.n;emitText(`+${d.n} ${D.MATS[d.mat].n}`,D.MATS[d.mat].c,d)}
+  else if(d.kind==='potion'){G.potions++;emitText(TX.potionPick,'#e0566a',d)}
+  else if(d.kind==='mat'){G.mats[d.mat]+=d.n;if(run)run.mats[d.mat]=(run.mats[d.mat]||0)+d.n;emitText(TX.matPick(d.n,D.MATS[d.mat].n),D.MATS[d.mat].c,d)}
   else if(d.kind==='item'){const r=addLootItem(G,d.item,run);if(r==='bag'){toast(d.item.name,d.item.rarity==='set'?SET[d.item.set].color:D.RAR[d.item.rarity].c);if(d.item.rarity==='set'||d.item.rarity==='legendary')emit('announce',d.item.name,d.item.rarity==='set'?SET[d.item.set].n:'Legendar')}}
   emit('pickup',d)})}
 function emitText(t,c,d){Game.texts.push({x:d.x,y:d.y,t,c,a:0,life:1})}
@@ -220,47 +221,47 @@ function xpFor(e){const G=Game.G,run=Game.run;if(G.level>=Game.maxLevel())return
   const pen=acc.slice(0,2).includes(run.d.mobTier)?1:.4;
   return Math.ceil(Game.xpNeed()*share*pen*(G.elix.minte>0?1.5:1))}
 function gainXP(n){if(!n)return;commit(G=>{if(Game.run)Game.run.xp+=n;G.xp+=n;
-  while(G.level<Game.maxLevel()&&G.xp>=Game.xpNeed()){G.xp-=Game.xpNeed();G.level++;emit('levelup',G.level);emit('announce',`Nivelul ${G.level}`,'Ai primit un punct de abilitate');
+  while(G.level<Game.maxLevel()&&G.xp>=Game.xpNeed()){G.xp-=Game.xpNeed();G.level++;emit('levelup',G.level);emit('announce',TX.levelUp(G.level),TX.levelUpSub);
     if(Game.P){Game.fx.push({id:Game.nid(),type:'levelup',x:Game.P.x,y:Game.P.y,r0:10,r1:90,t:0,dur:.7,c:'#ffb27a',w:4})}}
   if(G.level>=Game.maxLevel())G.xp=Math.min(G.xp,Game.xpNeed());});
   if(Game.P){Game.P.hp=Math.max(Game.P.hp,0)}}
 
 // ---- actions (all through commit) ----
-Game.equip=uid=>{const f=Game.findItem(uid);if(!f||f.where!=='bag')return fail('Obiectul nu e în rucsac.');
-  return commit(G=>{const it=G.bag.splice(f.index,1)[0];const old=G.equip[it.slot];G.equip[it.slot]=it;if(old)G.bag.push(old);return ok(`Ai echipat ${it.name}.`)})};
-Game.unequip=slot=>{const G=Game.G;if(!G.equip[slot])return fail('Slotul e gol.');if(G.bag.length>=40)return fail('Rucsacul e plin.');
-  return commit(G=>{G.bag.push(G.equip[slot]);G.equip[slot]=null;return ok('Scos în rucsac.')})};
-Game.sell=uid=>{const f=Game.findItem(uid);if(!f||f.where!=='bag')return fail('Doar obiectele din rucsac se pot vinde.');if(f.it.rarity==='set')return fail('Piesele de set nu se vând; le poți topi.');
-  return commit(G=>{G.bag.splice(f.index,1);const g=sellPrice(f.it);G.gold+=g;return ok(`Vândut pentru ${g} aur.`,{gold:g})})};
+Game.equip=uid=>{const f=Game.findItem(uid);if(!f||f.where!=='bag')return fail(TX.notInBag);
+  return commit(G=>{const it=G.bag.splice(f.index,1)[0];const old=G.equip[it.slot];G.equip[it.slot]=it;if(old)G.bag.push(old);return ok(TX.equipped(it.name))})};
+Game.unequip=slot=>{const G=Game.G;if(!G.equip[slot])return fail(TX.slotEmpty);if(G.bag.length>=40)return fail(TX.bagFull);
+  return commit(G=>{G.bag.push(G.equip[slot]);G.equip[slot]=null;return ok(TX.unequipped)})};
+Game.sell=uid=>{const f=Game.findItem(uid);if(!f||f.where!=='bag')return fail(TX.sellOnlyBag);if(f.it.rarity==='set')return fail(TX.sellNoSet);
+  return commit(G=>{G.bag.splice(f.index,1);const g=sellPrice(f.it);G.gold+=g;return ok(TX.sold(g),{gold:g})})};
 Game.sellJunk=()=>commit(G=>{let g=0,n=0;G.bag=G.bag.filter(it=>{if(it.rarity==='common'||it.rarity==='magic'){g+=sellPrice(it);n++;return false}return true});G.gold+=g;
-  return n?ok(`Ai vândut ${n} obiecte pentru ${g} aur.`,{gold:g}):ok('Nimic de vândut.')});
-Game.salvage=uid=>{const f=Game.findItem(uid);if(!f||f.where!=='bag')return fail('Doar obiectele din rucsac se pot topi.');
+  return n?ok(TX.soldMany(n,g),{gold:g}):ok(TX.nothingToSell)});
+Game.salvage=uid=>{const f=Game.findItem(uid);if(!f||f.where!=='bag')return fail(TX.salvageOnlyBag);
   return commit(G=>{G.bag.splice(f.index,1);const it=f.it,got={};
-    if(it.rarity==='set'){got.praf=15;got.cristal=1}else if(it.rarity==='legendary'){got.stone=8;got.praf=5}else if(it.rarity==='rare')got.stone=3;else if(it.rarity==='magic')got.stone=1;else{G.gold+=sellPrice(it);return ok('Topit pentru aur.')}
-    for(const k in got)G.mats[k]+=got[k];return ok('Ai topit: '+Object.entries(got).map(([k,v])=>`${v} ${D.MATS[k].n}`).join(', '),{got})})};
-Game.upgrade=(uid,o={})=>{const inf=Game.upgradeInfo(uid);if(inf.max)return fail('Obiectul e deja +15.');if(!inf.can)return fail('Nu ai destule pietre sau aur.');
+    if(it.rarity==='set'){got.praf=15;got.cristal=1}else if(it.rarity==='legendary'){got.stone=8;got.praf=5}else if(it.rarity==='rare')got.stone=3;else if(it.rarity==='magic')got.stone=1;else{G.gold+=sellPrice(it);return ok(TX.salvagedGold)}
+    for(const k in got)G.mats[k]+=got[k];return ok(TX.salvaged(Object.entries(got).map(([k,v])=>`${v} ${D.MATS[k].n}`).join(', ')),{got})})};
+Game.upgrade=(uid,o={})=>{const inf=Game.upgradeInfo(uid);if(inf.max)return fail(TX.upgMax);if(!inf.can)return fail(TX.upgCant);
   const G=Game.G;const useLuck=o.luck&&G.mats.luck>0;const useProt=inf.protectNeeded&&(o.protect||G.auto.autoProtect)&&G.mats.protect>0;
   return commit(G=>{const it=Game.findItem(uid).it;G.mats.stone-=inf.stones;G.gold-=inf.gold;if(useLuck)G.mats.luck--;
     const chance=Math.min(100,inf.chance+(useLuck?10:0));const from=it.plus;
-    if(rng()*100<chance){it.plus++;it.fail=0;return ok(`Succes! ${it.name} +${it.plus}`,{success:true,from,to:it.plus})}
-    it.fail=(it.fail||0)+1;let msg='Întărirea a eșuat.';
-    if(inf.to>=10){if(useProt){G.mats.protect--;msg+=' Pecetea de Ocrotire a păstrat nivelul.'}else{it.plus=Math.max(0,it.plus-1);msg+=` Obiectul a scăzut la +${it.plus}.`}}
+    if(rng()*100<chance){it.plus++;it.fail=0;return ok(TX.upgOk(it.name,it.plus),{success:true,from,to:it.plus})}
+    it.fail=(it.fail||0)+1;let msg=TX.upgFail;
+    if(inf.to>=10){if(useProt){G.mats.protect--;msg+=TX.upgProtected}else{it.plus=Math.max(0,it.plus-1);msg+=TX.upgDropped(it.plus)}}
     toast(msg,'#e5594d');return {ok:true,success:false,msg,from,to:it.plus}})};
-Game.evolve=uid=>{const inf=Game.evolveInfo(uid);if(inf.max)return fail('Piesa are deja ★5.');if(!inf.can)return fail('Nu ai destule materiale.');
-  return commit(G=>{const it=Game.findItem(uid).it;const c=inf.cost;G.mats.praf-=c.praf;G.mats.cristal-=c.cristal;G.mats.esenta-=c.esenta;G.gold-=c.gold;it.stars++;return ok(`${it.name} a evoluat la ★${it.stars}!`,{stars:it.stars})})};
-Game.reforge=uid=>{const f=Game.findItem(uid);if(!f)return fail('Obiect inexistent.');const it=f.it;if(it.rarity==='set'||!Object.keys(it.aff).length)return fail('Acest obiect nu se poate reforja.');
-  const price=300*it.T;if(Game.G.gold<price)return fail(`Ai nevoie de ${price} aur.`);
+Game.evolve=uid=>{const inf=Game.evolveInfo(uid);if(inf.max)return fail(TX.evoMax);if(!inf.can)return fail(TX.evoCant);
+  return commit(G=>{const it=Game.findItem(uid).it;const c=inf.cost;G.mats.praf-=c.praf;G.mats.cristal-=c.cristal;G.mats.esenta-=c.esenta;G.gold-=c.gold;it.stars++;return ok(TX.evoOk(it.name,it.stars),{stars:it.stars})})};
+Game.reforge=uid=>{const f=Game.findItem(uid);if(!f)return fail(TX.noItem);const it=f.it;if(it.rarity==='set'||!Object.keys(it.aff).length)return fail(TX.noReforge);
+  const price=300*it.T;if(Game.G.gold<price)return fail(TX.needGold(price));
   return commit(G=>{G.gold-=price;const keys=Object.keys(it.aff);const old=rpick(keys);delete it.aff[old];
     const pool=D.AFFIX.filter(a=>(!a.only||a.only.includes(it.slot))&&(!a.no||!a.no.includes(it.slot))&&!(a.k in it.aff));const a=rpick(pool);it.aff[a.k]=rollAff(it,a.k);
-    return ok(`Reforjat: ${statText(a.k,it.aff[a.k])}`)})};
+    return ok(TX.reforged(statText(a.k,it.aff[a.k])))})};
 Game.reforgePrice=uid=>{const f=Game.findItem(uid);return f?300*f.it.T:0};
 Game.shopPrice=(shopId,itemId)=>{const it=D.SHOPS[shopId].items.find(x=>x.id===itemId);return it.price(Game.shopT())};
-Game.buy=(shopId,itemId,o={})=>{const sh=D.SHOPS[shopId];const def=sh&&sh.items.find(x=>x.id===itemId);if(!def)return fail('Marfă inexistentă.');
+Game.buy=(shopId,itemId,o={})=>{const sh=D.SHOPS[shopId];const def=sh&&sh.items.find(x=>x.id===itemId);if(!def)return fail(TX.noWare);
   const G=Game.G,T=Game.shopT(),price=def.price(T),cur=def.cur==='esenta'?'esenta':'gold';
-  const have=cur==='gold'?G.gold:G.mats.esenta;if(have<price)return fail(cur==='gold'?'Nu ai destul aur.':'Nu ai destule: '+D.MATS.esenta.n+'.');
-  if(def.stock!==undefined&&(G.shop[itemId]||0)<=0)return fail('Stoc epuizat. Revine după ce învingi un gardian.');
-  if((itemId==='gearMagic'||itemId==='gearRare'||itemId==='setBox')&&G.bag.length>=40)return fail('Rucsacul e plin.');
-  if(itemId==='setBox'){const s=SET[o.set];if(!s||s.r>G.R)return fail('Alege un set deblocat.');if(!s.pieces[o.slot])return fail('Setul nu are această piesă.')}
+  const have=cur==='gold'?G.gold:G.mats.esenta;if(have<price)return fail(cur==='gold'?TX.noGold:TX.noMat(D.MATS.esenta.n));
+  if(def.stock!==undefined&&(G.shop[itemId]||0)<=0)return fail(TX.soldOut);
+  if((itemId==='gearMagic'||itemId==='gearRare'||itemId==='setBox')&&G.bag.length>=40)return fail(TX.bagFull);
+  if(itemId==='setBox'){const s=SET[o.set];if(!s||s.r>G.R)return fail(TX.pickSet);if(!s.pieces[o.slot])return fail(TX.noPiece)}
   return commit(G=>{if(cur==='gold')G.gold-=price;else G.mats.esenta-=price;if(def.stock!==undefined)G.shop[itemId]--;
     switch(itemId){
       case 'pot':G.potions++;break;case 'pot10':G.potions+=10;break;
@@ -270,17 +271,17 @@ Game.buy=(shopId,itemId,o={})=>{const sh=D.SHOPS[shopId];const def=sh&&sh.items.
       case 'eFurie':G.elix.furie+=3;break;case 'eNoroc':G.elix.noroc+=3;break;case 'eMinte':G.elix.minte+=3;break;
       case 'respec':G.ranks={...BASE_RANKS};break;
       case 'setBox':G.bag.push(genSetPiece(G,o.set,o.slot));break;}
-    return ok(`Ai cumpărat: ${def.n}.`)})};
-Game.refreshShop=()=>{const T=Game.shopT(),p=100*T;if(Game.G.gold<p)return fail(`Ai nevoie de ${p} aur.`);
-  return commit(G=>{G.gold-=p;G.shop={gearMagic:4,gearRare:2,praf:20};return ok('Târgul și-a reînnoit marfa.')})};
+    return ok(TX.bought(def.n))})};
+Game.refreshShop=()=>{const T=Game.shopT(),p=100*T;if(Game.G.gold<p)return fail(TX.needGold(p));
+  return commit(G=>{G.gold-=p;G.shop={gearMagic:4,gearRare:2,praf:20};return ok(TX.shopRefreshed)})};
 Game.refreshPrice=()=>100*Game.shopT();
-Game.skillUp=id=>{const G=Game.G;if(!D.SK[id])return fail('Abilitate necunoscută.');if(Game.skillPoints()<=0)return fail('Nu ai puncte de abilitate.');if(G.ranks[id]>=Game.rankCap())return fail('Rang maxim.');
-  return commit(G=>{G.ranks[id]++;return ok(`${D.SK[id].n} rang ${G.ranks[id]}.`)})};
-Game.respec=()=>commit(G=>{G.ranks={...BASE_RANKS};return ok('Abilitățile au fost resetate.')});
-Game.reborn=()=>{const inf=Game.rebornInfo();if(!inf.ok)return fail('Nu îndeplinești condițiile Renașterii.');
+Game.skillUp=id=>{const G=Game.G;if(!D.SK[id])return fail(TX.unknownSkill);if(Game.skillPoints()<=0)return fail(TX.noPoints);if(G.ranks[id]>=Game.rankCap())return fail(TX.maxRank);
+  return commit(G=>{G.ranks[id]++;return ok(TX.ranked(D.SK[id].n,G.ranks[id]))})};
+Game.respec=()=>commit(G=>{G.ranks={...BASE_RANKS};return ok(TX.respec)});
+Game.reborn=()=>{const inf=Game.rebornInfo();if(!inf.ok)return fail(TX.rebornCant);
   const res=commit(G=>{G.gold-=inf.fee;G.R++;G.level=1;G.xp=0;G.ranks={...BASE_RANKS};G.mats.esenta+=10+5*G.R;
-    const first=D.DUNGEONS.find(d=>d.minReborn===G.R);if(first)G.cur=first.id;return ok(`Renașterea ${G.R}!`,{R:G.R})});
-  emit('reborn',Game.G.R);emit('announce',`Renașterea ${Game.G.R}`,`Phoenixul și-a recăpătat o pană · setul ${D.SETS[Game.G.R].n} s-a deschis`);Game.save();
+    const first=D.DUNGEONS.find(d=>d.minReborn===G.R);if(first)G.cur=first.id;return ok(TX.reborn(G.R),{R:G.R})});
+  emit('reborn',Game.G.R);emit('announce',TX.rebornAnn(Game.G.R),TX.rebornAnnSub(D.SETS[Game.G.R].n));Game.save();
   if(Game.P){Game.P.hp=S.maxHp;Game.P.mp=S.maxMp}return res};
 Game.setAuto=(k,v)=>commit(G=>{G.auto[k]=v;return ok()});
 Game.setAutoSell=(rar,v)=>commit(G=>{G.auto.autoSell[rar]=v;return ok()});
@@ -344,12 +345,12 @@ Game.init=()=>{let s=null;try{s=JSON.parse(localStorage.getItem(LS))}catch(e){}
   Game.G=s&&s.v===3?Object.assign(freshG(),s):freshG();Game.G.auto=Object.assign(JSON.parse(JSON.stringify(D.AUTO_DEFAULT)),Game.G.auto||{});
   if(!Game.G.equip.weapon&&!Game.G.bag.length&&Game.G.level===1&&!s)giveStarter(Game.G);
   Game.P=freshP();recalc();Game.P.hp=S.maxHp;Game.P.mp=S.maxMp;buildWorld(0);setState('title')};
-function giveStarter(G){const it={uid:uidOf(G),slot:'weapon',wtype:'sword',T:1,rarity:'common',name:'Sabie ruginită',base:{min:6,max:9,aps:1.5},aff:{},plus:0,stars:0,fail:0};G.equip.weapon=it}
+function giveStarter(G){const it={uid:uidOf(G),slot:'weapon',wtype:'sword',T:1,rarity:'common',name:STR.gen.starter,base:{min:6,max:9,aps:1.5},aff:{},plus:0,stars:0,fail:0};G.equip.weapon=it}
 Game.newGame=()=>{Game.G=freshG();commit(G=>giveStarter(G));Game.save();Game.P=freshP();recalc();Game.P.hp=S.maxHp;Game.P.mp=S.maxMp;return ok()};
-Game.startRun=dId=>{const d=DUN[dId||Game.G.cur];if(!d)return fail('Adânc necunoscut.');const st=Game.dungeonState(d);if(!st.unlocked)return fail(st.reason);
+Game.startRun=dId=>{const d=DUN[dId||Game.G.cur];if(!d)return fail(TX.unknownDepth);const st=Game.dungeonState(d);if(!st.unlocked)return fail(st.reason);
   commit(G=>{G.cur=d.id;if(G.potions<3)G.potions=3});Game.P=freshP();recalc();Game.P.hp=S.maxHp;Game.P.mp=S.maxMp;
   Game.run={d,kills:0,quota:d.kills,bossSpawned:false,boss:null,bossT:-1,endT:-1,t:0,gold:0,xp:0,loot:[],mats:{}};
-  buildWorld(d.theme);spawnT=1.2;setState('play');emit('announce',d.n,`Învinge ${d.kills} de creaturi, apoi gardianul`);return ok()};
+  buildWorld(d.theme);spawnT=1.2;setState('play');emit('announce',d.n,TX.runAnnSub(d.kills));return ok()};
 Game.retry=()=>Game.startRun(Game.G.cur);
 Game.leave=()=>{if(Game.state==='play'&&Game.run)settleRun(false);Game.run=null;Game.P=freshP();recalc();Game.P.hp=S.maxHp;buildWorld(0);setState('title')};
 function endRun(win){const run=Game.run;settleRun(win);setState(win?'reward':'dead');
@@ -359,7 +360,7 @@ function endRun(win){const run=Game.run;settleRun(win);setState(win?'reward':'de
 function mkEnemy(type,x,y,elite,tier){const d=D.EN[type],hp=Game.mobHp(tier)*d.hpM,dmg=Game.mobDmg(tier)*d.dmgM;
   const e={id:Game.nid(),type,n:d.n,x,y,r:d.r,hp,maxHp:hp,dmg,sp:d.sp,ai:d.ai,range:d.range||0,cdMax:d.cd,cd:cr(.3,d.cd),ps:d.ps,homing:!!d.homing,
     aggro:true,wind:0,flash:0,slow:0,frozen:0,vuln:0,vulnPct:0,ph:crand()*6,kx:0,ky:0,spawnT:.6,elite:false,boss:false};
-  if(elite){e.elite=true;e.affix=cpick(D.ELITE_AFF);e.hp*=4;e.maxHp=e.hp;e.dmg*=1.6;e.r+=3;e.n=`${e.n} ${e.affix}`;if(e.affix==='Iute')e.sp*=1.45}
+  if(elite){e.elite=true;e.affix=cpick(D.ELITE_AFF);e.hp*=4;e.maxHp=e.hp;e.dmg*=1.6;e.r+=3;e.n=`${e.n} ${STR.eliteAff[e.affix]}`;if(e.affix==='iute')e.sp*=1.45}
   return e}
 function spawnPack(){const run=Game.run,d=run.d;const alive=Game.enemies.filter(e=>!e.summoned&&!e.boss).length;
   const cap=7+Math.min(5,d.mobTier-1);const left=run.quota-run.kills-alive;if(left<=0||alive>=cap)return;const n=Math.min(d.mobTier<=1?cri(2,4):cri(3,6),left,cap-alive);
@@ -383,7 +384,7 @@ function takeDamage(amt,src){const P=P_();if(P.inv>0||P.dead)return;const t=Game
 function heal(n){const P=P_();P.hp=Math.min(S.maxHp,P.hp+n)}
 function hitEnemy(e,amt,type,proc){if(e.dead||e.spawnT>0&&!e.boss)return;
   let m=1;if(type==='fire')m+=S.fire/100;else if(type==='cold')m+=S.cold/100;else if(type==='light')m+=S.light/100;
-  if(e.vuln>0)m+=e.vulnPct/100;if(e.affix==='Ferecat')m*=.6;if(e.boss&&S.pw.bossDmg)m*=1+S.pw.bossDmg/100;
+  if(e.vuln>0)m+=e.vulnPct/100;if(e.affix==='ferecat')m*=.6;if(e.boss&&S.pw.bossDmg)m*=1+S.pw.bossDmg/100;
   if(S.pw.execute&&e.hp/e.maxHp<(S.pw.executeThr||30)/100)m*=1+S.pw.execute/100;
   const crit=crand()*100<S.crit;if(crit)m*=1+S.critDmg/100;const d=Math.max(1,Math.round(amt*m));
   e.hp-=d;e.flash=.1;
@@ -391,18 +392,18 @@ function hitEnemy(e,amt,type,proc){if(e.dead||e.spawnT>0&&!e.boss)return;
   Game.texts.push({x:e.x+cr(-6,6),y:e.y-e.r-6,t:crit?d+'!':String(d),c:col,a:0,life:crit?1:.8,big:crit});
   if(proc&&S.lifeHit)heal(S.lifeHit);if(S.pw.lifesteal)heal(d*S.pw.lifesteal/100);
   if(proc&&S.pw.stunChance&&!e.boss&&crand()*100<S.pw.stunChance)e.frozen=Math.max(e.frozen,.6);
-  if(e.affix==='Însetat')e.hp=Math.min(e.maxHp,e.hp+d*.1);
+  if(e.affix==='insetat')e.hp=Math.min(e.maxHp,e.hp+d*.1);
   for(let i=0;i<3;i++)Game.parts.push({x:e.x,y:e.y,vx:cr(-90,90),vy:cr(-90,90),t:0,life:.35,c:type==='fire'?'#ff8a3a':type==='cold'?'#bfe8ff':e.type==='skeleton'||e.kind==='bone'?'#e8e0cc':'#8f2a2a',s:2.5});
   if(e.hp<=0)killEnemy(e)}
 function knock(e,a,f){if(e.boss)return;e.kx+=Math.cos(a)*f;e.ky+=Math.sin(a)*f}
 function killEnemy(e){if(e.dead)return;e.dead=true;const run=Game.run;
   for(let i=0;i<10;i++)Game.parts.push({x:e.x,y:e.y,vx:cr(-120,120),vy:cr(-120,120),t:0,life:.6,c:e.boss?'#ffcf7a':'#6b5f55',s:3});
-  if(e.affix==='Fumegând')Game.hazards.push({id:Game.nid(),x:e.x,y:e.y,r:62,t:0,delay:.8,dmg:e.dmg*1.2,c:'#ff7a3a'});
+  if(e.affix==='fumegand')Game.hazards.push({id:Game.nid(),x:e.x,y:e.y,r:62,t:0,delay:.8,dmg:e.dmg*1.2,c:'#ff7a3a'});
   const loot=lootFor(e);if(loot.pityNext!==undefined)run.pityNext=loot.pityNext;
   for(const l of loot){let x=e.x,y=e.y;for(let k=0;k<6;k++){const nx=e.x+cr(-26,26),ny=e.y+cr(-26,26);if(!collides(nx,ny,6)){x=nx;y=ny;break}}
     Game.drops.push({id:Game.nid(),x,y,b:crand()*6,t:0,...l})}
   gainXP(xpFor(e));Game.G.stats.kills++;
-  if(e.boss){shake=.6;emit('bossDead',e);emit('announce',`${e.n} a căzut!`,'Adâncul e curățat');run.endT=2.2}
+  if(e.boss){shake=.6;emit('bossDead',e);emit('announce',TX.bossDown(e.n),TX.bossDownSub);run.endT=2.2}
   else if(!e.summoned){run.kills++;if(run.kills>=run.quota&&!run.bossSpawned&&run.bossT<0)run.bossT=1.2}}
 
 function rollDmg(){return cr(S.wmin,S.wmax)*S.dmgMul}
@@ -423,10 +424,10 @@ function chainLightning(free,aimPt){const P=P_(),r=Math.max(1,Game.G.ranks.chain
   for(let i=0;i<jumps&&cur;i++){hit.add(cur);pts.push({x:cur.x,y:cur.y});hitEnemy(cur,rollDmg()*mult,'light',false);let nx=null,nd=170;for(const e of Game.enemies){if(e.dead||hit.has(e))continue;const d=dist(e,cur);if(d<nd){nd=d;nx=e}}cur=nx}
   Game.fx.push({id:Game.nid(),type:'bolt',pts,t:0,dur:.22});return true}
 Game.cast=id=>{const P=P_(),G=Game.G;if(!P||P.dead||Game.state!=='play')return {ok:false,msg:''};
-  if(id==='potion'){if(G.potions<=0)return fail('Nu mai ai poțiuni.');if(P.cds.potion>0)return {ok:false,msg:''};if(P.hp>=S.maxHp)return {ok:false,msg:'Viața e plină.'};
+  if(id==='potion'){if(G.potions<=0)return fail(TX.noPotions);if(P.cds.potion>0)return {ok:false,msg:''};if(P.hp>=S.maxHp)return {ok:false,msg:TX.fullHp};
     commit(G=>{G.potions--});P.cds.potion=1.5;heal(S.maxHp*.4);Game.texts.push({x:P.x,y:P.y-20,t:'+'+Math.round(S.maxHp*.4),c:'#7be08f',a:0,life:1});return ok()}
-  const sk=D.SK[id];if(!sk||sk.passive)return {ok:false,msg:''};const r=G.ranks[id];if(!r)return fail(`${sk.n} nu e învățată.`);
-  if(P.cds[id]>0)return {ok:false,msg:''};if(P.mp<sk.mp)return {ok:false,msg:'Mană insuficientă'};
+  const sk=D.SK[id];if(!sk||sk.passive)return {ok:false,msg:''};const r=G.ranks[id];if(!r)return fail(TX.notLearned(sk.n));
+  if(P.cds[id]>0)return {ok:false,msg:''};if(P.mp<sk.mp)return {ok:false,msg:TX.noMana};
   let cd=sk.cd;if(id==='dash')cd=Math.max(1,3-.2*(r-1));if(id==='frost'&&S.pw.frostCdr)cd*=1-Math.min(70,S.pw.frostCdr)/100;
   if(id==='whirl'){const rad=78*(1+(S.pw.whirlRadius||0)/100),mult=(1.6+.3*(r-1))*(1+(S.pw.whirlDmg||0)/100);P.whirlT=.35;
     for(const e of Game.enemies){if(e.dead)continue;if(dist(P,e)<rad+e.r){hitEnemy(e,rollDmg()*mult,'phys',true);knock(e,Math.atan2(e.y-P.y,e.x-P.x),160)}}
@@ -436,7 +437,7 @@ Game.cast=id=>{const P=P_(),G=Game.G;if(!P||P.dead||Game.state!=='play')return {
     for(const e of Game.enemies){if(e.dead||dist(P,e)>rad+e.r)continue;hitEnemy(e,rollDmg()*mult,'cold',false);e.slow=3;if(r>=3&&!e.boss)e.frozen=1;if(S.pw.frostVuln){e.vuln=4;e.vulnPct=S.pw.frostVuln}}
     Game.fx.push({id:Game.nid(),type:'ring',x:P.x,y:P.y,r0:10,r1:rad,t:0,dur:.45,c:'#9fdcff',w:8});
     for(let i=0;i<24;i++){const a=i/24*Math.PI*2;Game.parts.push({x:P.x,y:P.y,vx:Math.cos(a)*300,vy:Math.sin(a)*300,t:0,life:.45,c:'#dff4ff',s:3})}}
-  else if(id==='chain'){if(!chainLightning(false,Game.input.aim))return {ok:false,msg:'Niciun inamic în rază'}}
+  else if(id==='chain'){if(!chainLightning(false,Game.input.aim))return {ok:false,msg:TX.noTarget}}
   else if(id==='dash'){const mv=Game.input.move;let dx,dy;if(!G.auto.on&&(mv.x||mv.y)){dx=mv.x;dy=mv.y}else{dx=Math.cos(P.face);dy=Math.sin(P.face)}
     const l=Math.hypot(dx,dy)||1;const len=130+r*10,ox=P.x,oy=P.y;moveEnt(P,dx/l*len,dy/l*len);P.inv=.3+(S.pw.dashInvuln||0);
     for(let i=0;i<12;i++){const k=i/12;Game.parts.push({x:ox+(P.x-ox)*k,y:oy+(P.y-oy)*k,vx:cr(-20,20),vy:cr(-20,20),t:0,life:.4,c:'#7fd1c7',s:4})}}
@@ -498,14 +499,14 @@ function updateEnemies(dt){const P=P_();
     const dx=P.x-a.x,dy=P.y-a.y,rr2=a.r+P.r,d2=dx*dx+dy*dy;if(d2<rr2*rr2&&d2>.01&&!a.boss){const dd=Math.sqrt(d2);moveEnt(a,-dx/dd*(rr2-dd),-dy/dd*(rr2-dd))}}
   Game.enemies=Game.enemies.filter(e=>!e.dead)}
 function bossAI(b,dt,d,sp){const P=P_();
-  if(!b.ph2&&b.hp<b.maxHp*.5){b.ph2=true;toast(`${b.n} se înfurie!`,'#ff8a6a');b.t=.6}
+  if(!b.ph2&&b.hp<b.maxHp*.5){b.ph2=true;toast(TX.bossEnrage(b.n),'#ff8a6a');b.t=.6}
   const k=b.kind,ph=b.ph2;b.t-=dt;b.cd-=dt;
   if(b.wind>0){b.wind-=dt;if(b.wind<=0&&d<b.r+P.r+30)takeDamage(b.dmg,b)}else if(d<b.r+P.r+18&&b.cd<=0&&k!=='witch'){b.wind=.45;b.cd=1.3}
   if(k==='bone'){if(d>b.r+P.r+10)chase(b,sp*(ph?1.4:1),dt);
     if(b.t<=0){const r=crand();
       if(d<130&&r<.4)Game.hazards.push({id:Game.nid(),x:b.x,y:b.y,r:100,t:0,delay:.75,dmg:b.dmg*1.3,c:'#e0c080'});
       else if(r<.78){const n=ph?3:1;for(let i=0;i<n;i++)Game.hazards.push({id:Game.nid(),x:P.x+(i?cr(-80,80):0),y:P.y+(i?cr(-80,80):0),r:62,t:0,delay:.9,dmg:b.dmg*1.5,c:'#e0c080'})}
-      else{const n=ph?4:2;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=b.x+Math.cos(a)*50,y=b.y+Math.sin(a)*50;if(!collides(x,y,12)){const s=mkEnemy('skeleton',x,y,false,Game.run.d.mobTier);s.summoned=true;s.hp*=.5;s.maxHp=s.hp;Game.enemies.push(s)}}toast('Gardianul ridică morții!','#e8e0cc')}
+      else{const n=ph?4:2;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=b.x+Math.cos(a)*50,y=b.y+Math.sin(a)*50;if(!collides(x,y,12)){const s=mkEnemy('skeleton',x,y,false,Game.run.d.mobTier);s.summoned=true;s.hp*=.5;s.maxHp=s.hp;Game.enemies.push(s)}}toast(TX.bossSummon,'#e8e0cc')}
       b.t=ph?1.7:2.6}}
   else if(k==='witch'){if(d<190){const a=Math.atan2(b.y-P.y,b.x-P.x);moveEnt(b,Math.cos(a)*sp*dt,Math.sin(a)*sp*dt)}else if(d>330)chase(b,sp,dt);
     if(b.spiral>0){b.spiral-=dt;b.sa+=dt*2.6;b.spT=(b.spT||0)-dt;if(b.spT<=0){b.spT=.11;for(let i=0;i<3;i++)eShoot(b,b.sa+i*Math.PI*2/3,150,b.dmg*.6,'orbW')}}
@@ -515,7 +516,7 @@ function bossAI(b,dt,d,sp){const P=P_();
       else if(r<.85||!ph){for(let i=0;i<14;i++)Game.parts.push({x:b.x,y:b.y,vx:cr(-120,120),vy:cr(-120,120),t:0,life:.5,c:'#b394ff',s:4});
         const p=tileNear(5,10);b.x=p.x;b.y=p.y;Game.fx.push({id:Game.nid(),type:'ring',x:b.x,y:b.y,r0:5,r1:50,t:0,dur:.4,c:'#b394ff',w:4});
         for(let i=0;i<10;i++)eShoot(b,i/10*Math.PI*2,150,b.dmg*.6,'orbW')}
-      else{b.spiral=2.6;toast('Vrăjitoarea țese o spirală!','#b394ff')}
+      else{b.spiral=2.6;toast(TX.bossSpiral,'#b394ff')}
       b.t=ph?1.4:2.1}}
   else if(k==='ice'){if(b.charge){const c=b.charge;
       if(c.wind>0)c.wind-=dt;else{c.time-=dt;const hit=moveEnt(b,c.dx*520*dt,c.dy*520*dt);if(!c.hitP&&dist(b,P)<b.r+P.r){c.hitP=true;takeDamage(b.dmg*1.6,b)}

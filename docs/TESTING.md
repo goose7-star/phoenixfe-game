@@ -51,3 +51,19 @@ Notă: `npm run sim` afișează timpul minim și maxim pentru TOATE rulările, i
 
 Statut: criteriul ≥ 16/20 este **ACCEPTAT CA BASELINE, NU PASS** (decizia proprietarului). Optimizarea echilibrului este o etapă separată.
 
+
+## Instantanee de text (Faza 1, P1.1)
+
+Dovada că mutarea textelor în `client/strings.ro.js` nu schimbă nimic din ce vede jucătorul și nimic din salvări.
+
+| Test | Ce compară | Referință |
+| --- | --- | --- |
+| `client/test/unit/strings.test.js` | Toate tabelele `DATA` (funcțiile de descriere evaluate pe trepte 1–12), mesajele tuturor acțiunilor (cumpărare, întărire, evoluție, reforjare, topire, vânzare, abilități, Renaștere R0→R5), evenimentele cu text, informațiile afișate și șirul salvării după scenariu și după o coborâre d1 | `client/test/fixtures/text-snapshot/logic.json` |
+| idem | Nicio literă cu diacritice în `data.js`, `game.js`, `ui.js`, `main.js`, `render.js` în afara comentariilor; `index.html` fără text vizibil; ordinea scripturilor | – |
+| `client/test/e2e/ui-text.e2e.test.js` | Textul vizibil și atributele (`aria-label`, `title`) din: ecranul de titlu, HUD, toate cele 8 tab-uri, cei 3 negustori, fiecare fișă de obiect, forja pentru fiecare obiect, ecranul de moarte și cel de răsplată; pentru 3 salvări (nouă, bogată R5, după o coborâre); pe surse și pe `dist/index.html` | `client/test/fixtures/text-snapshot/ui.json` |
+
+Generatoarele: `client/test/helpers/text-snapshot.js` și `client/test/helpers/ui-text-snapshot.js` (deterministe: `Game.seed`, bucla de joc oprită în timpul capturilor; verificat prin două rulări identice).
+
+`ui.json` a fost generat pe codul din `main` (5d87c77), înainte de orice schimbare. `logic.json` e identic cu ieșirea codului din `main`, cu o singură diferență intenționată: `DATA.ELITE_AFF` conține acum id-uri (`iute`, `ferecat`, `fumegand`, `insetat`) în loc de nume afișate; numele vin din `STR.eliteAff`, iar textul afișat al elitelor e același.
+
+La pasul P1.3 (aplicarea numelor noi), aceste instantanee se regenerează intenționat; diferența lor este chiar lista schimbărilor de text, revizuită înainte de aprobare.

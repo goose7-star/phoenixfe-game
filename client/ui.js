@@ -1,11 +1,12 @@
 /* Adâncurile lui Morvan — UI layer (HUD, menus, overlays, input). Talks only to Game / Render / DATA. */
 (function(){
 'use strict';
-const GAME_TITLE='Adâncurile lui Morvan';
-const GAME_TAG='Ultima flacără a Phoenixului e în felinarul tău';
+const U=window.STR.ui; // textele: client/strings.ro.js
+const GAME_TITLE=U.title;
+const GAME_TAG=U.tag;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=n=>{n=Math.floor(+n||0);const a=Math.abs(n);if(a<1e4)return n.toLocaleString('ro-RO');if(a<1e6)return (n/1e3).toFixed(a<1e5?1:0).replace('.',',')+'k';return (n/1e6).toFixed(1).replace('.',',')+'M'};
+const fmt=n=>{n=Math.floor(+n||0);const a=Math.abs(n);if(a<1e4)return n.toLocaleString(U.locale);if(a<1e6)return (n/1e3).toFixed(a<1e5?1:0).replace('.',',')+'k';return (n/1e6).toFixed(1).replace('.',',')+'M'};
 const roman=n=>{if(!n)return '0';const m=[[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';for(const [v,r] of m)while(n>=v){s+=r;n-=v}return s};
 const D=()=>window.DATA||{};
 const G=()=>Game.G;
@@ -50,7 +51,7 @@ const MAT_IC={stone:'stone',praf:'praf',cristal:'cristal',esenta:'esenta',protec
 const MAT_COL={stone:'#c8b9a0',praf:'#ffd27a',cristal:'#bfe8f0',esenta:'#ff7a3a',protect:'#9fd0a8',luck:'#e9bf5f'};
 const SKILLS=['whirl','fireball','frost','chain','dash'];
 const KEYS={whirl:'1',fireball:'2',frost:'3',chain:'4',dash:'␣',potion:'Q'};
-const TABS=[['dung','Adâncuri','t_dung'],['hero','Erou','t_hero'],['bag','Rucsac','t_bag'],['forge','Forja','t_forge'],['shop','Târg','t_shop'],['skills','Abilități','t_skills'],['reborn','Renaștere','t_reborn'],['settings','Setări','t_set']];
+const TABS=[['dung',U.tabs.dung,'t_dung'],['hero',U.tabs.hero,'t_hero'],['bag',U.tabs.bag,'t_bag'],['forge',U.tabs.forge,'t_forge'],['shop',U.tabs.shop,'t_shop'],['skills',U.tabs.skills,'t_skills'],['reborn',U.tabs.reborn,'t_reborn'],['settings',U.tabs.settings,'t_set']];
 const SLOT_ORDER=['helm','amulet','weapon','ring','gloves','armor','boots'];
 
 const matName=k=>safe(()=>D().MATS[k].n,k);
@@ -62,9 +63,9 @@ const dungeons=()=>D().DUNGEONS||[];
 const itemIcon=it=>!it?'':(it.slot==='weapon'?(IC[it.wtype]||IC.sword):(IC[it.slot]||IC.box));
 function rarClass(it){if(!it)return '';if(it.set){return 'r-reborn'}return 'r-'+(it.rarity||'common')}
 function rarStyle(it){if(it&&it.set){const s=setOf(it.set);return s?`style="--set-c:${s.color}"`:''}return ''}
-function starsHTML(n,max=5,big=false,next=false){let s=`<span class="stars${big?' big':''}" aria-label="${n} din ${max} stele">`;for(let i=0;i<max;i++)s+=`<span class="${i<n?'on':(next&&i===n?'next':'')}">★</span>`;return s+'</span>'}
+function starsHTML(n,max=5,big=false,next=false){let s=`<span class="stars${big?' big':''}" aria-label="${U.starsAria(n,max)}">`;for(let i=0;i<max;i++)s+=`<span class="${i<n?'on':(next&&i===n?'next':'')}">★</span>`;return s+'</span>'}
 function upgBadge(it){if(!it||!it.plus)return '';return `<span class="upg-badge${it.plus>=15?' max':it.plus>=10?' hi':''}">+${it.plus}</span>`}
-function chip(k,n,extra=''){const c=k==='gold'?'var(--gold)':matColor(k);const t=k==='gold'?'Aur':matName(k);return `<span class="chip ${extra}" style="--cc:${c}" title="${esc(t)}"><i></i>${fmt(n)}</span>`}
+function chip(k,n,extra=''){const c=k==='gold'?'var(--gold)':matColor(k);const t=k==='gold'?U.gold:matName(k);return `<span class="chip ${extra}" style="--cc:${c}" title="${esc(t)}"><i></i>${fmt(n)}</span>`}
 
 /* ---------- DOM skeleton ---------- */
 let root,els={},tab='dung',sheetOpen=false,cardState=null,forgeSel=null,shopV='negustor',newUids=new Set(),countdown=null,announceT=0,bagSort=false,lastRunEnd=null,wasState=null;
@@ -77,28 +78,28 @@ function build(){
   <div class="hud" id="hud" hidden>
     <div class="hud-top">
       <div class="hud-player">
-        <div class="crest-wrap"><div class="crest plate" id="crest"><small>Nivel</small><span id="lvl">1</span></div><div class="reborn-badge" id="rbadge" title="Renaștere"><span></span></div></div>
+        <div class="crest-wrap"><div class="crest plate" id="crest"><small>${U.hud.level}</small><span id="lvl">1</span></div><div class="reborn-badge" id="rbadge" title="${U.hud.reborn}"><span></span></div></div>
         <div class="bars"><div class="bar hp" id="hpBar"><div class="ghost"></div><div class="fill"></div><div class="num"></div></div><div class="bar mp" id="mpBar"><div class="fill"></div></div></div>
       </div>
       <div class="hud-wallet" id="wallet"></div>
-      <div class="xp-line" id="xpLine" title="Experiență"></div>
+      <div class="xp-line" id="xpLine" title="${U.hud.xp}"></div>
       <div class="quota" id="quota" role="status"><div class="ticks"></div><span class="count" id="qCount"></span><span class="where" id="qWhere"></span></div>
     </div>
     <div class="hud-bottom">
       <div class="skill-row" id="skills"></div>
       <div class="hud-ctrl">
-        <button class="toggle" id="autoBtn" aria-pressed="true" title="Luptă automată (T)">AUTO</button>
-        <button class="toggle speed" id="speedBtn" data-x="1" title="Viteza jocului">1×</button>
-        <button class="btn-icon" id="menuBtn" aria-label="Deschide meniul (I)">${IC.menu}</button>
+        <button class="toggle" id="autoBtn" aria-pressed="true" title="${U.hud.autoTitle}">${U.hud.auto}</button>
+        <button class="toggle speed" id="speedBtn" data-x="1" title="${U.hud.speed}">1×</button>
+        <button class="btn-icon" id="menuBtn" aria-label="${U.hud.menu}">${IC.menu}</button>
       </div>
     </div>
   </div>
   <div class="toast-stack" id="toasts" aria-live="polite"></div>
   <div class="announce" id="announce" aria-live="polite"><div class="big"></div><div class="sub"></div></div>
   <div class="scrim" id="scrim" hidden></div>
-  <div class="sheet" id="sheet" role="dialog" aria-label="Meniu" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-label="${U.hud.sheet}" hidden>
     <div class="sheet-main">
-      <div class="sheet-head"><h2 id="sheetTitle"></h2><div class="sheet-wallet" id="sheetWallet"></div><button class="btn-icon" data-act="closeSheet" aria-label="Închide meniul">${IC.close}</button></div>
+      <div class="sheet-head"><h2 id="sheetTitle"></h2><div class="sheet-wallet" id="sheetWallet"></div><button class="btn-icon" data-act="closeSheet" aria-label="${U.hud.closeMenu}">${IC.close}</button></div>
       <div class="sheet-body" id="sheetBody"></div>
     </div>
     <nav class="tabbar" role="tablist" id="tabbar">${TABS.map(([id,n,ic])=>`<button class="tab" role="tab" data-tab="${id}" aria-selected="false">${IC[ic]}<span>${n}</span><span class="dot" hidden></span></button>`).join('')}</nav>
@@ -109,7 +110,7 @@ function build(){
   <div class="title-screen" id="title" hidden><div class="ambient">${motes(18)}</div><div id="titleIn"></div></div>`;
   ['hud','toasts','announce','scrim','sheet','cardWrap','reward','death','title','sheetBody','sheetTitle','sheetWallet','wallet','quota','qCount','qWhere','lvl','rbadge','hpBar','mpBar','xpLine','skills','autoBtn','speedBtn','tabbar','compare','rewardIn','titleIn'].forEach(id=>els[id]=$('#'+id));
   // skills row
-  els.skills.innerHTML=[...SKILLS,'potion'].map(id=>`<button class="skill plate" data-skill="${id}" aria-label="${esc(id==='potion'?'Poțiune':safe(()=>D().SK[id].n,id))}">${IC[id]}<span class="pip" hidden>A</span><span class="cd"></span><span class="k">${KEYS[id]}</span><span class="n"></span></button>`).join('');
+  els.skills.innerHTML=[...SKILLS,'potion'].map(id=>`<button class="skill plate" data-skill="${id}" aria-label="${esc(id==='potion'?U.hud.potion:safe(()=>D().SK[id].n,id))}">${IC[id]}<span class="pip" hidden>A</span><span class="cd"></span><span class="k">${KEYS[id]}</span><span class="n"></span></button>`).join('');
 }
 
 /* ---------- toasts / announce ---------- */
@@ -125,12 +126,12 @@ function showTitle(){
     const g=G();
     els.titleIn.innerHTML=`<div class="tag">${esc(GAME_TAG)}</div>
     <h1>${esc(GAME_TITLE).replace(' lui ','<span>lui ')}${GAME_TITLE.includes(' lui ')?'</span>':''}</h1>
-    <p class="blurb">Coboară sub muntele lui Morvan cu ultima flacără a Phoenixului. Felinarul te poartă singur la luptă; tu alegi drumul, armura și momentul renașterii.</p>
+    <p class="blurb">${U.titleScreen.blurb}</p>
     <div class="divider"></div>
     <ul class="title-menu">
-      ${has?`<li><button class="first" data-act="continue">Continuă<small>Nivelul ${g?g.level:1}${g&&g.R?` · Renașterea ${roman(g.R)}`:''}</small></button></li>`:''}
-      <li><button class="${has?'':'first'} ${confirmNew?'warn':''}" data-act="newGame">${confirmNew?'Apasă din nou: salvarea se șterge':(has?'Joc nou':'Începe coborârea')}</button></li>
-    </ul><div class="ver">v3 · prototip</div>`;
+      ${has?`<li><button class="first" data-act="continue">${U.titleScreen.cont}<small>${U.titleScreen.level(g?g.level:1)}${g&&g.R?U.titleScreen.reborn(roman(g.R)):''}</small></button></li>`:''}
+      <li><button class="${has?'':'first'} ${confirmNew?'warn':''}" data-act="newGame">${confirmNew?U.titleScreen.confirmNew:(has?U.titleScreen.newGame:U.titleScreen.start)}</button></li>
+    </ul><div class="ver">${U.titleScreen.ver}</div>`;
   };
   draw();
   els.titleIn.onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;
@@ -149,22 +150,22 @@ function renderTab(){
   const t=TABS.find(x=>x[0]===tab);els.sheetTitle.textContent=t[1];
   $$('.tab',els.tabbar).forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
   const body=els.sheetBody,st=body.scrollTop;
-  body.innerHTML=safe(()=>({dung:tabDung,hero:tabHero,bag:tabBag,forge:tabForge,shop:tabShop,skills:tabSkills,reborn:tabReborn,settings:tabSettings})[tab](),'<p class="empty">Nu am putut afișa această pagină.</p>');
+  body.innerHTML=safe(()=>({dung:tabDung,hero:tabHero,bag:tabBag,forge:tabForge,shop:tabShop,skills:tabSkills,reborn:tabReborn,settings:tabSettings})[tab](),`<p class="empty">${U.tabError}</p>`);
   body.scrollTop=st;
   updWallet(true);
 }
 const secT=(t,ic)=>`<div class="section-title">${ic?`<span class="rune-mark">${IC[ic]}</span>`:''}${esc(t)}</div>`;
 
 function tabDung(){
-  const g=G();let h='<p class="lead">Ucide numărul cerut de creaturi; apoi stăpânul adâncului iese la luptă. Felinarul te poartă singur la luptă; tu alegi unde cobori.</p>';
+  const g=G();let h=`<p class="lead">${U.dung.lead}</p>`;
   let lastR=-1;
   dungeons().forEach((d,i)=>{
-    if(d.minReborn!==lastR){lastR=d.minReborn;h+=secT(d.minReborn?`Renașterea ${roman(d.minReborn)}`:'Prima coborâre','t_dung')}
+    if(d.minReborn!==lastR){lastR=d.minReborn;h+=secT(d.minReborn?U.dung.reborn(roman(d.minReborn)):U.dung.first,'t_dung')}
     const s=safe(()=>Game.dungeonState(d),{unlocked:true});const cur=g.cur===d.id&&Game.state!=='title';
     h+=`<button class="dungeon-row plate${s.unlocked?'':' is-locked'}${cur?' is-current':''}${s.cleared?' is-cleared':''}" data-act="run" data-id="${d.id}" ${s.unlocked?'':'aria-disabled="true"'}>
       <span class="idx">${s.unlocked?roman(i+1):IC.lock}</span>
       <span><span class="name">${esc(d.n)}</span><span class="boss">${IC.boss}${esc(d.bossN||'')}${d.bossT?` · <i>${esc(d.bossT)}</i>`:''}</span></span>
-      <span class="rec">${s.unlocked?`${d.kills} creaturi<small>${s.cleared?`Învins de ${s.cleared}×`:`Nivel ${d.minLevel}+`}</small>`:esc(s.reason||'Blocat')}</span></button>`;
+      <span class="rec">${s.unlocked?`${U.dung.kills(d.kills)}<small>${s.cleared?U.dung.beaten(s.cleared):U.dung.minLevel(d.minLevel)}</small>`:esc(s.reason||U.dung.locked)}</span></button>`;
   });
   return h;
 }
@@ -174,56 +175,56 @@ function slotHTML(slot){
 }
 function tabHero(){
   const g=G();
-  let h=`<div class="hero-layout"><div><div class="doll">${SLOT_ORDER.map(slotHTML).join('')}<div class="figure plate"><div><div class="lbl">Nivel</div><div class="lvl">${g.level}</div><div class="lbl">${g.R?`Renașterea ${roman(g.R)}`:'Fără renaștere'}</div></div></div></div></div><div>`;
-  h+=secT('Statistici','t_hero')+`<dl class="stat-list">${safe(()=>Game.statsList(),[]).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
+  let h=`<div class="hero-layout"><div><div class="doll">${SLOT_ORDER.map(slotHTML).join('')}<div class="figure plate"><div><div class="lbl">${U.hero.level}</div><div class="lvl">${g.level}</div><div class="lbl">${g.R?U.hero.reborn(roman(g.R)):U.hero.noReborn}</div></div></div></div></div><div>`;
+  h+=secT(U.hero.stats,'t_hero')+`<dl class="stat-list">${safe(()=>Game.statsList(),[]).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
   const sets=(D().SETS||[]).map(s=>safe(()=>Game.setInfo(s.id),null)).filter(x=>x&&x.count>0);
-  h+=secT('Seturi purtate','t_set');
-  h+=sets.length?sets.map(si=>`<div class="set-sum plate r-reborn" style="--set-c:${si.set.color}"><div class="t">${esc(si.set.n)} · ${si.count}/5 ${starsHTML(si.minStar||0)}${si.awakened?' <span class="pill">Trezit</span>':''}</div><ul>${(si.tiers||[]).map(t=>`<li class="${t.on?'on':''}"><b>(${t.n})</b>${esc(t.text)}</li>`).join('')}</ul></div>`).join(''):'<p class="empty">Nu porți nicio piesă de set. Seturile cad din boși și din elite, iar fiecare Renaștere deschide unul nou.</p>';
+  h+=secT(U.hero.sets,'t_set');
+  h+=sets.length?sets.map(si=>`<div class="set-sum plate r-reborn" style="--set-c:${si.set.color}"><div class="t">${esc(si.set.n)} · ${si.count}/5 ${starsHTML(si.minStar||0)}${si.awakened?` <span class="pill">${U.hero.awakened}</span>`:''}</div><ul>${(si.tiers||[]).map(t=>`<li class="${t.on?'on':''}"><b>(${t.n})</b>${esc(t.text)}</li>`).join('')}</ul></div>`).join(''):`<p class="empty">${U.hero.noSets}</p>`;
   return h+'</div></div>';
 }
 function tabBag(){
   const g=G();let list=g.bag.map((it,i)=>({it,i}));
   if(bagSort){const ord={legendary:0,set:1,rare:2,magic:3,common:4};list.sort((a,b)=>(a.it.set?1:ord[a.it.rarity]??5)-(b.it.set?1:ord[b.it.rarity]??5)||(b.it.T||0)-(a.it.T||0))}
-  let h=`<div class="toolbar"><span class="label grow">${g.bag.length} / 40 locuri</span><button class="chip ${bagSort?'sel':''}" data-act="sort" aria-pressed="${bagSort}">După raritate</button><button class="btn btn-sm" data-act="sellJunk">Vinde comune și magice</button></div><div class="inv-grid">`;
+  let h=`<div class="toolbar"><span class="label grow">${U.bag.slots(g.bag.length)}</span><button class="chip ${bagSort?'sel':''}" data-act="sort" aria-pressed="${bagSort}">${U.bag.sort}</button><button class="btn btn-sm" data-act="sellJunk">${U.bag.sellJunk}</button></div><div class="inv-grid">`;
   for(const {it} of list)h+=`<button class="inv-cell plate ${rarClass(it)}${newUids.has(it.uid)?' is-new':''}" ${rarStyle(it)} data-act="card" data-uid="${it.uid}" aria-label="${esc(it.name)}">${itemIcon(it)}${upgBadge(it)}${it.set?starsHTML(it.stars||0):''}</button>`;
   for(let i=g.bag.length;i<40;i++)h+='<div class="inv-cell plate free" aria-hidden="true"></div>';
   h+='</div>';
-  if(!g.bag.length)h+='<p class="empty">Rucsacul e gol. Tot ce cade în luptă vine singur aici.</p>';
+  if(!g.bag.length)h+=`<p class="empty">${U.bag.empty}</p>`;
   return h;
 }
 function forgeItems(){const g=G();const eq=(D().SLOTS||SLOT_ORDER).map(s=>g.equip[s]).filter(Boolean);return eq.concat(g.bag.filter(it=>it.rarity!=='common'||it.set))}
 function tabForge(){
   const items=forgeItems();
-  if(!items.length)return '<p class="empty">Nu ai nimic de întărit încă. Echipamentul purtat și obiectele magice sau mai bune din rucsac apar aici.</p>';
+  if(!items.length)return `<p class="empty">${U.forge.empty}</p>`;
   if(!forgeSel||!items.find(i=>i.uid===forgeSel))forgeSel=items[0].uid;
   const g=G();const eqU=new Set(Object.values(g.equip).filter(Boolean).map(i=>i.uid));
-  let h=`<p class="lead">Meșterul Iorga întărește orice piesă până la +15. Piesele de set pot primi și stele, până la ★5.</p><div class="picker" role="listbox" aria-label="Alege obiectul">${items.map(it=>`<button class="inv-cell plate ${rarClass(it)}${it.uid===forgeSel?' sel':''}" ${rarStyle(it)} data-act="fsel" data-uid="${it.uid}" role="option" aria-selected="${it.uid===forgeSel}" aria-label="${esc(it.name)}${eqU.has(it.uid)?' (purtat)':''}">${itemIcon(it)}${upgBadge(it)}${it.set?starsHTML(it.stars||0):''}</button>`).join('')}</div>`;
+  let h=`<p class="lead">${U.forge.lead}</p><div class="picker" role="listbox" aria-label="${U.forge.pick}">${items.map(it=>`<button class="inv-cell plate ${rarClass(it)}${it.uid===forgeSel?' sel':''}" ${rarStyle(it)} data-act="fsel" data-uid="${it.uid}" role="option" aria-selected="${it.uid===forgeSel}" aria-label="${esc(it.name)}${eqU.has(it.uid)?U.forge.worn:''}">${itemIcon(it)}${upgBadge(it)}${it.set?starsHTML(it.stars||0):''}</button>`).join('')}</div>`;
   const f=safe(()=>Game.findItem(forgeSel),null);if(!f)return h;const it=f.it;
   h+=`<div class="forge" id="forgeBox">${cardHTML(it,null,{compact:true})}`;
   const u=safe(()=>Game.upgradeInfo(forgeSel),null);
   if(u){
     const ch=Math.round(u.chance||0),cls=ch>70?'':ch>40?'mid':'low';
-    h+=`<div class="box plate">${secT('Întărire','t_forge')}`;
-    if(u.to==null||u.from>=15)h+='<p class="empty" style="padding:0">Piesa e deja la +15. Mai sus nu se poate.</p>';
+    h+=`<div class="box plate">${secT(U.forge.upgrade,'t_forge')}`;
+    if(u.to==null||u.from>=15)h+=`<p class="empty" style="padding:0">${U.forge.atMax}</p>`;
     else{
       const lk=g.mats.luck||0,pr=g.mats.protect||0;
       h+=`<div class="readout">+${u.from} <span class="arrow muted">→</span> <span class="to">+${u.to}</span></div>
-      <div class="chance ${cls}" style="--v:${ch/100}"><span>${ch}% șanse</span></div>
+      <div class="chance ${cls}" style="--v:${ch/100}"><span>${U.forge.chance(ch)}</span></div>
       <div class="costs">${chip('stone',u.stones,(g.mats.stone||0)<u.stones?'cant':'')}${chip('gold',u.gold,g.gold<u.gold?'cant':'')}</div>
-      <label class="check"><input type="checkbox" id="useLuck" ${lk?'':'disabled'}> ${esc(matName('luck'))} <small>+10% · ai ${lk}</small></label>
-      ${u.protectNeeded?`<label class="check"><input type="checkbox" id="useProt" ${pr?'checked':'disabled'}> ${esc(matName('protect'))} <small>dacă eșuează, piesa nu coboară · ai ${pr}</small></label><p class="muted" style="margin:0;font-size:12px">De la +10 în sus, un eșec coboară piesa cu un nivel.</p>`:'<p class="muted" style="margin:0;font-size:12px">Sub +10, un eșec consumă doar materialele. Fiecare eșec crește șansa următoare cu 5%.</p>'}
-      <button class="btn btn-primary" data-act="upgrade" ${u.can?'':'disabled'}>Întărește la +${u.to}</button>`;
+      <label class="check"><input type="checkbox" id="useLuck" ${lk?'':'disabled'}> ${esc(matName('luck'))} <small>${U.forge.luck(lk)}</small></label>
+      ${u.protectNeeded?`<label class="check"><input type="checkbox" id="useProt" ${pr?'checked':'disabled'}> ${esc(matName('protect'))} <small>${U.forge.prot(pr)}</small></label><p class="muted" style="margin:0;font-size:12px">${U.forge.dropNote}</p>`:`<p class="muted" style="margin:0;font-size:12px">${U.forge.safeNote}</p>`}
+      <button class="btn btn-primary" data-act="upgrade" ${u.can?'':'disabled'}>${U.forge.upgradeTo(u.to)}</button>`;
     }
     h+='</div>';
   }
   if(it.set){
     const e=safe(()=>Game.evolveInfo(forgeSel),null);
-    h+=`<div class="box plate">${secT('Evoluție','t_reborn')}`;
-    if(!e||e.to==null||(it.stars||0)>=5)h+=`${starsHTML(5,5,true)}<p class="muted" style="margin:0">Piesa a atins ★5. Cu tot setul la ★5, setul se trezește.</p>`;
-    else{const c=e.cost||{};h+=`${starsHTML(it.stars||0,5,true,true)}<div class="costs">${Object.entries(c).filter(([k,v])=>v).map(([k,v])=>chip(k,v,(k==='gold'?g.gold:(g.mats[k]||0))<v?'cant':'')).join('')}</div><p class="muted" style="margin:0;font-size:12px">Evoluția reușește mereu. Fiecare stea înmulțește statisticile piesei.</p><button class="btn btn-primary" data-act="evolve" ${e.can?'':'disabled'}>Evoluează la ★${e.to}</button>`}
+    h+=`<div class="box plate">${secT(U.forge.evolve,'t_reborn')}`;
+    if(!e||e.to==null||(it.stars||0)>=5)h+=`${starsHTML(5,5,true)}<p class="muted" style="margin:0">${U.forge.evoMax}</p>`;
+    else{const c=e.cost||{};h+=`${starsHTML(it.stars||0,5,true,true)}<div class="costs">${Object.entries(c).filter(([k,v])=>v).map(([k,v])=>chip(k,v,(k==='gold'?g.gold:(g.mats[k]||0))<v?'cant':'')).join('')}</div><p class="muted" style="margin:0;font-size:12px">${U.forge.evoNote}</p><button class="btn btn-primary" data-act="evolve" ${e.can?'':'disabled'}>${U.forge.evolveTo(e.to)}</button>`}
     h+='</div>';
   }
-  h+=`<div class="row-btns">${!it.set&&(it.rarity==='rare'||it.rarity==='legendary'||it.rarity==='magic')?`<button class="btn" data-act="reforge">Reforjează un afix</button>`:''}${f.where==='bag'?`<button class="btn btn-ghost" data-act="salvage">Topește piesa</button>`:''}</div></div>`;
+  h+=`<div class="row-btns">${!it.set&&(it.rarity==='rare'||it.rarity==='legendary'||it.rarity==='magic')?`<button class="btn" data-act="reforge">${U.forge.reforge}</button>`:''}${f.where==='bag'?`<button class="btn btn-ghost" data-act="salvage">${U.forge.salvage}</button>`:''}</div></div>`;
   return h;
 }
 const VENDORS=[['negustor','t_shop'],['fierar','t_forge'],['alchimist','elixir']];
@@ -231,7 +232,7 @@ function itemIconFor(id){if(/pot/.test(id))return [IC.potion,'#e0566a'];if(id===
 function tabShop(){
   const sh=D().SHOPS||{};const g=G();const T=safe(()=>Game.shopT(),1);
   let h=`<div class="vendors">${VENDORS.filter(([v])=>sh[v]).map(([v,ic])=>`<button class="chip ${shopV===v?'sel':''}" data-act="vendor" data-v="${v}" aria-pressed="${shopV===v}">${esc(sh[v].n)}</button>`).join('')}</div>`;
-  const v=sh[shopV];if(!v)return h+'<p class="empty">Târgul e închis.</p>';
+  const v=sh[shopV];if(!v)return h+`<p class="empty">${U.shop.closed}</p>`;
   if(v.d)h+=`<p class="vendor-intro">${esc(v.d)}</p>`;
   const unlockedSets=(D().SETS||[]).filter(s=>s.r<=g.R);
   for(const it of v.items||[]){
@@ -244,32 +245,32 @@ function tabShop(){
     const [ic,cc]=itemIconFor(it.id);
     const out=stock!==undefined&&stock<=0;
     let extra='';
-    if(it.id==='setBox'){extra=`<div><select id="sbSet" aria-label="Setul">${unlockedSets.map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('')}</select><select id="sbSlot" aria-label="Piesa">${(D().SLOTS||SLOT_ORDER).map(s=>`<option value="${s}">${esc(slotName(s))}</option>`).join('')}</select></div>`}
-    h+=`<div class="vendor-row"><div class="ic plate" style="--cc:${cc}">${ic}</div><div><div class="nm">${esc(it.n)}</div>${it.d?`<p>${esc(it.d)}</p>`:''}${stock!==undefined?`<p>În stoc: ${stock}</p>`:''}${extra}</div>
-      <div class="buy"><span class="price ${have<amount?'cant':''}">${fmt(amount)} ${cur==='gold'?'aur':esc(matName('esenta'))}</span><button class="btn btn-sm" data-act="buy" data-id="${it.id}" ${have<amount||out?'disabled':''}>${out?'Epuizat':'Cumpără'}</button></div></div>`;
+    if(it.id==='setBox'){extra=`<div><select id="sbSet" aria-label="${U.shop.set}">${unlockedSets.map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('')}</select><select id="sbSlot" aria-label="${U.shop.piece}">${(D().SLOTS||SLOT_ORDER).map(s=>`<option value="${s}">${esc(slotName(s))}</option>`).join('')}</select></div>`}
+    h+=`<div class="vendor-row"><div class="ic plate" style="--cc:${cc}">${ic}</div><div><div class="nm">${esc(it.n)}</div>${it.d?`<p>${esc(it.d)}</p>`:''}${stock!==undefined?`<p>${U.shop.stock(stock)}</p>`:''}${extra}</div>
+      <div class="buy"><span class="price ${have<amount?'cant':''}">${fmt(amount)} ${cur==='gold'?U.goldLower:esc(matName('esenta'))}</span><button class="btn btn-sm" data-act="buy" data-id="${it.id}" ${have<amount||out?'disabled':''}>${out?U.shop.soldOut:U.shop.buy}</button></div></div>`;
   }
-  h+=`<div class="toolbar" style="margin-top:16px"><span class="muted grow" style="font-size:13px">Marfa se reînnoiește după fiecare boss învins.</span><button class="btn btn-sm" data-act="refreshShop">Reînnoiește acum (${fmt(100*T)} aur)</button></div>`;
+  h+=`<div class="toolbar" style="margin-top:16px"><span class="muted grow" style="font-size:13px">${U.shop.refreshNote}</span><button class="btn btn-sm" data-act="refreshShop">${U.shop.refresh(fmt(100*T))}</button></div>`;
   return h;
 }
 function tabSkills(){
   const g=G();const sk=D().SK||{};const pts=safe(()=>Game.skillPoints(),0),cap=safe(()=>Game.rankCap(),10);
-  let h=`<div class="toolbar"><span class="label grow">${pts} ${pts===1?'punct liber':'puncte libere'} · rang maxim ${cap}</span><button class="btn btn-sm btn-ghost" data-act="respec">Resetează punctele</button></div><p class="lead">Atinge comutatorul ca eroul să folosească singur abilitatea. Ține apăsat pe o abilitate din bara de luptă ca să schimbi rapid.</p>`;
+  let h=`<div class="toolbar"><span class="label grow">${U.skills.points(pts)}${U.skills.cap(cap)}</span><button class="btn btn-sm btn-ghost" data-act="respec">${U.skills.respec}</button></div><p class="lead">${U.skills.lead}</p>`;
   for(const id of Object.keys(sk)){
     const s=sk[id],r=g.ranks[id]||0,auto=safe(()=>g.auto.skills[id],false);
-    h+=`<div class="skill-row-item"><div class="ic plate">${IC[id]||IC.chain}</div><div><div class="nm">${esc(s.n)}<small>${s.passive?'pasiv':`tasta ${s.key||KEYS[id]||''} · ${s.mp} mană`} · rang ${r}/${cap}</small></div><p>${esc(safe(()=>s.desc(Math.max(1,r)),''))}</p>${r&&r<cap?`<p class="nx">Rangul următor: ${esc(safe(()=>s.desc(r+1),''))}</p>`:''}</div>
-      <div class="side"><button class="btn btn-sm" data-act="skillUp" data-id="${id}" ${pts<=0||r>=cap?'disabled':''} aria-label="Crește ${esc(s.n)}">+1</button>${s.passive?'':`<button class="switch" role="switch" aria-checked="${!!auto}" data-act="skillAuto" data-id="${id}" aria-label="Automat: ${esc(s.n)}"></button>`}</div></div>`;
+    h+=`<div class="skill-row-item"><div class="ic plate">${IC[id]||IC.chain}</div><div><div class="nm">${esc(s.n)}<small>${s.passive?U.skills.passive:U.skills.key(s.key||KEYS[id]||'',s.mp)}${U.skills.rank(r,cap)}</small></div><p>${esc(safe(()=>s.desc(Math.max(1,r)),''))}</p>${r&&r<cap?`<p class="nx">${U.skills.next}${esc(safe(()=>s.desc(r+1),''))}</p>`:''}</div>
+      <div class="side"><button class="btn btn-sm" data-act="skillUp" data-id="${id}" ${pts<=0||r>=cap?'disabled':''} aria-label="${esc(U.skills.up(s.n))}">+1</button>${s.passive?'':`<button class="switch" role="switch" aria-checked="${!!auto}" data-act="skillAuto" data-id="${id}" aria-label="${esc(U.skills.autoAria(s.n))}"></button>`}</div></div>`;
   }
   return h;
 }
 function tabReborn(){
-  const ri=safe(()=>Game.rebornInfo(),null);if(!ri)return '<p class="empty">Renașterea nu e disponibilă.</p>';
+  const ri=safe(()=>Game.rebornInfo(),null);if(!ri)return `<p class="empty">${U.reborn.none}</p>`;
   const set=ri.set;const col=set?set.color:PHOENIX_C[Math.min(5,(ri.next||ri.R))];
-  let h=`<div class="reborn-hero plate" style="--set-c:${col}"><div class="nums"><span>${roman(ri.R)}</span>${ri.next!=null?`<span class="arrow">→</span><span class="next">${roman(ri.next)}</span>`:''}</div><div class="cap">${ri.next!=null?'Ridică-te din cenușă. Phoenixul își recapătă o pană.':'Ai atins ultima renaștere.'}</div></div>`;
+  let h=`<div class="reborn-hero plate" style="--set-c:${col}"><div class="nums"><span>${roman(ri.R)}</span>${ri.next!=null?`<span class="arrow">→</span><span class="next">${roman(ri.next)}</span>`:''}</div><div class="cap">${ri.next!=null?U.reborn.cap:U.reborn.last}</div></div>`;
   if(ri.next!=null){
-    h+=secT('Condiții','t_reborn')+(ri.reqs||[]).map(r=>`<div class="req${r.ok?' ok':''}">${esc(r.text)}</div>`).join('');
-    h+=secT('Primești','t_reborn')+`<ul class="rew">${(ri.rewards||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
-    if(set)h+=secT('Set nou deschis','t_set')+`<div style="--set-c:${set.color}"><div class="set-preview-name">${esc(set.n)}</div>${set.lore?`<p class="muted" style="margin:0 0 8px;font-style:italic">${esc(set.lore)}</p>`:''}<div class="set-preview">${Object.keys(set.pieces||{}).map(sl=>`<div class="slot plate r-reborn" title="${esc(set.pieces[sl].n)}">${IC[sl==='weapon'?(set.pieces[sl].wtype||'sword'):sl]}</div>`).join('')}</div></div>`;
-    h+=`<div style="margin-top:24px"><button class="btn btn-danger" data-hold="reborn" ${ri.ok?'':'disabled'} style="width:100%;max-width:360px"><span class="hold"></span><span>${ri.ok?'Ține apăsat ca să renaști':'Încă nu poți renaște'}</span></button><p class="muted" style="font-size:12px;margin:8px 0 0;max-width:52ch">Nivelul revine la 1 și punctele de abilitate se recalculează. Echipamentul, materialele și bonusurile renașterilor rămân.</p></div>`;
+    h+=secT(U.reborn.reqs,'t_reborn')+(ri.reqs||[]).map(r=>`<div class="req${r.ok?' ok':''}">${esc(r.text)}</div>`).join('');
+    h+=secT(U.reborn.rewards,'t_reborn')+`<ul class="rew">${(ri.rewards||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
+    if(set)h+=secT(U.reborn.newSet,'t_set')+`<div style="--set-c:${set.color}"><div class="set-preview-name">${esc(set.n)}</div>${set.lore?`<p class="muted" style="margin:0 0 8px;font-style:italic">${esc(set.lore)}</p>`:''}<div class="set-preview">${Object.keys(set.pieces||{}).map(sl=>`<div class="slot plate r-reborn" title="${esc(set.pieces[sl].n)}">${IC[sl==='weapon'?(set.pieces[sl].wtype||'sword'):sl]}</div>`).join('')}</div></div>`;
+    h+=`<div style="margin-top:24px"><button class="btn btn-danger" data-hold="reborn" ${ri.ok?'':'disabled'} style="width:100%;max-width:360px"><span class="hold"></span><span>${ri.ok?U.reborn.hold:U.reborn.cant}</span></button><p class="muted" style="font-size:12px;margin:8px 0 0;max-width:52ch">${U.reborn.note}</p></div>`;
   }
   return h;
 }
@@ -279,19 +280,19 @@ function tabSettings(){
   const g=G();const a=g.auto||{};
   const sw=(k,v,label,d)=>`<div class="setting"><div><div class="nm">${label}</div>${d?`<p>${d}</p>`:''}</div><button class="switch" role="switch" aria-checked="${!!v}" data-act="auto" data-k="${k}" aria-label="${label}"></button></div>`;
   const seg=(k,opts,v,label,d)=>`<div class="setting"><div><div class="nm">${label}</div>${d?`<p>${d}</p>`:''}</div><div class="seg">${opts.map(([val,t])=>`<button data-act="autoSeg" data-k="${k}" data-v="${val}" aria-pressed="${String(v)===String(val)}">${t}</button>`).join('')}</div></div>`;
-  let h=secT('Luptă automată','t_set');
-  h+=sw('on',a.on,'Luptă automată','Merge spre inamici, atacă și folosește abilitățile bifate. Tasta T.');
-  h+=seg('targetPriority',[['nearest','Cel mai apropiat'],['lowestHp','Cel mai slăbit'],['elite','Elitele'],['caster','Cei de departe']],a.targetPriority,'Pe cine lovește întâi');
-  h+=seg('potionAt',[[25,'25%'],[40,'40%'],[60,'60%']],a.potionAt,'Bea poțiune sub','Procent din viață.');
-  h+=sw(autoKey('repeat'),autoGet('repeat'),'Repetă coborârea','După boss, pornește singur din nou în 4 secunde.');
-  h+=sw(autoKey('next'),autoGet('next'),'Treci la următoarea','Dacă e deschisă, merge mai adânc în loc să repete.');
-  h+=secT('Prada','t_bag');
+  const T_=U.settings;let h=secT(T_.auto,'t_set');
+  h+=sw('on',a.on,T_.autoOn,T_.autoOnD);
+  h+=seg('targetPriority',[['nearest',T_.tNearest],['lowestHp',T_.tLowest],['elite',T_.tElite],['caster',T_.tCaster]],a.targetPriority,T_.target);
+  h+=seg('potionAt',[[25,'25%'],[40,'40%'],[60,'60%']],a.potionAt,T_.potion,T_.potionD);
+  h+=sw(autoKey('repeat'),autoGet('repeat'),T_.repeat,T_.repeatD);
+  h+=sw(autoKey('next'),autoGet('next'),T_.next,T_.nextD);
+  h+=secT(T_.loot,'t_bag');
   const as=a.autoSell||{};
-  for(const [r,t] of [['common','Vinde singur obiectele comune'],['magic','Vinde singur obiectele magice'],['rare','Vinde singur obiectele rare']])h+=`<div class="setting"><div><div class="nm">${t}</div></div><button class="switch" role="switch" aria-checked="${!!as[r]}" data-act="autoSell" data-r="${r}" aria-label="${t}"></button></div>`;
-  h+=secT('Joc','t_set');
-  h+=seg('speed',[[1,'1×'],[2,'2×']],g.speed||1,'Viteza jocului');
-  h+=`<div class="setting"><div><div class="nm">Ecranul de start</div><p>Te întorci la titlu. Progresul e salvat.</p></div><button class="btn btn-sm" data-act="toTitle">Ieși la titlu</button></div>`;
-  h+=`<div class="setting"><div><div class="nm">Șterge tot progresul</div><p>Începi de la zero. Nu se poate anula.</p></div><button class="btn btn-danger btn-sm" data-hold="wipe"><span class="hold"></span><span>Ține apăsat</span></button></div>`;
+  for(const [r,t] of [['common',T_.sellCommon],['magic',T_.sellMagic],['rare',T_.sellRare]])h+=`<div class="setting"><div><div class="nm">${t}</div></div><button class="switch" role="switch" aria-checked="${!!as[r]}" data-act="autoSell" data-r="${r}" aria-label="${t}"></button></div>`;
+  h+=secT(T_.game,'t_set');
+  h+=seg('speed',[[1,'1×'],[2,'2×']],g.speed||1,T_.speed);
+  h+=`<div class="setting"><div><div class="nm">${T_.toTitle}</div><p>${T_.toTitleD}</p></div><button class="btn btn-sm" data-act="toTitle">${T_.toTitleBtn}</button></div>`;
+  h+=`<div class="setting"><div><div class="nm">${T_.wipe}</div><p>${T_.wipeD}</p></div><button class="btn btn-danger btn-sm" data-hold="wipe"><span class="hold"></span><span>${T_.hold}</span></button></div>`;
   return h;
 }
 
@@ -299,13 +300,13 @@ function tabSettings(){
 function cardHTML(it,cmp,opt={}){
   if(!it)return '';
   const s=it.set?setOf(it.set):null;
-  const type=[it.set?(s?s.n:'Set'):rarName(it.rarity),slotName(it.slot)+(it.wtype&&safe(()=>D().WEAP[it.wtype].tn,null)?` · ${D().WEAP[it.wtype].tn}`:''),it.T?`treapta ${it.T}`:''].filter(Boolean).join(' · ');
+  const type=[it.set?(s?s.n:U.card.set):rarName(it.rarity),slotName(it.slot)+(it.wtype&&safe(()=>D().WEAP[it.wtype].tn,null)?` · ${D().WEAP[it.wtype].tn}`:''),it.T?U.card.tier(it.T):''].filter(Boolean).join(' · ');
   let h=`<article class="item-card plate ${rarClass(it)}${opt.equipped?' equipped':''}" ${rarStyle(it)}><span class="orn tl"></span><span class="orn tr"></span><span class="orn bl"></span><span class="orn br"></span>
-  ${opt.equipped?'<span class="tag">Purtat acum</span>':''}
+  ${opt.equipped?`<span class="tag">${U.card.worn}</span>`:''}
   <div class="head"><svg class="gem" viewBox="0 0 24 24"><path d="M12 1l9 8-9 14-9-14z" fill="var(--rc)"/><path d="M12 1l4 8h-8zM3 9h18l-9 14z" fill="#000" opacity=".28"/></svg><div><div class="name">${esc(it.name)}</div><div class="type">${esc(type)}</div></div>${it.plus?`<span class="upg-badge${it.plus>=15?' max':it.plus>=10?' hi':''}">+${it.plus}</span>`:''}</div>
   <div class="body">${it.set?starsHTML(it.stars||0):''}<hr>
   <ul class="stats">${safe(()=>Game.itemLines(it,cmp),[]).map(l=>`<li class="${l.cls||''}">${l.cls==='up'||l.cls==='down'?`<span class="${l.cls}">${esc(l.text)}</span>`:esc(l.text)}</li>`).join('')}</ul>`;
-  if(s&&!opt.compact){const si=safe(()=>Game.setInfo(s.id),null);if(si)h+=`<ul class="set-bonus"><li class="set-name">${esc(s.n)} · ${si.count}/5${si.awakened?' · trezit':''}</li>${(si.tiers||[]).map(t=>`<li data-n="${t.n}" class="${t.on?'on':''}">${esc(t.text)}</li>`).join('')}</ul>`;if(s.lore)h+=`<p class="lore">${esc(s.lore)}</p>`}
+  if(s&&!opt.compact){const si=safe(()=>Game.setInfo(s.id),null);if(si)h+=`<ul class="set-bonus"><li class="set-name">${esc(s.n)} · ${si.count}/5${si.awakened?U.card.awakened:''}</li>${(si.tiers||[]).map(t=>`<li data-n="${t.n}" class="${t.on?'on':''}">${esc(t.text)}</li>`).join('')}</ul>`;if(s.lore)h+=`<p class="lore">${esc(s.lore)}</p>`}
   h+='</div>';
   if(opt.actions)h+=`<div class="actions">${opt.actions}</div>`;
   return h+'</article>';
@@ -316,9 +317,9 @@ function openCard(uid,slot){
   if(!it)return;
   newUids.delete(it.uid);
   const inBag=where==='bag';const eq=inBag?G().equip[it.slot]:null;
-  const acts=inBag?`<button class="btn btn-primary" data-act="equip" data-uid="${it.uid}">Echipează</button><button class="btn" data-act="toForge" data-uid="${it.uid}">La forjă</button>${it.set?'':`<button class="btn" data-act="sell" data-uid="${it.uid}">Vinde</button>`}<button class="btn btn-ghost" data-act="salvage" data-uid="${it.uid}">Topește</button>`
-    :`<button class="btn" data-act="unequip" data-slot="${where}">Scoate</button><button class="btn btn-primary" data-act="toForge" data-uid="${it.uid}">La forjă</button>`;
-  els.compare.innerHTML=cardHTML(it,eq,{actions:acts+`<button class="btn btn-ghost" data-act="closeCard">Închide</button>`})+(eq?cardHTML(eq,null,{equipped:true}):'');
+  const acts=inBag?`<button class="btn btn-primary" data-act="equip" data-uid="${it.uid}">${U.card.equip}</button><button class="btn" data-act="toForge" data-uid="${it.uid}">${U.card.toForge}</button>${it.set?'':`<button class="btn" data-act="sell" data-uid="${it.uid}">${U.card.sell}</button>`}<button class="btn btn-ghost" data-act="salvage" data-uid="${it.uid}">${U.card.salvage}</button>`
+    :`<button class="btn" data-act="unequip" data-slot="${where}">${U.card.unequip}</button><button class="btn btn-primary" data-act="toForge" data-uid="${it.uid}">${U.card.toForge}</button>`;
+  els.compare.innerHTML=cardHTML(it,eq,{actions:acts+`<button class="btn btn-ghost" data-act="closeCard">${U.card.close}</button>`})+(eq?cardHTML(eq,null,{equipped:true}):'');
   els.cardWrap.hidden=false;cardState={uid:it.uid};
   const b=$('.btn-primary',els.compare);if(b)b.focus({preventScroll:true});
 }
@@ -330,28 +331,28 @@ function nextDungeon(d){const list=dungeons();const i=list.findIndex(x=>x.id===d
 function showReward(sum){
   lastRunEnd=sum;const d=sum.d||{};const nx=sum.win?nextDungeon(d):null;
   const loot=(sum.loot||[]).slice(0,24);
-  let h=`<h1>${sum.win?'Răsplata':'Coborâre încheiată'}</h1><div class="sub">${esc(d.n||'')}${sum.win&&d.bossN?` · ${esc(d.bossN)} a căzut`:''}</div>
-  <div class="loot-grid">${loot.map((it,i)=>`<button class="loot ${rarClass(it)}" ${rarStyle(it)} style="--i:${i}" data-act="card" data-uid="${it.uid}"><span class="plate">${itemIcon(it)}<span>${esc(it.name)}${it.plus?` +${it.plus}`:''}</span></span></button>`).join('')||'<p class="empty">Niciun obiect de data asta. Aurul și materialele au ajuns în pungă.</p>'}</div>
-  <div class="totals">${chip('gold',sum.gold||0)}<span class="chip" style="--cc:var(--xp)"><i></i>${fmt(sum.xp||0)} XP</span>${Object.entries(sum.mats||{}).filter(([k,v])=>v).map(([k,v])=>chip(k,v)).join('')}</div>
-  <div class="actions"><button class="btn btn-primary" data-act="again">Repetă coborârea</button>${nx?`<button class="btn" data-act="next" data-id="${nx.id}">Mai adânc: ${esc(nx.n)}</button>`:''}<button class="btn btn-ghost" data-act="toDung">Alege alt adânc</button></div>
+  let h=`<h1>${sum.win?U.reward.win:U.reward.done}</h1><div class="sub">${esc(d.n||'')}${sum.win&&d.bossN?U.reward.bossDown(esc(d.bossN)):''}</div>
+  <div class="loot-grid">${loot.map((it,i)=>`<button class="loot ${rarClass(it)}" ${rarStyle(it)} style="--i:${i}" data-act="card" data-uid="${it.uid}"><span class="plate">${itemIcon(it)}<span>${esc(it.name)}${it.plus?` +${it.plus}`:''}</span></span></button>`).join('')||`<p class="empty">${U.reward.noLoot}</p>`}</div>
+  <div class="totals">${chip('gold',sum.gold||0)}<span class="chip" style="--cc:var(--xp)"><i></i>${fmt(sum.xp||0)} ${U.reward.xp}</span>${Object.entries(sum.mats||{}).filter(([k,v])=>v).map(([k,v])=>chip(k,v)).join('')}</div>
+  <div class="actions"><button class="btn btn-primary" data-act="again">${U.reward.again}</button>${nx?`<button class="btn" data-act="next" data-id="${nx.id}">${U.reward.deeper(esc(nx.n))}</button>`:''}<button class="btn btn-ghost" data-act="toDung">${U.reward.other}</button></div>
   <div class="countdown" id="cdLine" hidden></div>`;
   els.rewardIn.innerHTML=h;els.reward.hidden=false;
-  if(autoGet('next')&&nx)startCountdown(4,`Cobor în ${'{s}'}s spre ${nx.n}`,()=>startRun(nx.id));
-  else if(autoGet('repeat'))startCountdown(4,'Cobor din nou în {s}s',()=>startRun(d.id));
+  if(autoGet('next')&&nx)startCountdown(4,U.reward.cdNext(nx.n),()=>startRun(nx.id));
+  else if(autoGet('repeat'))startCountdown(4,U.reward.cdAgain,()=>startRun(d.id));
 }
 function showDeath(){
   const r=Game.run||{};const d=r.d||{};
-  els.death.innerHTML=`<h1>Felinarul a pâlpâit</h1><div class="sub">Ai căzut în ${esc(d.n||'adânc')}. Prada adunată rămâne a ta; jumătate din aurul acestei coborâri s-a pierdut.</div>
-  <div class="actions"><button class="btn btn-primary" data-act="retry">Reia coborârea</button><button class="btn btn-ghost" data-act="toDung">Alege alt adânc</button></div><div class="countdown" id="cdLine" hidden></div>`;
+  els.death.innerHTML=`<h1>${U.death.title}</h1><div class="sub">${U.death.sub(esc(d.n||U.death.depth))}</div>
+  <div class="actions"><button class="btn btn-primary" data-act="retry">${U.death.retry}</button><button class="btn btn-ghost" data-act="toDung">${U.death.other}</button></div><div class="countdown" id="cdLine" hidden></div>`;
   els.death.hidden=false;
-  if(autoGet('repeat'))startCountdown(5,'Reiau în {s}s',()=>{els.death.hidden=true;Game.retry()});
+  if(autoGet('repeat'))startCountdown(5,U.death.cd,()=>{els.death.hidden=true;Game.retry()});
 }
 function startCountdown(sec,txt,fn){countdown={t:sec,txt,fn}}
 function tickCountdown(dt){
   if(!countdown)return;
   const line=$('#cdLine',els.reward.hidden?els.death:els.reward);
   countdown.t-=dt;
-  if(line){line.hidden=false;line.innerHTML=`${esc(countdown.txt.replace('{s}',Math.max(0,Math.ceil(countdown.t))))} <button class="btn btn-ghost btn-sm" data-act="stopCd">Oprește</button>`}
+  if(line){line.hidden=false;line.innerHTML=`${esc(countdown.txt.replace('{s}',Math.max(0,Math.ceil(countdown.t))))} <button class="btn btn-ghost btn-sm" data-act="stopCd">${U.reward.stop}</button>`}
   if(countdown.t<=0){const f=countdown.fn;countdown=null;f()}
 }
 
@@ -372,7 +373,7 @@ function hud(){
   set('mp',mpV.toFixed(3),v=>els.mpBar.style.setProperty('--v',v));
   set('xp',(g.xp/Math.max(1,safe(()=>Game.xpNeed(),1))).toFixed(3),v=>els.xpLine.style.setProperty('--v',Math.min(1,v)));
   set('lvl',g.level,v=>els.lvl.textContent=v);
-  set('R',g.R,v=>{els.rbadge.hidden=!v;els.rbadge.style.setProperty('--set-c',PHOENIX_C[Math.min(5,v)]);els.rbadge.firstChild.innerHTML=v?phoenix('#160a04'):'';els.rbadge.title=`Renașterea ${roman(v)}`});
+  set('R',g.R,v=>{els.rbadge.hidden=!v;els.rbadge.style.setProperty('--set-c',PHOENIX_C[Math.min(5,v)]);els.rbadge.firstChild.innerHTML=v?phoenix('#160a04'):'';els.rbadge.title=U.hud.rebornBadge(roman(v))});
   updWallet();
   // quota / boss
   const r=Game.run;
@@ -385,10 +386,10 @@ function hud(){
       set('qv',(boss.hp/boss.maxHp).toFixed(3),v=>els.quota.style.setProperty('--v',v));
     }else if(r.bossSpawned){
       set('qmode','clear',()=>{els.quota.classList.remove('is-boss');els.quota.classList.add('is-clear')});
-      set('qc','clear',()=>els.qCount.textContent='Adânc curățat');set('qw','w'+r.d.n,()=>els.qWhere.textContent=r.d.n);set('qv','1',()=>els.quota.style.setProperty('--v',1));
+      set('qc','clear',()=>els.qCount.textContent=U.hud.cleared);set('qw','w'+r.d.n,()=>els.qWhere.textContent=r.d.n);set('qv','1',()=>els.quota.style.setProperty('--v',1));
     }else{
       set('qmode','kills',()=>els.quota.classList.remove('is-boss','is-clear'));
-      set('qc',`${r.kills}/${r.quota}`,()=>els.qCount.innerHTML=`<span>Uciși <b>${r.kills}</b> / ${r.quota}</span>`);
+      set('qc',`${r.kills}/${r.quota}`,()=>els.qCount.innerHTML=U.hud.kills(r.kills,r.quota));
       set('qw','w'+r.d.n,()=>els.qWhere.textContent=r.d.n);
       set('qv',(r.kills/Math.max(1,r.quota)).toFixed(3),v=>els.quota.style.setProperty('--v',v));
     }
@@ -423,7 +424,7 @@ function act(b,e){
     case 'closeSheet':return closeSheet();
     case 'closeCard':return closeCard();
     case 'card':return openCard(uid,b.dataset.slot);
-    case 'run':{const d=dungeons().find(x=>x.id===b.dataset.id);if(!d)return;const s=safe(()=>Game.dungeonState(d),{unlocked:true});if(!s.unlocked){toast(s.reason||'Adâncul e încă închis','#e5594d');return}closeSheet();startRun(d.id);return}
+    case 'run':{const d=dungeons().find(x=>x.id===b.dataset.id);if(!d)return;const s=safe(()=>Game.dungeonState(d),{unlocked:true});if(!s.unlocked){toast(s.reason||U.dung.closed,'#e5594d');return}closeSheet();startRun(d.id);return}
     case 'equip':res(Game.equip(uid));closeCard();break;
     case 'unequip':res(Game.unequip(b.dataset.slot));closeCard();break;
     case 'sell':res(Game.sell(uid));closeCard();break;
@@ -456,7 +457,7 @@ function act(b,e){
   renderTab();
 }
 function holdDone(kind){
-  if(kind==='reborn'){const r=res(Game.reborn());if(r&&r.ok){announce('Renaștere',`Renașterea ${roman(G().R)} · Phoenixul își recapătă o pană`);safe(()=>Render.playReborn&&Render.playReborn())}renderTab()}
+  if(kind==='reborn'){const r=res(Game.reborn());if(r&&r.ok){announce(U.reborn.ann,U.reborn.annSub(roman(G().R)));safe(()=>Render.playReborn&&Render.playReborn())}renderTab()}
   if(kind==='wipe'){Game.newGame();closeSheet();startRun(dungeons()[0].id)}
 }
 
@@ -478,11 +479,11 @@ function bindInput(){
   // skill buttons: tap = cast, long-press/right-click = toggle auto
   let lp=null,lpFired=false;
   els.skills.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-skill]');if(!b)return;e.preventDefault();lpFired=false;const id=b.dataset.skill;
-    if(id!=='potion')lp=setTimeout(()=>{lpFired=true;const on=!G().auto.skills[id];Game.setSkillAuto(id,on);toast(`${safe(()=>D().SK[id].n,id)}: ${on?'automat':'manual'}`)},550)});
+    if(id!=='potion')lp=setTimeout(()=>{lpFired=true;const on=!G().auto.skills[id];Game.setSkillAuto(id,on);toast(U.skills.autoToast(safe(()=>D().SK[id].n,id),on))},550)});
   els.skills.addEventListener('pointerup',e=>{clearTimeout(lp);const b=e.target.closest('[data-skill]');if(!b||lpFired)return;res(Game.cast(b.dataset.skill))});
   els.skills.addEventListener('pointerleave',()=>clearTimeout(lp));
   els.skills.addEventListener('contextmenu',e=>{e.preventDefault();const b=e.target.closest('[data-skill]');if(b&&b.dataset.skill!=='potion'){clearTimeout(lp);lpFired=true;const id=b.dataset.skill;Game.setSkillAuto(id,!G().auto.skills[id])}});
-  els.autoBtn.onclick=()=>{const v=!G().auto.on;Game.setAuto('on',v);toast(v?'Luptă automată pornită':'Control manual: WASD și mouse')};
+  els.autoBtn.onclick=()=>{const v=!G().auto.on;Game.setAuto('on',v);toast(v?U.settings.autoToastOn:U.settings.autoToastOff)};
   els.speedBtn.onclick=()=>Game.setSpeed((G().speed||1)===1?2:1);
   $('#menuBtn').onclick=()=>sheetOpen?closeSheet():openSheet();
   // keyboard
@@ -537,13 +538,13 @@ function pushInput(){
 function bindGame(){
   Game.on('toast',(t,c)=>toast(t,c));
   Game.on('announce',(t,s)=>announce(t,s));
-  Game.on('levelup',lv=>{announce(`Nivelul ${lv}`,safe(()=>Game.skillPoints(),0)>0?'Ai un punct de abilitate nou':'');if(sheetOpen)renderTab()});
+  Game.on('levelup',lv=>{announce(U.ev.level(lv),safe(()=>Game.skillPoints(),0)>0?U.ev.point:'');if(sheetOpen)renderTab()});
   Game.on('bossSpawn',b=>{announce(b.n,b.title||'');cache.qmode=null});
-  Game.on('bossDead',b=>{announce(`${b.n} a căzut`,'Prada te așteaptă')});
+  Game.on('bossDead',b=>{announce(U.ev.bossDown(b.n),U.ev.bossDownSub)});
   Game.on('pickup',d=>{if(d&&d.item){newUids.add(d.item.uid);if(sheetOpen&&tab==='bag')scheduleRender()}});
   Game.on('runEnd',s=>{closeCard();setTimeout(()=>showReward(s),900)});
   Game.on('death',()=>{closeCard();setTimeout(showDeath,700)});
-  Game.on('reborn',()=>{announce('Renaștere',`Renașterea ${roman(G().R)}`);safe(()=>Render.playReborn&&Render.playReborn())});
+  Game.on('reborn',()=>{announce(U.reborn.ann,U.reborn.evSub(roman(G().R)));safe(()=>Render.playReborn&&Render.playReborn())});
   Game.on('stateChange',s=>onState(s));
 }
 let rT=null;function scheduleRender(){if(rT)return;rT=setTimeout(()=>{rT=null;renderTab()},500)}
