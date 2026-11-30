@@ -11,7 +11,12 @@ const Game={};window.Game=Game;
 // rng(): the single source of randomness for rewards/upgrades/loot (server can replace Game.rng later)
 Game.rng=()=>Math.random();
 const rng=()=>Game.rng();
-const crand=()=>Math.random(); // combat/sim only
+Game.crand=()=>Math.random(); // hook: combat/sim randomness (replaceable, e.g. by Game.seed)
+const crand=()=>Game.crand(); // combat/sim only
+// Game.seed(n): deterministic PRNG (mulberry32) for tests; Game.seed() restores Math.random. Never called by the game itself.
+Game.seed=n=>{if(n==null){Game.rng=()=>Math.random();Game.crand=()=>Math.random();return}
+  const mk=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  Game.rng=mk(n>>>0);Game.crand=mk((n^0x9E3779B9)>>>0)};
 const rr=(a,b)=>a+rng()*(b-a), rri=(a,b)=>Math.floor(rr(a,b+1)), rpick=a=>a[Math.floor(rng()*a.length)];
 const cr=(a,b)=>a+crand()*(b-a), cri=(a,b)=>Math.floor(cr(a,b+1)), cpick=a=>a[Math.floor(crand()*a.length)];
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
