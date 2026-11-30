@@ -78,3 +78,10 @@ Toate testele lucrează pe **copii în memorie** ale celor patru fixture-uri rea
 | `client/test/e2e/saves-v4.e2e.test.js` (6) | Prin interfața reală, pe surse și pe fișierul construit: conversia celor 4 copii; fluxul complet (revenire → progres vechi → joc în ambele versiuni → restaurare din Setări → a doua revenire → restaurare de pe ecranul de alegere); B-5 cu două file reale; închiderea și redeschiderea browserului cu profil persistent |
 | `client/test/helpers/fault-store.js` | Stocarea de test: jurnal de operații, scrieri refuzate sau incomplete (pe cheie sau prefix), „închiderea browserului” înainte/după oricare scriere, scriere dintr-o „altă filă” |
 | `docs/verification/saves-v4-evidence.js` | Dovezi pe fiecare fixture, cu „versiunea veche” = codul real de pe `main`, plus B-5 pe `main` față de ramură; rezultat în `docs/verification/saves-v4-evidence.result.json` |
+
+### Concurența între file (P1.4, revizia 3)
+
+| Test | Ce verifică |
+| --- | --- |
+| `client/test/unit/concurrency.test.js` (14) | Reproducere deterministă, pe calea veche (B-5) și pe v4. **Înainte**, fără lacăt: (1) verificări simultane: fila B salvează exact între verificarea și scrierea filei A; (2) cache întârziat: o filă scrie exact după ce cealaltă tocmai a salvat. Ambele suprascriu progresul; limitarea modului de rezervă e confirmată. **După**, cu lacăt (Web Locks simulat cu aceeași semantică): fila fără lacăt nu scrie niciodată, nici la pornire, nici prin acțiunile din Setări; închiderea filei care scrie nu blochează salvarea, iar după reîncărcare cealaltă filă pornește de la ultimul progres. Plus: `acquireWriter` fără API, cu eroare, cu răspuns întârziat și cu reîncercare |
+| `client/test/e2e/concurrency.e2e.test.js` (4) | Două file reale în Chromium, pe HTTP: 300 de salvări simultane din fiecare filă; fila a doua face **0 scrieri**; după închiderea primei file, browserul eliberează lacătul; după reîncărcare, fila a doua continuă de la ultimul progres. Calea veche, v4 și fișierul construit; plus modul fără Web Locks (limitarea documentată) |

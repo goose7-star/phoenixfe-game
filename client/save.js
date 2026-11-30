@@ -110,11 +110,14 @@ function create(store,opts){
   const issues=[];const issue=(code,detail)=>{const x={code,detail:detail||''};issues.push(x);if(opts.log!==false&&typeof console!=='undefined')console.warn('[saves]',code,detail||'');return x};
   const get=k=>{try{const v=store.getItem(k);return v==null?null:String(v)}catch(e){issue('read-failed',k);return null}};
   // Scriere + citire înapoi. Nu acceptă niciodată cheia v3 și nu rescrie niciodată o copie existentă.
+  // Filă fără drept de scriere (altă filă deține lacătul de scriere): nicio scriere, nicio ștergere.
+  const readOnly=!!opts.readOnly;
   const put=(k,v,isNew)=>{if(k===KEYS.v3)throw new Error('v3 key is read-only');
+    if(readOnly){issue('read-only-tab',k);return false}
     if(isNew&&get(k)!=null){issue('snapshot-exists',k);return false}
     try{store.setItem(k,v)}catch(e){issue('write-failed',k+': '+(e&&e.message));return false}
     const back=get(k);if(back!==v){issue('readback-mismatch',k);return false}return true};
-  const del=k=>{if(k===KEYS.v3)throw new Error('v3 key is read-only');try{store.removeItem(k)}catch(e){issue('remove-failed',k)}};
+  const del=k=>{if(k===KEYS.v3)throw new Error('v3 key is read-only');if(readOnly){issue('read-only-tab',k);return}try{store.removeItem(k)}catch(e){issue('remove-failed',k)}};
   const keys=()=>{const out=[];try{for(let i=0;i<store.length;i++){const k=store.key(i);if(k!=null)out.push(k)}}catch(e){issue('list-failed')}return out};
 
   let state=null,blocked=null,lastWritten=null,info={},seq=0;
@@ -167,7 +170,8 @@ function create(store,opts){
     lastWritten=env;return {ok:true,env:back.env};
   }
   /* ----- pornirea ----- */
-  function boot(){
+  function boot(){const r=boot0();if(readOnly){blocked='other-tab-open';info.readOnly=true}return r}
+  function boot0(){
     issues.length=0;blocked=null;info={};
     const marker=parse(get(KEYS.marker));
     const v4s=get(KEYS.v4),v4=checkEnvelope(v4s);
@@ -270,7 +274,39 @@ function create(store,opts){
     hasV3:()=>!checkGameData(get(KEYS.v3))};
 }
 
-const api={KEYS,sha256,sha256Bytes,utf8,checkEnvelope,checkSnapshot,checkGameData,create};
+/* ---------- o singură filă care scrie (Web Locks) ----------
+   Verificarea „salvarea de pe disc e cea citită/scrisă ultima dată” urmată de setItem NU e atomică între file:
+   fiecare filă are propriul cache al localStorage, actualizat asincron, iar două file pot trece verificarea în
+   același timp. De aceea, o singură filă pe origine are voie să scrie: cea care obține lacătul exclusiv
+   `veltharis-save-writer` (navigator.locks, cu ifAvailable). Lacătul e ținut cât filia e deschisă și e eliberat
+   de browser la închiderea sau prăbușirea filei. Celelalte file nu scriu deloc.
+   Rezultat: true = această filă scrie; false = altă filă scrie; 'unsupported' = API indisponibil (browser vechi,
+   context nesigur, eroare, sau niciun răspuns în timeoutMs): rămân doar verificările vechi (limitare documentată). */
+const WRITER_LOCK='veltharis-save-writer';
+// retryMs: dacă lacătul e ocupat, mai încearcă scurt (la reîncărcare, pagina veche îl poate elibera cu o mică
+// întârziere în unele browsere). Exclusivitatea rămâne garantată de lacăt, nu de această așteptare.
+function acquireWriter(locks,timeoutMs,retryMs){
+  return new Promise(resolve=>{
+    let done=false;const finish=v=>{if(!done){done=true;resolve(v)}};
+    if(!locks||typeof locks.request!=='function'){finish('unsupported');return}
+    const start=Date.now(),wait=retryMs==null?1200:retryMs;
+    const attempt=()=>{
+      const t=setTimeout(()=>finish('unsupported'),timeoutMs||2000);
+      try{
+        locks.request(WRITER_LOCK,{mode:'exclusive',ifAvailable:true},lock=>{
+          clearTimeout(t);
+          if(done)return;                       // răspuns după timeout: nu ținem lacătul
+          if(!lock){if(Date.now()-start<wait)setTimeout(attempt,150);else finish(false);return}
+          finish(true);
+          return new Promise(()=>{});           // ținut până la închiderea filei
+        }).catch(()=>{clearTimeout(t);finish('unsupported')});
+      }catch(e){clearTimeout(t);finish('unsupported')}
+    };
+    attempt();
+  });
+}
+
+const api={KEYS,WRITER_LOCK,sha256,sha256Bytes,utf8,checkEnvelope,checkSnapshot,checkGameData,create,acquireWriter};
 root.VSAVE=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

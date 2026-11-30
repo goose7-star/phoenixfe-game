@@ -117,8 +117,17 @@ for (const [label, url] of TARGETS) {
   });
 }
 
-test('B-5 prin interfață (versiunea veche): fila pornită fără salvare nu suprascrie salvarea creată în altă filă; două file vechi', { timeout: 600000 }, async () => {
-  const { context, page: A, errors } = await open('/client/index.html', null, false);
+// Cu Web Locks, a doua filă nu scrie deloc (client/test/e2e/concurrency.e2e.test.js). Aici: modul de rezervă (fără
+// Web Locks), unde verificarea B-5 e protecția pentru cazurile secvențiale.
+test('B-5 prin interfață, mod de rezervă fără Web Locks: fila pornită fără salvare nu suprascrie salvarea creată în altă filă; două file vechi', { timeout: 600000 }, async () => {
+  const { context: c0 } = await newPage(browser); await c0.close();
+  const { context, page: A, errors } = await (async () => {
+    const r = await newPage(browser);
+    await r.context.addInitScript(() => { try { Object.defineProperty(navigator, 'locks', { value: undefined }); } catch (e) {} });
+    await r.context.addInitScript(seedScript, [null, false]);
+    await r.page.goto(server.base + '/client/index.html'); await titleReady(r.page); return r;
+  })();
+  assert.equal(await A.evaluate(() => Game.writer()), 'unsupported');
   assert.ok(await A.isVisible('#titleIn [data-act="newGame"]'));
   const B = await context.newPage(); await B.goto(server.base + '/client/index.html'); await titleReady(B);
   await clk(B, '#titleIn [data-act="newGame"]'); await B.waitForFunction(() => Game.state === 'play');

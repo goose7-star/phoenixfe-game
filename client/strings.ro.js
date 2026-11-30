@@ -165,6 +165,7 @@ window.STR={
     unknownDepth:'Adânc necunoscut.',runAnnSub:k=>`Învinge ${k} de creaturi, apoi gardianul`,
     bossDown:n=>`${n} a căzut!`,bossDownSub:'Adâncul e curățat',
     noPotions:'Nu mai ai poțiuni.',fullHp:'Viața e plină.',notLearned:n=>`${n} nu e învățată.`,noMana:'Mană insuficientă',noTarget:'Niciun inamic în rază',
+    saveBlockedOpen:'Jocul e deschis și în altă filă, care salvează progresul. Ca progresul să nu se suprascrie, această filă nu salvează. Închide cealaltă filă și reîncarcă pagina aceasta.',
     saveBlocked:'Salvarea a fost schimbată din altă filă sau versiune. Ca să nu se piardă acel progres, această filă nu mai salvează. Reîncarcă pagina.',
     bossEnrage:n=>`${n} se înfurie!`,bossSummon:'Gardianul ridică morții!',bossSpiral:'Vrăjitoarea țese o spirală!'
   },
@@ -237,6 +238,7 @@ window.STR={
       choiceInvalid:'Salvarea VELTHARIS nu a trecut verificarea. Nimic nu a fost șters.',
       rolledBack:'Revenire făcută. Copia VELTHARIS e păstrată.',restored:'Copia a fost restaurată.',usedV3:'Continui cu progresul din versiunea veche.',deleted:'Copia a fost ștearsă.',
       blocked:{'migration-failed':'Salvarea nu a putut fi convertită. Joci din salvarea veche, dar progresul nou nu se salvează.',
+        'other-tab-open':'Jocul e deschis și în altă filă, care salvează progresul. Ca progresul să nu se suprascrie, această filă nu salvează. Închide cealaltă filă și reîncarcă pagina aceasta.',
         'other-tab':'Jocul a fost salvat din altă filă. Ca să nu se piardă acel progres, această filă nu mai salvează. Reîncarcă pagina.',
         'rolled-back-elsewhere':'Ai revenit la salvarea veche în altă filă. Această filă nu mai salvează. Reîncarcă pagina.',
         'v3-invalid':'Salvarea veche nu a trecut verificarea. Nimic nu a fost schimbat.',

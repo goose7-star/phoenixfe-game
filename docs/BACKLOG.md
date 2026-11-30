@@ -17,4 +17,5 @@ Probleme cunoscute, înregistrate la închiderea Milestone 0. Niciuna nu se rezo
 - **Dovezi:**
   - teste unitare și E2E (două file reale, reîncărcare, închiderea și redeschiderea browserului);
   - `docs/verification/saves-v4-evidence.result.json` (`b5.main`: defectul reprodus pe codul real de pe `main`; `b5.branchLegacyPath`: reparat).
+- **Concurență (revizia 3):** verificarea singură nu e atomică între file. Acum o singură filă scrie, coordonată prin Web Locks (`docs/SAVES-AND-IDS.md`, „Concurența între file”). Fără Web Locks (browser vechi sau HTTP simplu) rămâne doar verificarea, cu limitarea documentată.
 - **Limită:** copiile deja distribuite ale versiunii de pe `main` nu pot fi reparate retroactiv. Remedierea ajunge la jucători odată cu versiunea din această ramură.

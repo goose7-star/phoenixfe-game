@@ -39,11 +39,14 @@ const v4Enabled=()=>typeof window!=='undefined'&&window.VELTHARIS_SAVE_V4===true
 // --- B-5 (calea veche, cheia morvan-save-v3): fila ține minte șirul citit la pornire / scris ultima dată.
 // Dacă între timp altă filă sau altă versiune a scris altceva, fila NU mai scrie (nu suprascrie o salvare apărută
 // după pornirea ei). Formatul salvării nu se schimbă. Se anunță o singură dată prin evenimentul 'saveBlocked'.
-let lsSeen=null,lsBlocked=false;
+let lsSeen=null,lsBlocked=false,lsCode='other-tab';
+// writer: true = această filă deține lacătul de scriere; false = altă filă scrie (fila nu scrie deloc);
+// 'unsupported' = fără Web Locks: rămân doar verificările de mai jos (nu sunt atomice între file; limitare documentată).
+let writer='unsupported';Game.writer=()=>writer;
 const lsRead=()=>{try{return localStorage.getItem(LS)}catch(e){return null}};
-const lsConflict=()=>{if(lsBlocked)return true;if(lsRead()!==lsSeen){lsBlocked=true;emit('saveBlocked','other-tab');return true}return false};
+const lsConflict=()=>{if(lsBlocked)return true;if(lsRead()!==lsSeen){lsBlocked=true;lsCode='other-tab';emit('saveBlocked','other-tab');return true}return false};
 let smWarned=false;
-Game.saveBlocked=()=>SM?SM.blocked:(lsBlocked?'other-tab':null);
+Game.saveBlocked=()=>SM?SM.blocked:(lsBlocked?lsCode:null);
 Game.save=()=>{if(SM){const r=SM.write(JSON.stringify(Game.G));if(!r.ok&&!smWarned&&r.code!=='v4-write-failed'){smWarned=true;emit('saveBlocked',r.code)}dirty=false;return}
   if(lsConflict()){dirty=false;return}
   const str=JSON.stringify(Game.G);try{localStorage.setItem(LS,str);lsSeen=str}catch(e){}dirty=false};
@@ -355,9 +358,10 @@ function buildWorld(theme){const rooms=genMap();Game.world={map,MW,MH,T,theme,ro
 function setState(s){Game.state=s;emit('stateChange',s)}
 
 // ---- lifecycle ----
-Game.init=()=>{let s=null;
-  if(v4Enabled()){SM=window.VSAVE.create(localStorage);Game.saves=SM;const b=SM.boot();if(b.data!=null){try{s=JSON.parse(b.data)}catch(e){s=null}}}
-  else{lsBlocked=false;lsSeen=lsRead();try{s=JSON.parse(lsSeen)}catch(e){}}
+Game.init=(opts)=>{let s=null;
+  writer=opts&&opts.writer!==undefined?opts.writer:'unsupported';
+  if(v4Enabled()){SM=window.VSAVE.create(localStorage,{readOnly:writer===false});Game.saves=SM;const b=SM.boot();if(b.data!=null){try{s=JSON.parse(b.data)}catch(e){s=null}}}
+  else{lsBlocked=writer===false;lsCode=writer===false?'other-tab-open':'other-tab';lsSeen=lsRead();try{s=JSON.parse(lsSeen)}catch(e){}}
   Game.G=s&&s.v===3?Object.assign(freshG(),s):freshG();Game.G.auto=Object.assign(JSON.parse(JSON.stringify(D.AUTO_DEFAULT)),Game.G.auto||{});
   if(!Game.G.equip.weapon&&!Game.G.bag.length&&Game.G.level===1&&!s)giveStarter(Game.G);
   Game.P=freshP();recalc();Game.P.hp=S.maxHp;Game.P.mp=S.maxMp;buildWorld(0);setState('title')};

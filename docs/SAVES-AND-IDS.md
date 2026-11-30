@@ -127,6 +127,23 @@ Fila care a restaurat nu mai scrie până la reîncărcare, ca jocul vechi din m
 - Dacă între timp altă filă sau altă versiune a scris altceva, fila nu mai scrie peste el, iar „Joc nou” e refuzat. Jucătorul e anunțat și i se cere să reîncarce pagina.
 - Formatul, cheia și conținutul salvării rămân aceleași. Pe o singură filă, comportamentul e identic cu cel de pe `main`; verificat pe cele 4 fixture-uri.
 
+**Concurența între file (o singură filă scrie).**
+
+*Problema.* Verificarea „salvarea de pe disc e cea citită sau scrisă ultima dată”, urmată de `setItem`, **nu e atomică între file**. Fiecare filă are propria copie în memorie a `localStorage`, iar scrierile celorlalte file ajung în ea asincron. Standardul HTML nu mai garantează un „storage mutex”. Două file pot trece verificarea în același timp și se pot suprascrie una pe alta. Problema e reprodusă determinist în `client/test/unit/concurrency.test.js`, atât pe calea veche, cât și pe v4.
+
+*Soluția.* La pornire, fiecare filă cere lacătul exclusiv `veltharis-save-writer` prin Web Locks (`navigator.locks.request(..., {ifAvailable: true})`), înainte de `Game.init`:
+- Fila care îl obține îl ține cât e deschisă și **e singura care scrie** (`morvan-save-v3` pe calea veche sau cheile v4).
+- Celelalte file pornesc **fără drept de scriere**: nu scriu la pornire (nici conversie, nici carantină), nici la salvare, nici prin acțiunile din Setări, iar „Joc nou” e refuzat. Jucătorul e anunțat să închidă cealaltă filă și să reîncarce.
+- Browserul eliberează lacătul la închiderea sau prăbușirea filei, deci salvarea nu rămâne blocată.
+- O filă care nu a primit lacătul rămâne fără scriere până la reîncărcare, pentru că jocul ei din memorie poate fi mai vechi decât discul. După reîncărcare, pornește de la ultimul progres salvat.
+- Dacă lacătul e ocupat, fila mai încearcă ~1,2 s, pentru cazul în care pagina veche îl eliberează cu întârziere la reîncărcare.
+
+*Compatibilitate.* Web Locks e disponibil în Chrome/Edge 69+, Firefox 96+ și Safari 15.4+, **doar în context sigur** (HTTPS sau localhost).
+
+*Modul de rezervă* (browser fără Web Locks, pagină pe HTTP simplu, eroare, sau niciun răspuns în 2 s): rămân verificările B-5 și v4, care prind cazurile secvențiale, dar **nu garantează excluderea în cazul scrierilor strict simultane**. Limitarea e documentată și testată.
+
+*Pentru activare:* jocul trebuie servit pe HTTPS. Versiunea „veche” servită pentru revenire trebuie să fie construită din aceeași ramură, cu salvările v4 oprite, ca să folosească același lacăt; versiunea de pe `main` nu îl cunoaște.
+
 **Cerință de găzduire.** `localStorage` e separat pe fiecare origine. Versiunea veche și cea nouă trebuie servite de pe aceeași origine (de exemplu `phoenixfe.ro/` și `phoenixfe.ro/v3/`).
 
 ## 7. Catalogul de obiecte: texte salvate și afișare

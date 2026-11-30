@@ -336,7 +336,7 @@ function savesSection(){
 }
 function savesChoiceHTML(){
   const sm=Game.saves,i=sm.info||{},T_=SV();
-  let h=`<div class="saves-choice" role="region" aria-label="${T_.choiceTitle}"><h2>${T_.choiceTitle}</h2><p class="blurb">${sm.blocked==='rolled-back'?T_.choiceRolledBack:T_.choiceInvalid}</p>`;
+  let h=`<div class="saves-choice" role="region" aria-label="${T_.choiceTitle}"><h2>${T_.choiceTitle}</h2><p class="blurb">${i.marker?T_.choiceRolledBack:T_.choiceInvalid}</p>${sm.blocked==='other-tab-open'?`<p class="warn-text" role="alert">${T_.blocked['other-tab-open']}</p>`:''}`;
   if(i.v3)h+=`<div class="row-btns" style="justify-content:center">`+(isPend('saveUseV3',null)
     ?`<button class="btn btn-danger" data-act="saveUseV3Confirm">${T_.useV3Confirm}</button><button class="btn btn-ghost" data-act="saveCancel">${T_.cancel}</button>`
     :`<button class="btn" data-act="saveUseV3">${T_.useV3}</button>`)+`</div>${isPend('saveUseV3',null)?`<p class="warn-text" role="alert">${T_.useV3Warn}</p>`:''}`;
@@ -345,14 +345,15 @@ function savesChoiceHTML(){
 }
 function savesNotice(){
   const sm=Game.saves;
-  if(!sm){const b=safe(()=>Game.saveBlocked(),null);return b?`<p class="warn-text" role="alert">${STR_G().saveBlocked}</p>`:''}
-  if(!sm.blocked||sm.state==='choice')return '';
+  if(!sm){const b=safe(()=>Game.saveBlocked(),null);return b?`<p class="warn-text" role="alert">${b==='other-tab-open'?STR_G().saveBlockedOpen:STR_G().saveBlocked}</p>`:''}
+  if(!sm.blocked||(sm.state==='choice'&&sm.blocked!=='other-tab-open'))return '';
   return `<p class="warn-text" role="alert">${SV().blocked[sm.blocked]||SV().blocked.generic}</p>`;
 }
 const reloadSoon=()=>setTimeout(()=>{try{location.reload()}catch(e){}},700);
 const done=(r,okMsg)=>{if(r&&r.ok){toast(okMsg,'#71d088');reloadSoon()}else toast(svErr(r),'#e5594d')};
 function saveAct(a,id){
   const sm=Game.saves;if(!sm)return;
+  if(sm.blocked==='other-tab-open'&&!/Cancel$/.test(a)){toast(SV().blocked['other-tab-open'],'#e5594d');return}
   if(a==='saveRollback'){rbStep=1;return}
   if(a==='saveRollbackCancel'){rbStep=0;return}
   if(a==='saveRollbackConfirm'){rbStep=0;Game.save();done(sm.rollback(),SV().rolledBack);return}
@@ -615,6 +616,8 @@ function bindGame(){
   Game.on('reborn',()=>{announce(U.reborn.ann,U.reborn.evSub(roman(G().R)));safe(()=>Render.playReborn&&Render.playReborn())});
   Game.on('stateChange',s=>onState(s));
   Game.on('saveBlocked',code=>toast(SV().blocked[code]||STR_G().saveBlocked,'#e5594d'));
+  // Fila pornită fără drept de scriere (altă filă salvează): anunț de la început.
+  {const b=safe(()=>Game.saveBlocked(),null);if(b==='other-tab-open')setTimeout(()=>toast(SV().blocked[b],'#e5594d'),300)}
 }
 let rT=null;function scheduleRender(){if(rT)return;rT=setTimeout(()=>{rT=null;renderTab()},500)}
 function onState(s){

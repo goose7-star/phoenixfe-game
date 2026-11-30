@@ -11,7 +11,20 @@ class FaultStore {
   constructor(init = {}) { this.data = new Map(Object.entries(init)); this.ops = []; this.mut = 0; this.fail = {}; this.trunc = {}; this.failPrefix = []; this.truncPrefix = []; this.crashAt = null; this.frozen = false; this.hooks = []; }
   get length() { return this.data.size; }
   key(i) { return [...this.data.keys()][i] ?? null; }
-  getItem(k) { this.ops.push(['get', k]); return this.data.has(k) ? this.data.get(k) : null; }
+  getItem(k) {
+    this.ops.push(['get', k]); const v = this.data.has(k) ? this.data.get(k) : null;
+    // afterGet: rulează o singură dată după o citire (valoarea e deja întoarsă): permite intercalarea controlată a
+    // unei alte file exact între verificarea și scrierea acestei file.
+    if (this.afterGet && this.afterGet.key === k) { const h = this.afterGet; if (!h.when || h.when(this)) { this.afterGet = null; h.fn(); } }
+    return v;
+  }
+  // O „filă” cu propria copie în memorie a stocării (ca în Chromium, unde fiecare proces de filă are un cache
+  // actualizat asincron). Citirile vin din cache; scrierile merg în stocarea comună și în cache-ul propriu.
+  // sync() aduce cache-ul la zi (livrarea notificărilor de la celelalte file).
+  view() { const backend = this; const cache = new Map(this.data);
+    return { getItem: k => (cache.has(k) ? cache.get(k) : null), setItem: (k, v) => { backend.setItem(k, v); cache.set(k, String(v)); },
+      removeItem: k => { backend.removeItem(k); cache.delete(k); }, get length() { return cache.size; }, key: i => [...cache.keys()][i] ?? null,
+      sync: () => { cache.clear(); for (const [k, v] of backend.data) cache.set(k, v); } }; }
   _mutate(kind, k, apply) {
     const n = this.mut++;
     this.ops.push([kind, k]);
