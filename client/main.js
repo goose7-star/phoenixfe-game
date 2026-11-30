@@ -1,0 +1,29 @@
+/* Adâncurile lui Morvan — boot + main loop (LEAD) */
+(function(){
+  'use strict';
+  const gl=document.getElementById('gl'), ov=document.getElementById('ov');
+  function fail(msg,err){
+    console.error(msg,err);
+    const d=document.createElement('div');
+    d.style.cssText='position:fixed;inset:auto 16px 16px 16px;z-index:999;padding:12px 14px;background:#2a0f0c;color:#f4e6d8;border:1px solid #a04030;font:14px system-ui,sans-serif';
+    d.textContent=msg;document.body.appendChild(d);
+  }
+  if(!window.THREE){fail('Motorul 3D nu s-a încărcat. Verifică conexiunea și reîncarcă pagina.');return}
+  try{
+    Render.init(gl,ov);
+    Game.on('mapBuilt',w=>Render.buildMap(w));
+    Game.init();
+    UI.init();
+  }catch(e){fail('Jocul nu a pornit: '+e.message,e);return}
+  const resize=()=>{const dpr=Math.min(2,window.devicePixelRatio||1);Render.resize(window.innerWidth,window.innerHeight,dpr)};
+  addEventListener('resize',resize);resize();
+  let last=performance.now(),errs=0;
+  function loop(ts){
+    const dt=Math.min(.05,Math.max(0,(ts-last)/1000));last=ts;
+    try{Game.update(dt);Render.frame(dt,Game);UI.frame(dt)}
+    catch(e){if(errs++<3)console.error(e)}
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  addEventListener('visibilitychange',()=>{if(document.hidden){try{Game.save()}catch(e){}}});
+})();

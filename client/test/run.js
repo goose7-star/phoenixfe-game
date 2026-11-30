@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const errs=[];
+const shot=async(vp,name,fn)=>{const p=await b.newPage({viewport:vp});p.on('pageerror',e=>errs.push(name+': '+e.message));p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')errs.push(name+' '+m.type()+': '+m.text())});
+ await p.route(/fonts\./,r=>r.abort());await p.goto('file://'+__dirname+'/ui-test.html');await p.waitForTimeout(300);await fn(p);await p.screenshot({path:__dirname+'/'+name+'.png'});await p.close()};
+await shot({width:390,height:844},'hud',async p=>{await p.click('[data-act=continue]');await p.waitForTimeout(400)});
+await shot({width:390,height:844},'forge',async p=>{await p.click('[data-act=continue]');await p.click('#menuBtn');await p.click('[data-tab=forge]');await p.waitForTimeout(400);
+  for(const t of ['dung','hero','bag','shop','skills','reborn','settings'])await p.click(`[data-tab=${t}]`);await p.click('[data-tab=bag]');await p.click('.inv-grid [data-act=card]');await p.waitForTimeout(200);await p.keyboard.press('Escape');await p.click('[data-tab=forge]');await p.click('[data-act=upgrade]');await p.waitForTimeout(300)});
+await shot({width:1280,height:800},'hero',async p=>{await p.click('[data-act=continue]');await p.click('#menuBtn');await p.click('[data-tab=hero]');await p.waitForTimeout(400);
+  await p.evaluate(()=>Game.emit('runEnd',{win:true,d:DATA.DUNGEONS[0],gold:420,xp:900,loot:Game.G.bag.slice(0,4),mats:{stone:3,praf:6,cristal:1}}));await p.waitForTimeout(1500);
+  const vis=await p.isVisible('#reward');errs.push('reward visible='+vis);await p.evaluate(()=>{document.getElementById('reward').hidden=true});});
+console.log(errs.join('\n')||'no errors');await b.close()})();

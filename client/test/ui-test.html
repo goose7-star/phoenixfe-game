@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UI test</title>
+<link rel="stylesheet" href="../ui.css">
+<style>#gl{background:radial-gradient(circle at 50% 50%,#2b3233,#0b0e0f)}</style>
+<canvas id="gl"></canvas><canvas id="ov"></canvas><div id="ui"></div>
+<script src="mock.js"></script><script src="../ui.js"></script>
+<script>UI.init();let l=performance.now();(function f(t){UI.frame(Math.min(.05,(t-l)/1000));l=t;requestAnimationFrame(f)})(l);</script>
