@@ -33,10 +33,12 @@ for (const [label, url] of TARGETS) {
       assert.deepEqual(errors, []);
     });
 
-    test('new game + d1: runs 10 s in play state with enemies or kills', async () => {
+    test('new game + d1: runs 10 s of game time in play state with enemies or kills', async () => {
       await page.click('#title [data-act="newGame"]');
       await page.waitForFunction(() => window.Game.state === 'play', null, { timeout: 10000 });
-      await page.waitForTimeout(10000);
+      // Measured in GAME time, not wall time: on slow CI runners (software WebGL) frames are
+      // rare and dt is capped, so 10 s of wall time can be only ~1 s of game time.
+      await page.waitForFunction(() => window.Game.run && window.Game.run.t >= 10 && (window.Game.run.kills > 0 || window.Game.enemies.length > 0), null, { timeout: 90000, polling: 250 });
       const s = await page.evaluate(() => ({ state: window.Game.state, kills: window.Game.run && window.Game.run.kills, enemies: window.Game.enemies.length, t: window.Game.run && window.Game.run.t, dung: window.Game.run && window.Game.run.d.id, v: window.Game.G.v }));
       assert.equal(s.state, 'play', JSON.stringify(s));
       assert.equal(s.dung, 'd1');
