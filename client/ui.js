@@ -136,9 +136,9 @@ function showTitle(){
   };
   draw();
   els.titleIn.onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;
-    if(/^save/.test(b.dataset.act)){saveAct(b.dataset.act);draw();return}
+    if(/^save/.test(b.dataset.act)){saveAct(b.dataset.act,b.dataset.id);draw();return}
     if(b.dataset.act==='continue'){const g=G();const d=dungeons().find(x=>x.id===g.cur&&safe(()=>Game.dungeonState(x).unlocked,true))||dungeons()[0];startRun(d.id)}
-    else{if(has&&!confirmNew){confirmNew=true;draw();return}Game.newGame();startRun(dungeons()[0].id)}};
+    else{if(has&&!confirmNew){confirmNew=true;draw();return}const r=Game.newGame();if(r&&r.ok===false){confirmNew=false;draw();return}startRun(dungeons()[0].id)}};
   els.title.hidden=false;els.hud.hidden=true;
   safe(()=>Render.setTitleMode(true));
 }
@@ -300,9 +300,25 @@ function tabSettings(){
 }
 
 /* ---------- salvări v4 (doar cu window.VELTHARIS_SAVE_V4) ---------- */
-let rbStep=0,delStep=0,v3Step=0;
-const SV=()=>U.saves;
+let rbStep=0,pend=null;
+const SV=()=>U.saves;const STR_G=()=>window.STR.game;
 const svErr=r=>SV().err[r&&r.code]||SV().err.generic;
+const isPend=(a,id)=>pend&&pend.a===a&&pend.id===id;
+// O copie, cu acțiunile ei în doi pași (restaurare, ștergere)
+function snapRow(x,canDelete){
+  const T_=SV(),sm=x.summary;
+  const meta=[T_.src[x.source]||x.source,T_.why[x.reason]||x.reason,sm?T_.sum(sm.level,sm.R,fmt(sm.gold)):'',`#${(x.sha256||'').slice(0,8)}`].filter(Boolean).join(' · ');
+  const btn=(a,label,confirm,cls)=>isPend(a,x.id)?`<button class="btn ${cls} btn-sm" data-act="${a}Confirm" data-id="${esc(x.id)}">${confirm}</button><button class="btn btn-ghost btn-sm" data-act="saveCancel">${T_.cancel}</button>`
+    :`<button class="btn btn-sm ${cls==='btn-danger'?'btn-ghost':''}" data-act="${a}" data-id="${esc(x.id)}">${label}</button>`;
+  return `<div class="setting snap-row" data-snap="${esc(x.id)}"><div><div class="nm">${esc(T_.when(x.createdAt))}</div><p>${esc(meta)}</p>`+
+    (isPend('saveRestore',x.id)?`<p class="warn-text" role="alert">${T_.restoreWarn}</p>`:'')+(isPend('saveDelete',x.id)?`<p class="warn-text" role="alert">${T_.deleteWarn}</p>`:'')+
+    `</div><div class="row-btns">${x.restorable?btn('saveRestore',T_.restoreBtn,T_.restoreConfirm,'btn-primary'):''}${canDelete?btn('saveDelete',T_.deleteBtn,T_.deleteConfirm,'btn-danger'):''}</div></div>`;
+}
+function snapList(canDelete){
+  const list=safe(()=>Game.saves.list(),[]).filter(x=>x.ok).reverse();
+  if(!list.length)return `<p class="muted">${SV().noSnaps}</p>`;
+  return list.map(x=>snapRow(x,canDelete&&!(Game.saves.info.marker&&Game.saves.info.marker.snapshotId===x.id))).join('');
+}
 function savesSection(){
   const sm=Game.saves,i=sm.info||{},T_=SV();
   let h=secT(T_.title,'t_set');
@@ -311,37 +327,40 @@ function savesSection(){
     h+=`<div class="setting"><div><div class="nm">${T_.rollback}</div><p>${T_.rollbackD}</p>${rbStep?`<p class="warn-text" role="alert">${T_.rollbackWarn}</p>`:''}</div>`+
       (rbStep?`<div class="row-btns"><button class="btn btn-danger btn-sm" data-act="saveRollbackConfirm">${T_.rollbackConfirm}</button><button class="btn btn-ghost btn-sm" data-act="saveRollbackCancel">${T_.cancel}</button></div>`
              :`<button class="btn btn-sm" data-act="saveRollback">${T_.rollbackBtn}</button>`)+`</div>`;
+    h+=`<div class="setting"><div><div class="nm">${T_.useV3}</div><p>${T_.useV3Settings}</p>${isPend('saveUseV3',null)?`<p class="warn-text" role="alert">${T_.useV3Warn}</p>`:''}</div>`+
+      (isPend('saveUseV3',null)?`<div class="row-btns"><button class="btn btn-danger btn-sm" data-act="saveUseV3Confirm">${T_.useV3Confirm}</button><button class="btn btn-ghost btn-sm" data-act="saveCancel">${T_.cancel}</button></div>`
+        :`<button class="btn btn-sm" data-act="saveUseV3">${T_.useV3Btn}</button>`)+`</div>`;
   }
-  if(i.backup){
-    h+=`<div class="setting"><div><div class="nm">${T_.backup}</div><p>${T_.backupD(i.backup.createdAt)}</p>${delStep?`<p class="warn-text" role="alert">${T_.deleteWarn}</p>`:''}</div>`+
-      (delStep?`<div class="row-btns"><button class="btn btn-danger btn-sm" data-act="saveDeleteConfirm">${T_.deleteConfirm}</button><button class="btn btn-ghost btn-sm" data-act="saveDeleteCancel">${T_.cancel}</button></div>`
-              :`<button class="btn btn-ghost btn-sm" data-act="saveDelete">${T_.deleteBtn}</button>`)+`</div>`;
-  }
+  h+=secT(T_.snaps,'t_set')+`<p class="muted" style="font-size:13px">${T_.snapsD}</p>`+snapList(true);
   return h;
 }
 function savesChoiceHTML(){
   const sm=Game.saves,i=sm.info||{},T_=SV();
-  let h=`<div class="saves-choice" role="region" aria-label="${T_.choiceTitle}"><h2>${T_.choiceTitle}</h2><p class="blurb">${sm.blocked==='rolled-back'?T_.choiceRolledBack:T_.choiceInvalid}</p><ul class="title-menu">`;
-  if(i.restoreFrom)h+=`<li><button class="first" data-act="saveRestore">${T_.restore}<small>${T_.restoreD}</small></button></li>`;
-  if(i.v3)h+=`<li><button class="${v3Step?'warn':''}" data-act="saveUseV3">${v3Step?T_.useV3Confirm:T_.useV3}<small>${T_.useV3D}</small></button></li>`;
-  if(!i.restoreFrom&&!i.v3)h+=`<li><p class="warn-text" role="alert">${T_.noCopy}</p></li>`;
-  return h+'</ul></div>';
+  let h=`<div class="saves-choice" role="region" aria-label="${T_.choiceTitle}"><h2>${T_.choiceTitle}</h2><p class="blurb">${sm.blocked==='rolled-back'?T_.choiceRolledBack:T_.choiceInvalid}</p>`;
+  if(i.v3)h+=`<div class="row-btns" style="justify-content:center">`+(isPend('saveUseV3',null)
+    ?`<button class="btn btn-danger" data-act="saveUseV3Confirm">${T_.useV3Confirm}</button><button class="btn btn-ghost" data-act="saveCancel">${T_.cancel}</button>`
+    :`<button class="btn" data-act="saveUseV3">${T_.useV3}</button>`)+`</div>${isPend('saveUseV3',null)?`<p class="warn-text" role="alert">${T_.useV3Warn}</p>`:''}`;
+  h+=`<div class="snap-list"><h3>${T_.snapsChoice}</h3>${snapList(false)}</div>`;
+  return h+'</div>';
 }
 function savesNotice(){
-  const sm=Game.saves;if(!sm||!sm.blocked||sm.state==='choice')return '';
+  const sm=Game.saves;
+  if(!sm){const b=safe(()=>Game.saveBlocked(),null);return b?`<p class="warn-text" role="alert">${STR_G().saveBlocked}</p>`:''}
+  if(!sm.blocked||sm.state==='choice')return '';
   return `<p class="warn-text" role="alert">${SV().blocked[sm.blocked]||SV().blocked.generic}</p>`;
 }
 const reloadSoon=()=>setTimeout(()=>{try{location.reload()}catch(e){}},700);
-function saveAct(a){
+const done=(r,okMsg)=>{if(r&&r.ok){toast(okMsg,'#71d088');reloadSoon()}else toast(svErr(r),'#e5594d')};
+function saveAct(a,id){
   const sm=Game.saves;if(!sm)return;
   if(a==='saveRollback'){rbStep=1;return}
   if(a==='saveRollbackCancel'){rbStep=0;return}
-  if(a==='saveRollbackConfirm'){rbStep=0;Game.save();const r=sm.rollback();if(r.ok){toast(SV().rolledBack,'#71d088');reloadSoon()}else toast(svErr(r),'#e5594d');return}
-  if(a==='saveDelete'){delStep=1;return}
-  if(a==='saveDeleteCancel'){delStep=0;return}
-  if(a==='saveDeleteConfirm'){delStep=0;const r=sm.deleteBackup();if(r.ok){sm.info.backup=null;toast(SV().deleted)}else toast(svErr(r),'#e5594d');return}
-  if(a==='saveRestore'){const r=sm.restore();if(r.ok){toast(SV().restored,'#71d088');reloadSoon()}else toast(svErr(r),'#e5594d');return}
-  if(a==='saveUseV3'){if(!v3Step){v3Step=1;return}v3Step=0;const r=sm.useV3();if(r.ok){toast(SV().usedV3,'#71d088');reloadSoon()}else toast(svErr(r),'#e5594d');return}
+  if(a==='saveRollbackConfirm'){rbStep=0;Game.save();done(sm.rollback(),SV().rolledBack);return}
+  if(a==='saveCancel'){pend=null;return}
+  if(a==='saveRestore'||a==='saveDelete'||a==='saveUseV3'){pend={a,id:id||null};return}
+  if(a==='saveRestoreConfirm'&&isPend('saveRestore',id)){pend=null;if(sm.state==='active')Game.save();done(sm.restore(id),SV().restored);return}
+  if(a==='saveUseV3Confirm'&&isPend('saveUseV3',null)){pend=null;if(sm.state==='active')Game.save();done(sm.useV3(),SV().usedV3);return}
+  if(a==='saveDeleteConfirm'&&isPend('saveDelete',id)){pend=null;const r=sm.deleteSnapshot(id);if(r.ok)toast(SV().deleted);else toast(svErr(r),'#e5594d');return}
 }
 
 /* ---------- item card ---------- */
@@ -499,7 +518,7 @@ function act(b,e){
     case 'next':startRun(b.dataset.id);return;
     case 'retry':clearCountdown();els.death.hidden=true;res(Game.retry());return;
     case 'toDung':clearCountdown();els.reward.hidden=true;els.death.hidden=true;openSheet('dung');return;
-    case 'saveRollback':case 'saveRollbackCancel':case 'saveRollbackConfirm':case 'saveDelete':case 'saveDeleteCancel':case 'saveDeleteConfirm':saveAct(a);break;
+    case 'saveRollback':case 'saveRollbackCancel':case 'saveRollbackConfirm':case 'saveCancel':case 'saveRestore':case 'saveRestoreConfirm':case 'saveDelete':case 'saveDeleteConfirm':case 'saveUseV3':case 'saveUseV3Confirm':saveAct(a,b.dataset.id);break;
     case 'stopCd':clearCountdown();const l=$('#cdLine',els.reward.hidden?els.death:els.reward);if(l)l.hidden=true;return;
     default:return;
   }
@@ -507,7 +526,7 @@ function act(b,e){
 }
 function holdDone(kind){
   if(kind==='reborn'){const r=res(Game.reborn());if(r&&r.ok){announce(U.reborn.ann,U.reborn.annSub(roman(G().R)));safe(()=>Render.playReborn&&Render.playReborn())}renderTab()}
-  if(kind==='wipe'){Game.newGame();closeSheet();startRun(dungeons()[0].id)}
+  if(kind==='wipe'){const r=Game.newGame();if(r&&r.ok===false)return;closeSheet();startRun(dungeons()[0].id)}
 }
 
 /* ---------- input ---------- */
@@ -595,6 +614,7 @@ function bindGame(){
   Game.on('death',()=>{closeCard();setTimeout(showDeath,700)});
   Game.on('reborn',()=>{announce(U.reborn.ann,U.reborn.evSub(roman(G().R)));safe(()=>Render.playReborn&&Render.playReborn())});
   Game.on('stateChange',s=>onState(s));
+  Game.on('saveBlocked',code=>toast(SV().blocked[code]||STR_G().saveBlocked,'#e5594d'));
 }
 let rT=null;function scheduleRender(){if(rT)return;rT=setTimeout(()=>{rT=null;renderTab()},500)}
 function onState(s){

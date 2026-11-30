@@ -13,7 +13,7 @@ function loadGame({ seed, save, mathRandom, storage, v4 } = {}) {
   if (save !== undefined) store[SAVE_KEY] = typeof save === 'string' ? save : JSON.stringify(save);
   const sandbox = {
     console, Math: Object.create(Math),
-    localStorage: storage || { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
+    localStorage: storage || { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; }, get length() { return Object.keys(store).length; }, key: i => Object.keys(store)[i] ?? null },
   };
   if (v4) sandbox.VELTHARIS_SAVE_V4 = true;
   if (mathRandom) sandbox.Math.random = mathRandom;

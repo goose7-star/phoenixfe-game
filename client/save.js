@@ -3,10 +3,14 @@
    Reguli (docs/SAVES-AND-IDS.md):
    - cheia v3 `morvan-save-v3` este doar CITITĂ; acest modul nu o scrie și nu o șterge niciodată;
    - v4 (`veltharis-save`) este un plic care păstrează șirul v3 original octet cu octet, cu SHA-256;
-   - orice suprascriere a unei salvări VELTHARIS care nu e dovedit identică cu o altă copie validă
-     e precedată de o copie verificată (carantină sau copia dinaintea revenirii);
-   - revenirea la versiunea veche NU șterge progresul VELTHARIS: îl copiază verificat în
-     `veltharis-save-before-rollback`, păstrează și `veltharis-save`, și pune un marcaj.
+   - COPII MULTIPLE: fiecare copie are cheia ei (`veltharis-snap:<id>`), cu id, dată, motiv, sursă, SHA-256,
+     lungime și conținutul exact; o copie nu se rescrie niciodată și nu se șterge decât la cererea explicită
+     a jucătorului;
+   - înainte de orice suprascriere a `veltharis-save` (restaurare, progres vechi, joc nou, migrare peste o
+     salvare invalidă), conținutul curent trebuie să existe deja într-o copie verificată, comparată exact;
+     înainte de o restaurare se copiază și progresul vechi (`morvan-save-v3`);
+   - revenirea la versiunea veche nu șterge nimic: face o copie verificată, păstrează `veltharis-save`,
+     și pune un marcaj care trimite la acea copie.
    Implicit DEZACTIVAT: jocul folosește modul vechi până când window.VELTHARIS_SAVE_V4 === true. */
 (function(root){
 'use strict';
@@ -56,7 +60,7 @@ function sha256Bytes(bytes){
 const sha256=s=>sha256Bytes(utf8(s));
 
 /* ---------- chei și validare ---------- */
-const KEYS={v3:'morvan-save-v3',v4:'veltharis-save',backup:'veltharis-save-before-rollback',marker:'veltharis-rollback',quarantine:'veltharis-save-quarantine'};
+const KEYS={v3:'morvan-save-v3',v4:'veltharis-save',marker:'veltharis-rollback',snapPrefix:'veltharis-snap:'};
 const REQUIRED={level:'number',xp:'number',R:'number',gold:'number',mats:'object',potions:'number',ranks:'object',equip:'object',bag:'array',
   nextUid:'number',auto:'object',speed:'number',bossKills:'object',cur:'string',elix:'object',shop:'object',pity:'number',stats:'object'};
 const parse=s=>{try{return JSON.parse(s)}catch(e){return undefined}};
@@ -83,15 +87,20 @@ function checkEnvelope(str){
     if(!s||s.key!==KEYS.v3||typeof s.sha256!=='string'||typeof s.bytes!=='number')return {ok:false,reason:'bad-source'}}
   return {ok:true,env};
 }
-// Copia dinaintea revenirii: {kind, schema:1, createdAt, sha256, bytes, envelope:<șirul v4 exact>}
-function checkBackup(str){
+// Copie: {kind:'veltharis-snapshot', schema:1, id, createdAt, reason, source:'v4'|'v3'|'raw', sha256, bytes, payload}
+// `payload` e șirul exact copiat. source 'v4' = plic VELTHARIS, 'v3' = salvare veche, 'raw' = salvare invalidă (carantină).
+// Validare completă: format, id egal cu cheia, SHA-256 și lungimea în octeți ale conținutului, conținut valid pentru sursa lui.
+function checkSnapshot(str,key){
   if(typeof str!=='string')return {ok:false,reason:'missing'};
-  const b=parse(str);
-  if(!b||b.kind!=='veltharis-backup'||b.schema!==1||typeof b.envelope!=='string')return {ok:false,reason:'bad-format'};
-  if(sha256(b.envelope)!==b.sha256)return {ok:false,reason:'backup-hash-mismatch'};
-  if(utf8(b.envelope).length!==b.bytes)return {ok:false,reason:'backup-length-mismatch'};
-  const e=checkEnvelope(b.envelope);if(!e.ok)return {ok:false,reason:'envelope:'+e.reason};
-  return {ok:true,backup:b};
+  const x=parse(str);
+  if(!x||x.kind!=='veltharis-snapshot'||x.schema!==1||typeof x.payload!=='string'||typeof x.id!=='string')return {ok:false,reason:'bad-format'};
+  if(key!==undefined&&key!==KEYS.snapPrefix+x.id)return {ok:false,reason:'id-mismatch'};
+  if(sha256(x.payload)!==x.sha256)return {ok:false,reason:'hash-mismatch'};
+  if(utf8(x.payload).length!==x.bytes)return {ok:false,reason:'length-mismatch'};
+  if(x.source==='v4'){const e=checkEnvelope(x.payload);if(!e.ok)return {ok:false,reason:'payload:'+e.reason}}
+  else if(x.source==='v3'){const b=checkGameData(x.payload);if(b)return {ok:false,reason:'payload:'+b}}
+  else if(x.source!=='raw')return {ok:false,reason:'bad-source'};
+  return {ok:true,snap:x,restorable:x.source!=='raw'};
 }
 
 /* ---------- managerul ---------- */
@@ -100,55 +109,71 @@ function create(store,opts){
   const now=opts.now||(()=>new Date().toISOString());
   const issues=[];const issue=(code,detail)=>{const x={code,detail:detail||''};issues.push(x);if(opts.log!==false&&typeof console!=='undefined')console.warn('[saves]',code,detail||'');return x};
   const get=k=>{try{const v=store.getItem(k);return v==null?null:String(v)}catch(e){issue('read-failed',k);return null}};
-  // Scriere + citire înapoi. Nu acceptă niciodată cheia v3.
-  const put=(k,v)=>{if(k===KEYS.v3)throw new Error('v3 key is read-only');
+  // Scriere + citire înapoi. Nu acceptă niciodată cheia v3 și nu rescrie niciodată o copie existentă.
+  const put=(k,v,isNew)=>{if(k===KEYS.v3)throw new Error('v3 key is read-only');
+    if(isNew&&get(k)!=null){issue('snapshot-exists',k);return false}
     try{store.setItem(k,v)}catch(e){issue('write-failed',k+': '+(e&&e.message));return false}
     const back=get(k);if(back!==v){issue('readback-mismatch',k);return false}return true};
   const del=k=>{if(k===KEYS.v3)throw new Error('v3 key is read-only');try{store.removeItem(k)}catch(e){issue('remove-failed',k)}};
+  const keys=()=>{const out=[];try{for(let i=0;i<store.length;i++){const k=store.key(i);if(k!=null)out.push(k)}}catch(e){issue('list-failed')}return out};
 
-  let state=null,blocked=null,lastWritten=null,info={};
+  let state=null,blocked=null,lastWritten=null,info={},seq=0;
 
-  function envelopeFor(dataStr,base){
-    const env={schema:4};
-    if(base&&base.migratedFrom===3){env.migratedFrom=3;env.migratedAt=base.migratedAt;env.source=base.source}
-    else env.createdAt=base&&base.createdAt||now();
-    env.dataSha256=sha256(dataStr);env.data=dataStr;
-    return JSON.stringify(env);
+  /* ----- copii ----- */
+  function list(){
+    return keys().filter(k=>k.indexOf(KEYS.snapPrefix)===0).map(k=>{const c=checkSnapshot(get(k),k);
+      const x=c.snap||parse(get(k))||{};
+      let sum=null;if(c.ok&&c.restorable){const g=parse(x.source==='v4'?parse(x.payload).data:x.payload);if(g)sum={level:g.level,R:g.R,gold:g.gold}}
+      return {id:k.slice(KEYS.snapPrefix.length),key:k,ok:c.ok,restorable:!!c.restorable,reason:c.ok?x.reason:c.reason,
+        createdAt:x.createdAt||null,source:x.source||null,sha256:x.sha256||null,bytes:x.bytes||null,summary:sum}})
+      .sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt))||a.id.localeCompare(b.id));
   }
-  // Înainte de a suprascrie un v4 existent care nu e dovedit identic cu copia dinaintea revenirii, îl punem în carantină.
-  function protectExistingV4(){
-    const cur=get(KEYS.v4);if(cur==null)return true;
-    const b=checkBackup(get(KEYS.backup));if(b.ok&&b.backup.envelope===cur)return true;
-    const q=get(KEYS.quarantine);if(q===cur)return true;
-    if(!put(KEYS.quarantine,cur)){issue('quarantine-failed');return false}
-    issue('v4-quarantined',checkEnvelope(cur).ok?'valid':'invalid');return true;
+  // Găsește o copie validă cu exact același conținut (comparație de șir + hash), altfel creează una nouă, verificată.
+  function ensureSnapshot(payload,source,reason){
+    const h=sha256(payload);
+    for(const s of list()){if(!s.ok||s.sha256!==h)continue;const c=checkSnapshot(get(s.key),s.key);if(c.ok&&c.snap.payload===payload)return {ok:true,id:s.id,reused:true}}
+    let id,key;
+    do{id=`${now().replace(/[^0-9]/g,'')}-${(++seq).toString(36)}-${h.slice(0,8)}`;key=KEYS.snapPrefix+id}while(get(key)!=null);
+    const W=JSON.stringify({kind:'veltharis-snapshot',schema:1,id,createdAt:now(),reason,source,sha256:h,bytes:utf8(payload).length,payload});
+    if(!put(key,W,true))return {ok:false,code:'snapshot-write-failed'};
+    const c=checkSnapshot(get(key),key);
+    if(!c.ok||c.snap.payload!==payload){issue('snapshot-unverified',c.reason);return {ok:false,code:'snapshot-unverified'}}
+    return {ok:true,id,reused:false};
   }
-  // Migrarea v3 -> v4 (docs/SAVES-AND-IDS.md §5). Nu scrie v3.
-  function migrate(){
+  const sourceOf=str=>checkEnvelope(str).ok?'v4':(!checkGameData(str)?'v3':'raw');
+  // Pune la adăpost salvarea VELTHARIS curentă (dacă există) înainte de a o suprascrie.
+  function protectV4(reason,unless){
+    const cur=get(KEYS.v4);if(cur==null||cur===unless)return {ok:true};
+    return ensureSnapshot(cur,sourceOf(cur),reason);
+  }
+  function protectV3(reason){
+    const cur=get(KEYS.v3);if(cur==null)return {ok:true};
+    return ensureSnapshot(cur,sourceOf(cur)==='v3'?'v3':'raw',reason);
+  }
+  const envFromV3=src=>{const h=sha256(src);return JSON.stringify({schema:4,migratedFrom:3,migratedAt:now(),source:{key:KEYS.v3,sha256:h,bytes:utf8(src).length},dataSha256:h,data:src})};
+  // Scrie T în v4 și verifică prin citire înapoi.
+  function writeV4(T){if(!put(KEYS.v4,T))return false;return get(KEYS.v4)===T&&checkEnvelope(T).ok}
+
+  /* ----- migrarea ----- */
+  function migrate(reason){
     const src=get(KEYS.v3);
     const bad=checkGameData(src);if(bad)return {ok:false,code:'v3-invalid',detail:bad};
-    if(!protectExistingV4())return {ok:false,code:'protect-failed'};
-    const hash=sha256(src);
-    const env=JSON.stringify({schema:4,migratedFrom:3,migratedAt:now(),source:{key:KEYS.v3,sha256:hash,bytes:utf8(src).length},dataSha256:hash,data:src});
+    const p=protectV4(reason||'before-migrate');if(!p.ok)return {ok:false,code:'protect-failed'};
+    const env=envFromV3(src);
     if(!put(KEYS.v4,env))return {ok:false,code:'v4-write-failed'};
     const back=checkEnvelope(get(KEYS.v4));
     const ok=back.ok&&back.env.data===src&&sha256(back.env.data)===back.env.source.sha256&&get(KEYS.v3)===src;
     if(!ok){issue('migration-unverified',back.reason);return {ok:false,code:'migration-unverified'}}
     lastWritten=env;return {ok:true,env:back.env};
   }
-  // Pornire: stabilește starea, fără să scrie nimic decât la migrare.
+  /* ----- pornirea ----- */
   function boot(){
     issues.length=0;blocked=null;info={};
     const marker=parse(get(KEYS.marker));
     const v4s=get(KEYS.v4),v4=checkEnvelope(v4s);
     const v3s=get(KEYS.v3),v3ok=!checkGameData(v3s);
-    const bk=checkBackup(get(KEYS.backup));
-    info.backup=bk.ok?{createdAt:bk.backup.createdAt,sha256:bk.backup.sha256}:null;
-    if(marker){
-      state='choice';blocked='rolled-back';
-      info.restoreFrom=restoreSource(marker);info.v3=v3ok;
-      return {state,data:null};
-    }
+    info.v3=v3ok;
+    if(marker){state='choice';blocked='rolled-back';info.marker=marker;return {state,data:null}}
     if(v4s!=null&&!v4.ok)issue('v4-invalid',v4.reason);
     if(v4.ok){
       state='active';lastWritten=v4s;info.migratedAt=v4.env.migratedAt||null;
@@ -157,18 +182,18 @@ function create(store,opts){
     }
     if(v3s!=null){
       if(!v3ok){issue('v3-invalid',checkGameData(v3s));state='blocked';blocked='v3-invalid';return {state,data:null}}
-      const r=migrate();
+      const r=migrate(v4s!=null?'quarantine':'before-migrate');
       if(r.ok){state='active';info.migratedAt=r.env.migratedAt;return {state,data:r.env.data,migrated:true}}
       state='readonly';blocked='migration-failed';return {state,data:v3s};
     }
-    if(v4s!=null&&!v4.ok){
-      // Singura salvare e un v4 invalid: nu o suprascriem; jocul nou nu pornește până nu decide cineva.
-      if(!protectExistingV4()){state='blocked';blocked='v4-invalid';return {state,data:null}}
-      if(bk.ok){state='choice';blocked='v4-invalid';info.restoreFrom='backup';return {state,data:null}}
+    if(v4s!=null){
+      // Singura salvare e un v4 invalid: o copiem; dacă există copii restaurabile, jucătorul alege.
+      const p=protectV4('quarantine');if(!p.ok){state='blocked';blocked='v4-invalid';return {state,data:null}}
+      if(list().some(s=>s.ok&&s.restorable&&s.source==='v4')){state='choice';blocked='v4-invalid';return {state,data:null}}
     }
     state='new';lastWritten=get(KEYS.v4);return {state,data:null};
   }
-  // Salvare obișnuită (la fiecare commit/10 s).
+  /* ----- salvarea obișnuită ----- */
   function write(dataStr){
     if(blocked)return {ok:false,code:blocked};
     if(get(KEYS.marker)!=null){blocked='rolled-back-elsewhere';issue('write-stopped','rollback marker');return {ok:false,code:blocked}}
@@ -177,70 +202,75 @@ function create(store,opts){
     const cur=get(KEYS.v4);
     if(cur!==lastWritten){blocked='other-tab';issue('write-stopped','save changed in another tab');return {ok:false,code:blocked}}
     const base=cur!=null?checkEnvelope(cur).env:null;
-    const env=envelopeFor(dataStr,base);
-    if(!put(KEYS.v4,env))return {ok:false,code:'v4-write-failed'};
-    lastWritten=env;if(state==='new')state='active';return {ok:true};
+    const env={schema:4};
+    if(base&&base.migratedFrom===3){env.migratedFrom=3;env.migratedAt=base.migratedAt;env.source=base.source}
+    else env.createdAt=base&&base.createdAt||now();
+    env.dataSha256=sha256(dataStr);env.data=dataStr;
+    const E=JSON.stringify(env);
+    if(!put(KEYS.v4,E))return {ok:false,code:'v4-write-failed'};
+    lastWritten=E;if(state==='new')state='active';return {ok:true};
   }
-  function restoreSource(marker){
-    const bk=checkBackup(get(KEYS.backup));
-    if(bk.ok&&bk.backup.sha256===marker.backupSha256)return 'backup';
-    const v4s=get(KEYS.v4);if(checkEnvelope(v4s).ok&&sha256(v4s)===marker.backupSha256)return 'v4';
-    return null;
-  }
-  // Revenirea la salvarea dinaintea migrării (pasul 2 al confirmării). Nu șterge progresul VELTHARIS.
+  /* ----- revenirea la versiunea veche ----- */
   function rollback(){
     if(get(KEYS.marker)!=null)return {ok:true,already:true};
-    const v3s=get(KEYS.v3);if(checkGameData(v3s))return {ok:false,code:'no-v3'};
+    if(checkGameData(get(KEYS.v3)))return {ok:false,code:'no-v3'};
     const E=get(KEYS.v4);const e=checkEnvelope(E);if(!e.ok)return {ok:false,code:'v4-invalid',detail:e.reason};
-    const W=JSON.stringify({kind:'veltharis-backup',schema:1,createdAt:now(),sha256:sha256(E),bytes:utf8(E).length,envelope:E});
-    if(!put(KEYS.backup,W))return {ok:false,code:'backup-write-failed'};
-    const bk=checkBackup(get(KEYS.backup));
-    if(!bk.ok||bk.backup.envelope!==E||get(KEYS.v4)!==E)return {ok:false,code:'backup-unverified'};
-    const M=JSON.stringify({at:now(),backupSha256:bk.backup.sha256});
+    const s=ensureSnapshot(E,'v4','before-rollback');if(!s.ok)return {ok:false,code:s.code};
+    if(get(KEYS.v4)!==E)return {ok:false,code:'concurrent-write'};
+    const M=JSON.stringify({at:now(),snapshotId:s.id,sha256:sha256(E)});
     if(!put(KEYS.marker,M)){del(KEYS.marker);return {ok:false,code:'marker-write-failed'}}
-    // O altă filă a salvat între copie și marcaj: anulăm, ca progresul ei să nu rămână doar în v4.
     if(get(KEYS.v4)!==E){del(KEYS.marker);return {ok:false,code:'concurrent-write'}}
     blocked='rolled-back';state='choice';
-    return {ok:true,backupSha256:bk.backup.sha256};
+    return {ok:true,snapshotId:s.id,sha256:sha256(E)};
   }
-  // Întoarcerea la VELTHARIS: restaurează exact plicul v4 dinaintea revenirii.
-  function restore(){
+  // Ținta unei restaurări: plicul exact (copie v4) sau un plic nou cu șirul v3 copiat exact (copie v3).
+  function targetOf(id){
+    const key=KEYS.snapPrefix+id;const c=checkSnapshot(get(key),key);
+    if(!c.ok||!c.restorable)return null;
+    return c.snap.source==='v4'?c.snap.payload:envFromV3(c.snap.payload);
+  }
+  /* ----- restaurarea unei copii ----- */
+  function restore(id){
     const marker=parse(get(KEYS.marker));
-    let src=null;
-    if(marker){const from=restoreSource(marker);
-      if(from==='backup')src=checkBackup(get(KEYS.backup)).backup.envelope;else if(from==='v4')src=get(KEYS.v4)}
-    else{const bk=checkBackup(get(KEYS.backup));if(bk.ok&&!checkEnvelope(get(KEYS.v4)).ok)src=bk.backup.envelope}
-    if(!src)return {ok:false,code:'no-verified-copy'};
-    if(get(KEYS.v4)!==src){
-      if(!protectExistingV4())return {ok:false,code:'protect-failed'};
-      if(!put(KEYS.v4,src))return {ok:false,code:'restore-write-failed'};
-    }
-    if(get(KEYS.v4)!==src||!checkEnvelope(src).ok)return {ok:false,code:'restore-unverified'};
-    del(KEYS.marker);
-    if(get(KEYS.marker)!=null)return {ok:false,code:'marker-remove-failed'};
-    return {ok:true,sha256:sha256(src)};
+    if(id==null&&marker)id=marker.snapshotId;
+    let T=id!=null?targetOf(id):null;
+    // copia trimisă de marcaj e deteriorată: v4 păstrat, dacă are exact hash-ul din marcaj
+    if(!T&&marker&&id===marker.snapshotId){const cur=get(KEYS.v4);if(checkEnvelope(cur).ok&&sha256(cur)===marker.sha256)T=cur}
+    if(!T)return {ok:false,code:'no-verified-copy'};
+    const p1=protectV4('before-restore',T);if(!p1.ok)return {ok:false,code:'protect-failed'};
+    const p2=protectV3('before-restore');if(!p2.ok)return {ok:false,code:'protect-failed'};
+    if(get(KEYS.v4)!==T&&!writeV4(T))return {ok:false,code:'restore-unverified'};
+    if(get(KEYS.v4)!==T)return {ok:false,code:'restore-unverified'};
+    if(get(KEYS.marker)!=null){del(KEYS.marker);if(get(KEYS.marker)!=null)return {ok:false,code:'marker-remove-failed'}}
+    // Fila care a restaurat ține încă jocul vechi în memorie: nu mai scrie până la reîncărcare.
+    blocked='reload-required';
+    return {ok:true,sha256:sha256(T)};
   }
-  // Continuă VELTHARIS cu progresul din versiunea veche (v3 curent). Copia v4 rămâne păstrată.
+  /* ----- continuă VELTHARIS cu progresul din versiunea veche (v3 curent) ----- */
   function useV3(){
     const marker=parse(get(KEYS.marker));
-    if(marker&&restoreSource(marker)!=='backup')return {ok:false,code:'backup-unverified'};
-    const r=migrate();if(!r.ok)return r;
-    del(KEYS.marker);
-    if(get(KEYS.marker)!=null)return {ok:false,code:'marker-remove-failed'};
+    if(marker){const key=KEYS.snapPrefix+marker.snapshotId;const c=checkSnapshot(get(key),key);
+      if(!(c.ok&&c.snap.sha256===marker.sha256)){const cur=get(KEYS.v4);if(!(checkEnvelope(cur).ok&&sha256(cur)===marker.sha256))return {ok:false,code:'backup-unverified'}}}
+    const r=migrate('before-use-v3');if(!r.ok)return r;
+    blocked='reload-required';
+    if(get(KEYS.marker)!=null){del(KEYS.marker);if(get(KEYS.marker)!=null)return {ok:false,code:'marker-remove-failed'}}
     return {ok:true};
   }
-  function deleteBackup(){
-    if(get(KEYS.marker)!=null)return {ok:false,code:'backup-needed'};
-    const bk=checkBackup(get(KEYS.backup));
-    if(bk.ok&&get(KEYS.v4)!==bk.backup.envelope&&!checkEnvelope(get(KEYS.v4)).ok)return {ok:false,code:'backup-only-copy'};
-    del(KEYS.backup);return {ok:true};
+  /* ----- joc nou peste o salvare VELTHARIS (acțiune explicită) ----- */
+  function protectForNewGame(){const p=protectV4('before-new-game');return p.ok?{ok:true}:{ok:false,code:'protect-failed'}}
+  /* ----- ștergerea unei copii (doar explicit, de jucător) ----- */
+  function deleteSnapshot(id){
+    const marker=parse(get(KEYS.marker));
+    if(marker&&marker.snapshotId===id)return {ok:false,code:'backup-needed'};
+    const key=KEYS.snapPrefix+id;if(get(key)==null)return {ok:false,code:'no-verified-copy'};
+    del(key);return get(key)==null?{ok:true}:{ok:false,code:'remove-failed'};
   }
-  return {boot,write,rollback,restore,useV3,deleteBackup,migrate,
+  return {boot,write,rollback,restore,useV3,deleteSnapshot,protectForNewGame,migrate,list,
     get state(){return state},get blocked(){return blocked},get info(){return info},issues,
     hasV3:()=>!checkGameData(get(KEYS.v3))};
 }
 
-const api={KEYS,sha256,sha256Bytes,utf8,checkEnvelope,checkBackup,checkGameData,create};
+const api={KEYS,sha256,sha256Bytes,utf8,checkEnvelope,checkSnapshot,checkGameData,create};
 root.VSAVE=api;
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

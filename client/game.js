@@ -36,7 +36,17 @@ function commit(fn){const r=fn(Game.G);dirty=true;recalc();return r}
 // Cu ele dezactivate, jocul folosește exact calea veche de mai jos (cheia morvan-save-v3).
 let SM=null;Game.saves=null;
 const v4Enabled=()=>typeof window!=='undefined'&&window.VELTHARIS_SAVE_V4===true&&!!window.VSAVE;
-Game.save=()=>{if(SM){SM.write(JSON.stringify(Game.G));dirty=false;return}try{localStorage.setItem(LS,JSON.stringify(Game.G))}catch(e){}dirty=false};
+// --- B-5 (calea veche, cheia morvan-save-v3): fila ține minte șirul citit la pornire / scris ultima dată.
+// Dacă între timp altă filă sau altă versiune a scris altceva, fila NU mai scrie (nu suprascrie o salvare apărută
+// după pornirea ei). Formatul salvării nu se schimbă. Se anunță o singură dată prin evenimentul 'saveBlocked'.
+let lsSeen=null,lsBlocked=false;
+const lsRead=()=>{try{return localStorage.getItem(LS)}catch(e){return null}};
+const lsConflict=()=>{if(lsBlocked)return true;if(lsRead()!==lsSeen){lsBlocked=true;emit('saveBlocked','other-tab');return true}return false};
+let smWarned=false;
+Game.saveBlocked=()=>SM?SM.blocked:(lsBlocked?'other-tab':null);
+Game.save=()=>{if(SM){const r=SM.write(JSON.stringify(Game.G));if(!r.ok&&!smWarned&&r.code!=='v4-write-failed'){smWarned=true;emit('saveBlocked',r.code)}dirty=false;return}
+  if(lsConflict()){dirty=false;return}
+  const str=JSON.stringify(Game.G);try{localStorage.setItem(LS,str);lsSeen=str}catch(e){}dirty=false};
 Game.hasSave=()=>{if(SM)return SM.state==='active';try{const s=JSON.parse(localStorage.getItem(LS));return !!(s&&s.v===3)}catch(e){return false}};
 function freshG(){
   return {v:3,level:1,xp:0,R:0,gold:0,mats:{stone:0,praf:0,cristal:0,esenta:0,protect:0,luck:0},potions:5,
@@ -347,12 +357,16 @@ function setState(s){Game.state=s;emit('stateChange',s)}
 // ---- lifecycle ----
 Game.init=()=>{let s=null;
   if(v4Enabled()){SM=window.VSAVE.create(localStorage);Game.saves=SM;const b=SM.boot();if(b.data!=null){try{s=JSON.parse(b.data)}catch(e){s=null}}}
-  else{try{s=JSON.parse(localStorage.getItem(LS))}catch(e){}}
+  else{lsBlocked=false;lsSeen=lsRead();try{s=JSON.parse(lsSeen)}catch(e){}}
   Game.G=s&&s.v===3?Object.assign(freshG(),s):freshG();Game.G.auto=Object.assign(JSON.parse(JSON.stringify(D.AUTO_DEFAULT)),Game.G.auto||{});
   if(!Game.G.equip.weapon&&!Game.G.bag.length&&Game.G.level===1&&!s)giveStarter(Game.G);
   Game.P=freshP();recalc();Game.P.hp=S.maxHp;Game.P.mp=S.maxMp;buildWorld(0);setState('title')};
 function giveStarter(G){const it={uid:uidOf(G),slot:'weapon',wtype:'sword',T:1,rarity:'common',name:STR.gen.starter,base:{min:6,max:9,aps:1.5},aff:{},plus:0,stars:0,fail:0};G.equip.weapon=it}
-Game.newGame=()=>{Game.G=freshG();commit(G=>giveStarter(G));Game.save();Game.P=freshP();recalc();Game.P.hp=S.maxHp;Game.P.mp=S.maxMp;return ok()};
+Game.newGame=()=>{
+  // Joc nou: nu peste o salvare apărută după pornire (B-5); cu v4, salvarea VELTHARIS curentă se copiază întâi.
+  if(SM){if(SM.blocked)return fail(TX.saveBlocked);if(SM.state!=='new'){const p=SM.protectForNewGame();if(!p.ok)return fail(TX.saveBlocked)}}
+  else if(lsConflict())return fail(TX.saveBlocked);
+  Game.G=freshG();commit(G=>giveStarter(G));Game.save();Game.P=freshP();recalc();Game.P.hp=S.maxHp;Game.P.mp=S.maxMp;return ok()};
 Game.startRun=dId=>{const d=DUN[dId||Game.G.cur];if(!d)return fail(TX.unknownDepth);const st=Game.dungeonState(d);if(!st.unlocked)return fail(st.reason);
   commit(G=>{G.cur=d.id;if(G.potions<3)G.potions=3});Game.P=freshP();recalc();Game.P.hp=S.maxHp;Game.P.mp=S.maxMp;
   Game.run={d,kills:0,quota:d.kills,bossSpawned:false,boss:null,bossT:-1,endT:-1,t:0,gold:0,xp:0,loot:[],mats:{}};

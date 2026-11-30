@@ -1,6 +1,6 @@
 {
-  "generated": "P1.4",
-  "oldVersion": "cod real din mainsrc",
+  "generated": "P1.4 (copii multiple)",
+  "oldVersion": "cod real de pe main",
   "fixtures": {
     "browser-d1-run.json": {
       "v3": {
@@ -9,41 +9,87 @@
       },
       "migration": {
         "dataIdentical": true,
-        "sourceSha256": "14958ed75d03b40ccbf4bad6137bddf63a52b03194eb80101b4051e1012fcca1",
-        "sourceMatchesNode": true,
-        "v3Writes": 0
+        "sourceShaMatchesNode": true
       },
-      "rollback": {
+      "rollback1": {
         "ok": true,
-        "backupIdentical": true,
-        "backupSha256": "7fbd97939a0c70021785d1708a5655a4b8dea81881283e09a55df522121b1a38",
-        "backupShaMatchesNode": true,
+        "snapshotId": "20261201000000000-1-81064ffa",
+        "payloadIdentical": true,
+        "sha256": "81064ffadc91c425ea870277d737c08dc5ae13313b277fb3640776237f9a3be5",
+        "shaMatchesNode": true,
+        "bytesOk": true,
         "v4Kept": true
       },
-      "oldVersion": {
-        "loadsOriginalProgress": true
-      },
-      "restore": {
-        "ok": true,
+      "oldVersionLoadsOriginal": true,
+      "restoreAfterOldProgress": {
+        "useV3": true,
+        "restore": true,
         "v4ByteIdentical": true,
-        "sha256": "7fbd97939a0c70021785d1708a5655a4b8dea81881283e09a55df522121b1a38",
+        "sha256": "81064ffadc91c425ea870277d737c08dc5ae13313b277fb3640776237f9a3be5",
         "gameStateIdentical": true,
-        "backupKept": true
+        "derivedVelPreserved": true,
+        "oldVersionProgressPreserved": true
       },
-      "crash": {
-        "migration": {
-          "writes": 1,
-          "points": 2,
-          "allOk": true
+      "secondRollback": {
+        "ok": true,
+        "newId": true,
+        "firstCopyIntact": true,
+        "secondCopyIsV2": true
+      },
+      "everyCopyRecoverable": true,
+      "copies": [
+        {
+          "id": "20261201000000000-1-81064ffa",
+          "reason": "before-rollback",
+          "source": "v4",
+          "sha256": "81064ffadc91c425ea870277d737c08dc5ae13313b277fb3640776237f9a3be5",
+          "bytes": 2187,
+          "createdAt": "2026-12-01T00:00:01.000Z"
         },
+        {
+          "id": "20261201000004000-1-1747567a",
+          "reason": "before-restore",
+          "source": "v4",
+          "sha256": "1747567a50de3ad9102d4fd3fbf7b58d910d58d0fe0867df6b01838f7a179e9f",
+          "bytes": 2187,
+          "createdAt": "2026-12-01T00:00:05.000Z"
+        },
+        {
+          "id": "20261201000006000-2-00ed4a10",
+          "reason": "before-restore",
+          "source": "v3",
+          "sha256": "00ed4a100f21ebfee19e2cd748d1749049cabc9a01562373499e941fcfa207ba",
+          "bytes": 1434,
+          "createdAt": "2026-12-01T00:00:07.000Z"
+        },
+        {
+          "id": "20261201000008000-1-de3f233f",
+          "reason": "before-rollback",
+          "source": "v4",
+          "sha256": "de3f233fd3ecf4831abbf9eb47bf62f0960a117bebdaf1664fc4ee3b102017b6",
+          "bytes": 2377,
+          "createdAt": "2026-12-01T00:00:09.000Z"
+        }
+      ],
+      "crash": {
         "rollback": {
           "writes": 2,
           "points": 4,
           "allOk": true
         },
-        "restore": {
+        "restoreFromChoice": {
+          "writes": 4,
+          "points": 8,
+          "allOk": true
+        },
+        "restoreOverDerived": {
           "writes": 3,
           "points": 6,
+          "allOk": true
+        },
+        "useOldProgress": {
+          "writes": 2,
+          "points": 4,
           "allOk": true
         }
       }
@@ -55,41 +101,87 @@
       },
       "migration": {
         "dataIdentical": true,
-        "sourceSha256": "ea6d55fd2e832969a08c275865969d1c0e7e7b5e67375f33e55cabb5ac245b62",
-        "sourceMatchesNode": true,
-        "v3Writes": 0
+        "sourceShaMatchesNode": true
       },
-      "rollback": {
+      "rollback1": {
         "ok": true,
-        "backupIdentical": true,
-        "backupSha256": "4010f4cd2a924dd778ddbe5c994aaacd37f5aa3b92941ccdbd3c68a905d2abdf",
-        "backupShaMatchesNode": true,
+        "snapshotId": "20261201000200000-1-11a4feb5",
+        "payloadIdentical": true,
+        "sha256": "11a4feb5112ae6c103b0a068cfe77345b8b6fe28e1108c07df3dff6dd9b3125a",
+        "shaMatchesNode": true,
+        "bytesOk": true,
         "v4Kept": true
       },
-      "oldVersion": {
-        "loadsOriginalProgress": true
-      },
-      "restore": {
-        "ok": true,
+      "oldVersionLoadsOriginal": true,
+      "restoreAfterOldProgress": {
+        "useV3": true,
+        "restore": true,
         "v4ByteIdentical": true,
-        "sha256": "4010f4cd2a924dd778ddbe5c994aaacd37f5aa3b92941ccdbd3c68a905d2abdf",
+        "sha256": "11a4feb5112ae6c103b0a068cfe77345b8b6fe28e1108c07df3dff6dd9b3125a",
         "gameStateIdentical": true,
-        "backupKept": true
+        "derivedVelPreserved": true,
+        "oldVersionProgressPreserved": true
       },
-      "crash": {
-        "migration": {
-          "writes": 1,
-          "points": 2,
-          "allOk": true
+      "secondRollback": {
+        "ok": true,
+        "newId": true,
+        "firstCopyIntact": true,
+        "secondCopyIsV2": true
+      },
+      "everyCopyRecoverable": true,
+      "copies": [
+        {
+          "id": "20261201000200000-1-11a4feb5",
+          "reason": "before-rollback",
+          "source": "v4",
+          "sha256": "11a4feb5112ae6c103b0a068cfe77345b8b6fe28e1108c07df3dff6dd9b3125a",
+          "bytes": 1576,
+          "createdAt": "2026-12-01T00:02:01.000Z"
         },
+        {
+          "id": "20261201000204000-1-5708b401",
+          "reason": "before-restore",
+          "source": "v4",
+          "sha256": "5708b401f642e4f1278de2b3f5cc9d16f9f0ce985a77374073c08a56b0aaeb20",
+          "bytes": 1576,
+          "createdAt": "2026-12-01T00:02:05.000Z"
+        },
+        {
+          "id": "20261201000206000-2-77e2d2ce",
+          "reason": "before-restore",
+          "source": "v3",
+          "sha256": "77e2d2ce7bb8a6d27e1ce24a84fabebc3d5c73465bf3252cd2a502544aed1b81",
+          "bytes": 933,
+          "createdAt": "2026-12-01T00:02:07.000Z"
+        },
+        {
+          "id": "20261201000208000-1-130f434d",
+          "reason": "before-rollback",
+          "source": "v4",
+          "sha256": "130f434dbf484f9107a738957dfab15876c90f36b5c0ff26c07d48b36d4b532e",
+          "bytes": 1765,
+          "createdAt": "2026-12-01T00:02:09.000Z"
+        }
+      ],
+      "crash": {
         "rollback": {
           "writes": 2,
           "points": 4,
           "allOk": true
         },
-        "restore": {
+        "restoreFromChoice": {
+          "writes": 4,
+          "points": 8,
+          "allOk": true
+        },
+        "restoreOverDerived": {
           "writes": 3,
           "points": 6,
+          "allOk": true
+        },
+        "useOldProgress": {
+          "writes": 2,
+          "points": 4,
           "allOk": true
         }
       }
@@ -101,41 +193,87 @@
       },
       "migration": {
         "dataIdentical": true,
-        "sourceSha256": "be1aa199b286ec82d4c6f23ca67bcc74438cac4ab0f4d5b7cf94ee06b2099413",
-        "sourceMatchesNode": true,
-        "v3Writes": 0
+        "sourceShaMatchesNode": true
       },
-      "rollback": {
+      "rollback1": {
         "ok": true,
-        "backupIdentical": true,
-        "backupSha256": "9d0506daeeb845fb7ffeea5dde84d0a80692f7902898d7667ab2872f9e176aac",
-        "backupShaMatchesNode": true,
+        "snapshotId": "20261201000400000-1-d68c4c03",
+        "payloadIdentical": true,
+        "sha256": "d68c4c03065360be6dd3df16c384aac37bf2b20b746afeb66dc3ce740e477d9d",
+        "shaMatchesNode": true,
+        "bytesOk": true,
         "v4Kept": true
       },
-      "oldVersion": {
-        "loadsOriginalProgress": true
-      },
-      "restore": {
-        "ok": true,
+      "oldVersionLoadsOriginal": true,
+      "restoreAfterOldProgress": {
+        "useV3": true,
+        "restore": true,
         "v4ByteIdentical": true,
-        "sha256": "9d0506daeeb845fb7ffeea5dde84d0a80692f7902898d7667ab2872f9e176aac",
+        "sha256": "d68c4c03065360be6dd3df16c384aac37bf2b20b746afeb66dc3ce740e477d9d",
         "gameStateIdentical": true,
-        "backupKept": true
+        "derivedVelPreserved": true,
+        "oldVersionProgressPreserved": true
       },
-      "crash": {
-        "migration": {
-          "writes": 1,
-          "points": 2,
-          "allOk": true
+      "secondRollback": {
+        "ok": true,
+        "newId": true,
+        "firstCopyIntact": true,
+        "secondCopyIsV2": true
+      },
+      "everyCopyRecoverable": true,
+      "copies": [
+        {
+          "id": "20261201000400000-1-d68c4c03",
+          "reason": "before-rollback",
+          "source": "v4",
+          "sha256": "d68c4c03065360be6dd3df16c384aac37bf2b20b746afeb66dc3ce740e477d9d",
+          "bytes": 2101,
+          "createdAt": "2026-12-01T00:04:01.000Z"
         },
+        {
+          "id": "20261201000404000-1-0c57ccb5",
+          "reason": "before-restore",
+          "source": "v4",
+          "sha256": "0c57ccb54a07c8c5a7f49842abbbee93d735fb5a42ec02b577d6673e3575b5a5",
+          "bytes": 2101,
+          "createdAt": "2026-12-01T00:04:05.000Z"
+        },
+        {
+          "id": "20261201000406000-2-25503e68",
+          "reason": "before-restore",
+          "source": "v3",
+          "sha256": "25503e68c884a1010196ef09f47076d5756180a6583c589d9f5b17fb2d209f97",
+          "bytes": 1377,
+          "createdAt": "2026-12-01T00:04:07.000Z"
+        },
+        {
+          "id": "20261201000408000-1-823b18b3",
+          "reason": "before-rollback",
+          "source": "v4",
+          "sha256": "823b18b30afb94008a23facdea1f39596b4fe234985b38b36945d4a3a3bdd81e",
+          "bytes": 2291,
+          "createdAt": "2026-12-01T00:04:09.000Z"
+        }
+      ],
+      "crash": {
         "rollback": {
           "writes": 2,
           "points": 4,
           "allOk": true
         },
-        "restore": {
+        "restoreFromChoice": {
+          "writes": 4,
+          "points": 8,
+          "allOk": true
+        },
+        "restoreOverDerived": {
           "writes": 3,
           "points": 6,
+          "allOk": true
+        },
+        "useOldProgress": {
+          "writes": 2,
+          "points": 4,
           "allOk": true
         }
       }
@@ -147,48 +285,110 @@
       },
       "migration": {
         "dataIdentical": true,
-        "sourceSha256": "f6b29b0e87a1e1fff84ce5cf4bcea731bec3a401c5c81122ecdb76dc9fd22179",
-        "sourceMatchesNode": true,
-        "v3Writes": 0
+        "sourceShaMatchesNode": true
       },
-      "rollback": {
+      "rollback1": {
         "ok": true,
-        "backupIdentical": true,
-        "backupSha256": "a82415a98ab36fdf1dd5037ca1b4d77f209c0f52e7c1ad57acb886089fa323a1",
-        "backupShaMatchesNode": true,
+        "snapshotId": "20261201000600000-1-f7f8a52c",
+        "payloadIdentical": true,
+        "sha256": "f7f8a52ca689935fff92721ad132c014736289c13a5d54b6267c48f58a9a98c4",
+        "shaMatchesNode": true,
+        "bytesOk": true,
         "v4Kept": true
       },
-      "oldVersion": {
-        "loadsOriginalProgress": true
-      },
-      "restore": {
-        "ok": true,
+      "oldVersionLoadsOriginal": true,
+      "restoreAfterOldProgress": {
+        "useV3": true,
+        "restore": true,
         "v4ByteIdentical": true,
-        "sha256": "a82415a98ab36fdf1dd5037ca1b4d77f209c0f52e7c1ad57acb886089fa323a1",
+        "sha256": "f7f8a52ca689935fff92721ad132c014736289c13a5d54b6267c48f58a9a98c4",
         "gameStateIdentical": true,
-        "backupKept": true
+        "derivedVelPreserved": true,
+        "oldVersionProgressPreserved": true
       },
-      "crash": {
-        "migration": {
-          "writes": 1,
-          "points": 2,
-          "allOk": true
+      "secondRollback": {
+        "ok": true,
+        "newId": true,
+        "firstCopyIntact": true,
+        "secondCopyIsV2": true
+      },
+      "everyCopyRecoverable": true,
+      "copies": [
+        {
+          "id": "20261201000600000-1-f7f8a52c",
+          "reason": "before-rollback",
+          "source": "v4",
+          "sha256": "f7f8a52ca689935fff92721ad132c014736289c13a5d54b6267c48f58a9a98c4",
+          "bytes": 1590,
+          "createdAt": "2026-12-01T00:06:01.000Z"
         },
+        {
+          "id": "20261201000604000-1-a9e7c6a9",
+          "reason": "before-restore",
+          "source": "v4",
+          "sha256": "a9e7c6a9a84763ee8586f860b4d4cd98f8542d7a70d435d3b04ddb3c9d4ee5b2",
+          "bytes": 1590,
+          "createdAt": "2026-12-01T00:06:05.000Z"
+        },
+        {
+          "id": "20261201000606000-2-6ede643f",
+          "reason": "before-restore",
+          "source": "v3",
+          "sha256": "6ede643f81a7deb0c78365ae7ed412dc7a975763ed6911fc7629c590fcebbcc7",
+          "bytes": 946,
+          "createdAt": "2026-12-01T00:06:07.000Z"
+        },
+        {
+          "id": "20261201000608000-1-70f41960",
+          "reason": "before-rollback",
+          "source": "v4",
+          "sha256": "70f419608a25c2e7128534dc312d0f6882773ae39f38ce89fd9dd6b8f03aefe9",
+          "bytes": 1779,
+          "createdAt": "2026-12-01T00:06:09.000Z"
+        }
+      ],
+      "crash": {
         "rollback": {
           "writes": 2,
           "points": 4,
           "allOk": true
         },
-        "restore": {
+        "restoreFromChoice": {
+          "writes": 4,
+          "points": 8,
+          "allOk": true
+        },
+        "restoreOverDerived": {
           "writes": 3,
           "points": 6,
+          "allOk": true
+        },
+        "useOldProgress": {
+          "writes": 2,
+          "points": 4,
           "allOk": true
         }
       }
     }
   },
+  "b5": {
+    "main": {
+      "tabWithoutSaveKeepsOtherSave": false,
+      "twoOldTabsKeepFirst": false
+    },
+    "branchLegacyPath": {
+      "tabWithoutSaveKeepsOtherSave": true,
+      "twoOldTabsKeepFirst": true
+    }
+  },
   "fixturesUnchanged": true,
-  "fixtureSha256": {
+  "fixtureSha256Before": {
+    "browser-d1-run.json": "77aa789cdd4a77f04a025daba707cd32c37e717a0e925cc18fad6de5a1e3410c",
+    "fresh.json": "61b4d648603d2cf6b99d5299311a858ca05f58f7810273dcdd069a42ff991296",
+    "r0-set-plus7.json": "2dedc81dfbee82ab17bd6dcb8d9926fb3f2229118301f84fa3b18b2f7575689b",
+    "r1-materials.json": "7a2047c0cbf35ec8fbd59733f75dbdfc6357f376421527c3067a9f9dd5e8584e"
+  },
+  "fixtureSha256After": {
     "browser-d1-run.json": "77aa789cdd4a77f04a025daba707cd32c37e717a0e925cc18fad6de5a1e3410c",
     "fresh.json": "61b4d648603d2cf6b99d5299311a858ca05f58f7810273dcdd069a42ff991296",
     "r0-set-plus7.json": "2dedc81dfbee82ab17bd6dcb8d9926fb3f2229118301f84fa3b18b2f7575689b",

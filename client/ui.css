@@ -406,3 +406,5 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation;padding
 .warn-text{margin:6px 0 0;color:#e9a04a;font-size:13px}
 .saves-choice{max-width:520px;margin:0 auto;text-align:center}
 .saves-choice h2{margin:8px 0}
+.snap-list{margin-top:18px;text-align:left}
+.snap-list h3{font-size:15px;margin:0 0 6px}
