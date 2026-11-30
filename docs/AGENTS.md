@@ -35,7 +35,6 @@ Regulă: fiecare fișier are **exact un proprietar**. Definițiile agenților su
 | `client/test/helpers/**` | qa | |
 | `server/**` (viitor) | multiplayer | nu există încă |
 
-Module țintă viitoare (nu există încă): `client/src/core` și `client/src/persistence` (engine), `client/src/systems` (game-systems), `client/src/combat` (combat-ai), `client/src/world` (world-design), `client/src/rendering` (rendering), `client/src/ui` (ui-ux).
 
 ## Colaborare
 
@@ -52,3 +51,7 @@ Module țintă viitoare (nu există încă): `client/src/core` și `client/src/p
 - Haiku: verificări simple și repetitive (ex. rulări repetate de teste, liste de verificare).
 - Opus: `game-director` (arhitectură, integrare) și `multiplayer` (securitate, autoritate pe server). Alți agenți escaladează la Opus doar la cerere explicită către `game-director`, pentru probleme de arhitectură sau securitate pe care Sonnet nu le poate închide.
 - Fork-urile moștenesc modelul părintelui: nu se folosesc pentru muncă de rutină; se pornește agentul cu modelul propriu.
+
+## Structura oficială
+
+Structura oficială a proiectului este cea plată din `client/` (`data.js`, `game.js`, `render.js`, `ui.js`, `ui.css`, `index.html`, `main.js`, `test/`). Nu există `client/src/`. Orice reorganizare a fișierelor cere un milestone separat, aprobat de proprietar.

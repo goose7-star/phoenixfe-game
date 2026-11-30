@@ -25,4 +25,3 @@ Interfața: client/ui.js, client/ui.css, client/index.html (HUD, tab-uri, ecrane
 - Escaladează problemele de arhitectură către `game-director` în loc să le ocolești.
 - UI-ul apelează doar acțiunile și interogările `Game`; nu scrie direct în `Game.G`.
 - Titlul jocului rămâne într-un singur loc (`GAME_TITLE`); rebrandul VELTHARIS e doar planificat (Faza 1).
-- Țintă viitoare: `client/src/ui`.

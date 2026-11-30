@@ -24,4 +24,3 @@ Economie și date: client/data.js și secțiunea ECONOMY din client/game.js (ite
 - Escaladează problemele de arhitectură către `game-director` în loc să le ocolești.
 - Orice schimbare de economie trece prin acțiuni `Game` și `commit`; aleatoritatea prin `Game.rng()`.
 - Nu schimbă echilibrul sau numerele fără milestone aprobat.
-- Țintă viitoare: `client/src/systems`.

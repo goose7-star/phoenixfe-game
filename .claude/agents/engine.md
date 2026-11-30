@@ -26,4 +26,3 @@ Nucleul tehnic: secțiunea CORE din client/game.js (rng, evenimente, commit/salv
 - Escaladează problemele de arhitectură către `game-director` în loc să le ocolești.
 - Menține `Game.rng()`/`Game.seed()`, evenimentele, `commit` și salvarea fără a schimba formatul `v:3`.
 - Menține `npm run build` echivalent cu fișierul unic așteptat.
-- Țintă viitoare: `client/src/core`, `client/src/persistence`.

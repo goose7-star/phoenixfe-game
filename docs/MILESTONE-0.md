@@ -14,6 +14,15 @@ Aprobat de proprietar cu condițiile de mai jos. Milestone-ul următor nu încep
 
 Singura modificare în codul jocului: generatorul aleator primește opțional o sămânță, folosită doar de teste. Fără sămânță, jocul folosește `Math.random()` exact ca acum.
 
+## Condiții suplimentare din a doua aprobare (obligatorii)
+
+1. **Structură unică:** structura oficială este cea plată din `client/`; toate documentele și definițiile agenților folosesc doar aceste căi. Nu se creează `client/src/`.
+2. **M0.7 = doar revizie tehnică:** testele rulate pe branch, problemele, compatibilitatea și capturile înainte/după. Nicio îmbinare în PR #1, chiar dacă testele trec.
+3. **Sămânță și teste:** sămânța e controlabilă doar în teste; jocul normal păstrează `Math.random()`. Testele verifică rezultatele (aserțiuni), nu doar afișează. Pentru echilibru, `docs/TESTING.md` definește exact victoria, durata măsurată și starea personajului la final.
+4. **Salvări:** fixture-uri v3 reale, capturate din prototipul existent (cel puțin una din jocul rulat în browser). Fișierele originale nu se modifică și nu se șterg (testul verifică hash-ul). Se verifică integritatea datelor și rollback-ul (restaurarea octet cu octet a salvării originale).
+5. **CI:** rulează testele unitare, testele E2E și build-ul; un build reușit fără teste care verifică funcționalitatea nu e suficient.
+6. **Limite:** nicio schimbare de gameplay, identitate vizuală, temă Phoenix, nume Morvan, limbă, conținut vizibil, cameră, modele, clase sau mecanici. Faza 1 nu începe.
+
 ## Cei 7 pași și criteriile de acceptare
 
 | Pas | Ce se livrează | Criteriu măsurabil (verificat prin rulare, nu doar configurat) |

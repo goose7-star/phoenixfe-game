@@ -23,4 +23,3 @@ Simulare și luptă: secțiunea SIM din client/game.js (combat, autopilot, inami
 - Escaladează problemele de arhitectură către `game-director` în loc să le ocolești.
 - Comportamentul autopilotului și al inamicilor rămâne neschimbat în afara unui milestone aprobat.
 - Coordonează cu `world-design` prin `game-director` unde SIM are părți comune.
-- Țintă viitoare: `client/src/combat`.

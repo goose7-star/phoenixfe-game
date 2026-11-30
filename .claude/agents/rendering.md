@@ -24,4 +24,3 @@ Scena 3D: client/render.js (Three.js r128, materiale toon, efecte, cameră). Fol
 - Nu schimbă identitatea vizuală (culori, modele) fără milestone aprobat.
 - Citește starea din `Game`, nu o modifică.
 - Respectă regulile de originalitate (fără cerc de rune sub erou).
-- Țintă viitoare: `client/src/rendering`.

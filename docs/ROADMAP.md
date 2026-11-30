@@ -27,7 +27,7 @@ Fiecare fază necesită **aprobarea explicită a proprietarului** înainte de st
 - **Poartă:** salvările v3 existente se migrează fără pierderi (fixture-uri); textele trec printr-un sistem de localizare; build și teste verzi.
 
 ## Faza 2 — Motor izometric (neîncepută)
-- **Scop:** cameră și randare izometrică, trecerea spre structura `client/src/*`.
+- **Scop:** cameră și randare izometrică. O eventuală reorganizare a fișierelor din `client/` se face doar cu aprobare separată.
 - **Dependențe:** Faza 1.
 - **Agenți:** rendering, engine, ui-ux, qa.
 - **Poartă:** scenă izometrică stabilă pe telefon (țintă 60 fps), fără regresii de gameplay, teste e2e verzi.

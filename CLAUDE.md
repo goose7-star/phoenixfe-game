@@ -27,7 +27,7 @@ Fără module ES și fără bundler la rulare: globale de browser. Ordinea de î
 - `DATA` (`data.js`): tabele (temnițe, seturi, materiale, magazine, abilități).
 - `Game` (`game.js`): logică pură, fără DOM/THREE. Secțiuni: CORE (rng, evenimente, `commit`/salvare), ECONOMY (iteme, statistici, acțiuni), SIM (lume, luptă, AI, flux de rulare).
 - `Render` (`render.js`): scena 3D. `UI` (`ui.js`, `ui.css`): interfața. `main.js`: pornire și bucla principală.
-- Contractul complet: `docs/ARCHITECTURE.md`. Țintă viitoare (nu există încă): `client/src/{core,systems,combat,world,rendering,ui,persistence}`.
+- Contractul complet: `docs/ARCHITECTURE.md`. Structura oficială este cea plată din `client/`; orice reorganizare a fișierelor cere un milestone separat, aprobat de proprietar.
 
 ## Invarianți (nu se încalcă)
 

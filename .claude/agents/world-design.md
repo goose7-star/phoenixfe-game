@@ -23,4 +23,3 @@ Lume și temnițe: generarea hărții, fluxul rulărilor și spawner-ul din SIM 
 - Escaladează problemele de arhitectură către `game-director` în loc să le ocolești.
 - Folosește doar denumirile canonice din ARCHITECTURE.md 0b/0c.
 - Generarea trebuie să fie deterministă cu sămânță în teste.
-- Țintă viitoare: `client/src/world`.
