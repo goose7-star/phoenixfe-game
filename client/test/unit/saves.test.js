@@ -3,15 +3,18 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { loadGame, SAVE_KEY } = require('../helpers/load.js');
 
 const DIR = path.join(__dirname, '..', 'fixtures', 'saves');
 const files = fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort();
+const sha = f => crypto.createHash('sha256').update(fs.readFileSync(path.join(DIR, f))).digest('hex');
+const HASHES = Object.fromEntries(files.map(f => [f, sha(f)])); // fixtures are read-only: verified again after all tests
 const clone = o => JSON.parse(JSON.stringify(o));
 const FIELDS = ['level', 'xp', 'R', 'gold', 'mats', 'potions', 'ranks', 'equip', 'bag', 'bossKills'];
 
 test('there are the three expected fixtures', () => {
-  assert.deepEqual(files, ['fresh.json', 'r0-set-plus7.json', 'r1-materials.json']);
+  assert.deepEqual(files, ['browser-d1-run.json', 'fresh.json', 'r0-set-plus7.json', 'r1-materials.json']);
 });
 
 for (const f of files) {
@@ -48,4 +51,36 @@ test('a loaded fixture is playable (run starts, 10 s of updates)', () => {
   assert.equal(Game.startRun('d1').ok, true);
   for (let i = 0; i < 600; i++) Game.update(1 / 60);
   assert.ok(['play', 'reward', 'dead'].includes(Game.state));
+});
+
+// Rollback / integrity (no migration exists in M0): snapshot -> load -> game saves -> equivalent -> restore -> byte-identical -> loads again.
+for (const f of files) {
+  test(`rollback ${f}: snapshot, load, save, restore => stored string byte-identical and reloadable`, () => {
+    const snapshot = fs.readFileSync(path.join(DIR, f), 'utf8');
+    const original = JSON.parse(snapshot);
+    const { Game, store } = loadGame({ save: snapshot });
+    assert.equal(store[SAVE_KEY], snapshot);
+    Game.init();
+    Game.save();                                        // the game overwrites the stored string
+    const afterSave = JSON.parse(store[SAVE_KEY]);
+    for (const k of FIELDS) assert.deepEqual(afterSave[k], original[k], `after save: ${k}`);
+    store[SAVE_KEY] = snapshot;                         // rollback
+    assert.equal(store[SAVE_KEY], snapshot, 'byte-identical after restore');
+    assert.equal(Buffer.compare(Buffer.from(store[SAVE_KEY]), fs.readFileSync(path.join(DIR, f))), 0);
+    const again = loadGame({ save: store[SAVE_KEY] });
+    again.Game.init();
+    for (const k of FIELDS) assert.deepEqual(clone(again.Game.G[k]), original[k], `reload after rollback: ${k}`);
+  });
+}
+
+test('the browser-captured fixture is a verbatim string written by the real game', () => {
+  const raw = fs.readFileSync(path.join(DIR, 'browser-d1-run.json'), 'utf8').replace(/\n$/, '');
+  const o = JSON.parse(raw);
+  assert.equal(raw, JSON.stringify(o), 'compact JSON.stringify output, as localStorage held it');
+  assert.equal(o.v, 3); assert.ok(o.stats.runs >= 1);
+});
+
+test('fixtures were not modified by any test (sha256 unchanged)', () => {
+  assert.deepEqual(Object.fromEntries(files.map(f => [f, sha(f)])), HASHES);
+  assert.deepEqual(fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort(), files);
 });

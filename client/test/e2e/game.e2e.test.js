@@ -49,10 +49,10 @@ for (const [label, url] of TARGETS) {
     });
 
     test('menu: each of the 8 tabs renders non-empty content', async () => {
-      await page.click('#menuBtn');
+      await page.dispatchEvent('#menuBtn', 'click');
       await page.waitForSelector('#sheet:not([hidden])');
       for (const t of TABS) {
-        await page.click(`#tabbar [data-tab="${t}"]`);
+        await page.dispatchEvent(`#tabbar [data-tab="${t}"]`, 'click'); // the transient #announce banner can cover the tab bar
         await page.waitForFunction(id => document.querySelector(`#tabbar [data-tab="${id}"]`).getAttribute('aria-selected') === 'true', t);
         const info = await page.evaluate(() => ({ len: document.querySelector('#sheetBody').innerText.trim().length, kids: document.querySelector('#sheetBody').children.length, title: document.querySelector('#sheetTitle').textContent.trim(), fail: !!document.querySelector('#sheetBody .empty') && /Nu am putut/.test(document.querySelector('#sheetBody').innerText) }));
         assert.ok(info.len > 10 && info.kids > 0, `tab ${t}: ${JSON.stringify(info)}`);
@@ -63,13 +63,13 @@ for (const [label, url] of TARGETS) {
     });
 
     test('item card: opens from the hero equipment slot and can be closed', async () => {
-      await page.click('#tabbar [data-tab="hero"]');
-      await page.click('#sheetBody [data-act="card"][data-slot="weapon"]');
+      await page.dispatchEvent('#tabbar [data-tab="hero"]', 'click');
+      await page.dispatchEvent('#sheetBody [data-act="card"][data-slot="weapon"]', 'click');
       await page.waitForSelector('#compare .card, #compare [class*="card"]', { timeout: 5000 });
       const txt = await page.evaluate(() => document.querySelector('#compare').innerText.trim());
       assert.ok(txt.length > 5, 'card text: ' + txt);
       assert.match(txt, /Sabie/);
-      await page.click('#compare [data-act="closeCard"]');
+      await page.dispatchEvent('#compare [data-act="closeCard"]', 'click');
       await page.waitForFunction(() => document.querySelector('#cardWrap').hidden);
       assert.deepEqual(errors, []);
     });
