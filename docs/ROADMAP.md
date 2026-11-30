@@ -1,6 +1,6 @@
 # Roadmap
 
-Fiecare fază necesită **aprobarea explicită a proprietarului** înainte de start. Starea curentă: Faza 0 închisă pe 2026-11-30 (cu criteriul de echilibru acceptat ca baseline); fazele 1–8 și etapa de echilibru neîncepute. Rebrandul „VELTHARIS – BEYOND THE ABYSS” este doar **planificat** (Faza 1); până atunci titlul rămâne „Adâncurile lui Morvan”, iar lore-ul Phoenix rămâne neschimbat până la redefinire.
+Fiecare fază necesită **aprobarea explicită a proprietarului** înainte de start. Starea curentă: Faza 0 închisă pe 2026-11-30 (cu criteriul de echilibru acceptat ca baseline); fazele 1–8 și etapa de echilibru neîncepute. Identitatea oficială este **VELTHARIS – BEYOND THE ABYSS**, independentă de PHOENIX (`docs/IDENTITY.md`). Ea intră în joc prin Faza 1; până atunci prototipul păstrează, neatins, vechiul titlu și elementele Phoenix, care sunt **eliminate din canon** și programate pentru înlocuire.
 
 | Fază | Nume | Stare |
 | --- | --- | --- |
