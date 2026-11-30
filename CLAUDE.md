@@ -4,7 +4,9 @@ Limba documentelor și a mesajelor de commit: **română cu diacritice**. Identi
 
 ## Ce este proiectul
 
-Joc ARPG 3D în browser, cu luptă automată, pentru phoenixfe.ro. Titlu actual: **„Adâncurile lui Morvan”**, cu tema Phoenix (Purtătorul de Felinar eliberează ultimul Phoenix). Un rebrand viitor, „VELTHARIS – BEYOND THE ABYSS”, este **planificat pentru un milestone ulterior (Faza 1 din `docs/ROADMAP.md`)** și NU este făcut. Până atunci lore-ul Phoenix și numele actuale rămân neschimbate.
+Joc ARPG 3D în browser, cu luptă automată. Identitatea oficială a jocului este **VELTHARIS – BEYOND THE ABYSS**, un IP complet independent de PHOENIX (identitatea companiei și a domeniului phoenixfe.ro). Regula permanentă: `docs/IDENTITY.md`.
+
+**Stare de tranziție:** prototipul din `client/` poartă încă titlul „Adâncurile lui Morvan” și elemente Phoenix. Ele se înlocuiesc doar prin Faza 1 (`docs/PHASE-1.md`), după aprobarea proprietarului. Până atunci nu se modifică.
 
 ## Comenzi
 
@@ -30,6 +32,8 @@ Fără module ES și fără bundler la rulare: globale de browser. Ordinea de î
 - Contractul complet: `docs/ARCHITECTURE.md`. Structura oficială este cea plată din `client/`; orice reorganizare a fișierelor cere un milestone separat, aprobat de proprietar.
 
 ## Invarianți (nu se încalcă)
+
+0. **Identitate (permanent):** VELTHARIS nu are nicio legătură narativă sau comercială cu Phoenix. Nu se adaugă în joc Phoenix, păsări mitologice, pene, aripi de foc, renaștere din cenușă sau trimiteri la phoenixfe.ro, și nici un înlocuitor al aceluiași concept. Detalii: `docs/IDENTITY.md`.
 
 1. Cheia de salvare `morvan-save-v3` și formatul `v:3` nu se schimbă fără un milestone dedicat de migrare (cu fixture-uri și teste).
 2. Economia (aur, materiale, iteme, progres) se modifică DOAR prin acțiunile `Game` / `commit`. UI-ul și randarea nu scriu direct în `Game.G`.

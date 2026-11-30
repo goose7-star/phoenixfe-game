@@ -1,8 +1,10 @@
 # phoenixfe-game
 
-Joc ARPG 3D în browser (titlu de lucru: **Adâncurile lui Morvan**), pentru **phoenixfe.ro**.
+Repository-ul jocului **VELTHARIS – BEYOND THE ABYSS**, un ARPG 3D în browser. VELTHARIS este un IP independent; PHOENIX este identitatea companiei și a domeniului phoenixfe.ro (`docs/IDENTITY.md`).
 
-Purtătorul de Felinar coboară sub muntele Morvan ca să elibereze ultimul Phoenix. Luptele și deplasarea sunt automate; jucătorul își alege temnițele, echipamentul, întăririle de la Forjă, seturile și momentul Renașterii.
+Luptele și deplasarea sunt automate; jucătorul își alege camerele de coborâre, echipamentul, întăririle, relicvele și momentul Ascension.
+
+> **Stare de tranziție:** prototipul jucabil din `client/` poartă încă vechiul titlu „Adâncurile lui Morvan” și elemente Phoenix. Ele se înlocuiesc prin Faza 1 (`docs/PHASE-1.md`), după aprobare.
 
 ## Ce conține acum
 
