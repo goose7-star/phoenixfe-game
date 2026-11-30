@@ -59,7 +59,16 @@ const slotName=s=>safe(()=>D().SLOTNAME[s],s);
 const rarName=r=>safe(()=>D().RAR[r].n,r);
 const setOf=id=>safe(()=>(D().SETS||[]).find(s=>s.id===id),null);
 const dungeons=()=>D().DUNGEONS||[];
-const itemIcon=it=>!it?'':(it.slot==='weapon'?(IC[it.wtype]||IC.sword):(IC[it.slot]||IC.box));
+const svgIcon=it=>!it?'':(it.slot==='weapon'?(IC[it.wtype]||IC.sword):(IC[it.slot]||IC.box));
+const itemIcon=it=>{if(!it)return '';try{const u=window.Render&&Render.itemIcon&&Render.itemIcon(it);if(u)return `<img class="gi" src="${u}" alt="" draggable="false">`}catch(e){}return svgIcon(it)};
+let previewCanvas=null,iconRT=0;
+if(window.Render)Render.onIcons=()=>{if(!sheetOpen||iconRT)return;iconRT=setTimeout(()=>{iconRT=0;if(sheetOpen&&!(typeof cardState!=='undefined'&&cardState))renderTab()},60)};
+function mountHeroPreview(){
+  const ph=document.getElementById('heroStage');
+  if(ph&&window.Render&&Render.mountPreview){if(!previewCanvas){previewCanvas=document.createElement('canvas');previewCanvas.className='hero-prev';previewCanvas.setAttribute('aria-label','Eroul în echipamentul purtat; trage ca să-l rotești')}
+    ph.prepend(previewCanvas);Render.mountPreview(previewCanvas)}
+  else if(window.Render&&Render.unmountPreview)Render.unmountPreview();
+}
 function rarClass(it){if(!it)return '';if(it.set){return 'r-reborn'}return 'r-'+(it.rarity||'common')}
 function rarStyle(it){if(it&&it.set){const s=setOf(it.set);return s?`style="--set-c:${s.color}"`:''}return ''}
 function starsHTML(n,max=5,big=false,next=false){let s=`<span class="stars${big?' big':''}" aria-label="${n} din ${max} stele">`;for(let i=0;i<max;i++)s+=`<span class="${i<n?'on':(next&&i===n?'next':'')}">★</span>`;return s+'</span>'}
@@ -143,7 +152,7 @@ function startRun(id){clearCountdown();els.title.hidden=true;els.reward.hidden=t
 
 /* ---------- sheet ---------- */
 function openSheet(t){if(t)tab=t;sheetOpen=true;els.sheet.hidden=false;els.scrim.hidden=false;renderTab();}
-function closeSheet(){sheetOpen=false;els.sheet.hidden=true;els.scrim.hidden=true;closeCard()}
+function closeSheet(){if(window.Render&&Render.unmountPreview)Render.unmountPreview();sheetOpen=false;els.sheet.hidden=true;els.scrim.hidden=true;closeCard()}
 function renderTab(){
   if(!sheetOpen)return;
   const t=TABS.find(x=>x[0]===tab);els.sheetTitle.textContent=t[1];
@@ -151,6 +160,7 @@ function renderTab(){
   const body=els.sheetBody,st=body.scrollTop;
   body.innerHTML=safe(()=>({dung:tabDung,hero:tabHero,bag:tabBag,forge:tabForge,shop:tabShop,skills:tabSkills,reborn:tabReborn,settings:tabSettings})[tab](),'<p class="empty">Nu am putut afișa această pagină.</p>');
   body.scrollTop=st;
+  mountHeroPreview();
   updWallet(true);
 }
 const secT=(t,ic)=>`<div class="section-title">${ic?`<span class="rune-mark">${IC[ic]}</span>`:''}${esc(t)}</div>`;
@@ -174,7 +184,7 @@ function slotHTML(slot){
 }
 function tabHero(){
   const g=G();
-  let h=`<div class="hero-layout"><div><div class="doll">${SLOT_ORDER.map(slotHTML).join('')}<div class="figure plate"><div><div class="lbl">Nivel</div><div class="lvl">${g.level}</div><div class="lbl">${g.R?`Renașterea ${roman(g.R)}`:'Fără renaștere'}</div></div></div></div></div><div>`;
+  let h=`<div class="hero-layout"><div><div class="hero-stage plate" id="heroStage"><div class="stage-lbl"><span class="lvl">${g.level}</span><span class="lbl">Nivel · ${g.R?`Renașterea ${roman(g.R)}`:'Fără renaștere'}</span></div><span class="stage-hint">Trage ca să-l rotești</span></div><div class="doll">${SLOT_ORDER.map(slotHTML).join('')}</div></div><div>`;
   h+=secT('Statistici','t_hero')+`<dl class="stat-list">${safe(()=>Game.statsList(),[]).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`;
   const sets=(D().SETS||[]).map(s=>safe(()=>Game.setInfo(s.id),null)).filter(x=>x&&x.count>0);
   h+=secT('Seturi purtate','t_set');
@@ -302,7 +312,7 @@ function cardHTML(it,cmp,opt={}){
   const type=[it.set?(s?s.n:'Set'):rarName(it.rarity),slotName(it.slot)+(it.wtype&&safe(()=>D().WEAP[it.wtype].tn,null)?` · ${D().WEAP[it.wtype].tn}`:''),it.T?`treapta ${it.T}`:''].filter(Boolean).join(' · ');
   let h=`<article class="item-card plate ${rarClass(it)}${opt.equipped?' equipped':''}" ${rarStyle(it)}><span class="orn tl"></span><span class="orn tr"></span><span class="orn bl"></span><span class="orn br"></span>
   ${opt.equipped?'<span class="tag">Purtat acum</span>':''}
-  <div class="head"><svg class="gem" viewBox="0 0 24 24"><path d="M12 1l9 8-9 14-9-14z" fill="var(--rc)"/><path d="M12 1l4 8h-8zM3 9h18l-9 14z" fill="#000" opacity=".28"/></svg><div><div class="name">${esc(it.name)}</div><div class="type">${esc(type)}</div></div>${it.plus?`<span class="upg-badge${it.plus>=15?' max':it.plus>=10?' hi':''}">+${it.plus}</span>`:''}</div>
+  <div class="head"><span class="ci">${itemIcon(it)}</span><div><div class="name">${esc(it.name)}</div><div class="type">${esc(type)}</div></div>${it.plus?`<span class="upg-badge${it.plus>=15?' max':it.plus>=10?' hi':''}">+${it.plus}</span>`:''}</div>
   <div class="body">${it.set?starsHTML(it.stars||0):''}<hr>
   <ul class="stats">${safe(()=>Game.itemLines(it,cmp),[]).map(l=>`<li class="${l.cls||''}">${l.cls==='up'||l.cls==='down'?`<span class="${l.cls}">${esc(l.text)}</span>`:esc(l.text)}</li>`).join('')}</ul>`;
   if(s&&!opt.compact){const si=safe(()=>Game.setInfo(s.id),null);if(si)h+=`<ul class="set-bonus"><li class="set-name">${esc(s.n)} · ${si.count}/5${si.awakened?' · trezit':''}</li>${(si.tiers||[]).map(t=>`<li data-n="${t.n}" class="${t.on?'on':''}">${esc(t.text)}</li>`).join('')}</ul>`;if(s.lore)h+=`<p class="lore">${esc(s.lore)}</p>`}
