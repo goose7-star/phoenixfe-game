@@ -202,8 +202,8 @@ Tipurile de arme și armuri (Sabie, Topor, Arc, Toiag, Coif, Armură, Mănuși, 
 | --- | --- | --- |
 | P1.1 | Toate textele vizibile se mută într-un singur fișier, `client/strings.ro.js` (structura plată din `client/`); `ui.js`, `data.js`, `game.js` citesc de acolo. Textele rămân identice în acest pas | ui-ux, game-systems |
 | P1.2 | Tabelul de redenumiri finalizat (inclusiv piesele de set, negustorii, fierturile) și aprobat de proprietar | game-director |
-| P1.3 | Aplicarea redenumirilor doar în `strings.ro.js`; id-urile nu se schimbă. Numele și lore-ul pieselor de set și ale legendarelor se afișează din catalog după (`set`, `slot`), respectiv (`slot`, `wtype`), nu din textul salvat | ui-ux, game-systems |
-| P1.4 | Salvări v4 după `docs/SAVES-AND-IDS.md`: cheia `veltharis-save`, `{schema:4, migratedFrom:3, migratedAt, sourceHash, data}`, unde `data` este obiectul v3 copiat identic; cheia `morvan-save-v3` nu se modifică și nu se șterge; reluare sigură după întrerupere; revenire din Setări | engine |
+| P1.3 | Aplicarea redenumirilor doar în `strings.ro.js`; id-urile nu se schimbă. Numele și lore-ul pieselor de set și ale legendarelor se afișează din catalog după (`set`, `slot`), respectiv (`slot`, `wtype`, `powers[].power`), nu din textul salvat; ID necunoscut → rezerva sigură din `docs/SAVES-AND-IDS.md` secțiunea 7.3 | ui-ux, game-systems |
+| P1.4 | Salvări v4 după `docs/SAVES-AND-IDS.md`: cheia `veltharis-save`, plicul `{schema:4, migratedFrom:3, migratedAt, source:{key, sha256, bytes}, data}`, unde `data` este **șirul** v3 copiat octet cu octet; cheia `morvan-save-v3` nu se modifică și nu se șterge; reluare sigură după întrerupere; revenire din Setări | engine |
 | P1.5 | Identitatea vizuală: wordmark, semnul Ascension, efectul Ascension, lumina felinarului, paleta (după `docs/VISUAL_IDENTITY.md` aprobat) | rendering, ui-ux |
 | P1.6 | Identificatorii tehnici și comentariile (`startPhoenix`, `PHOENIX_C`, antetele) | engine, rendering, ui-ux |
 | P1.7 | Documentele: `ARCHITECTURE.md` rescris, `README.md`, `package.json` (`description`) | game-director |
@@ -213,29 +213,27 @@ Ordinea garantează că mecanicile nu se ating: P1.1 mută texte fără să le s
 
 ## 4.1 Garanția pentru salvări
 
-Migrarea v3 → v4 **nu schimbă progresul, inventarul, echipamentul sau economia**, pentru că nu transformă datele, ci doar le mută sub o cheie nouă:
-
-1. Jocul citește `morvan-save-v3` (doar citire; cheia veche nu se scrie și nu se șterge niciodată).
-2. Validează câmpurile (`v === 3`, nivel, `R`, aur, materiale, echipament, rucsac). Dacă lipsește ceva, nu migrează și afișează un mesaj; jocul rămâne pe v3.
-3. Scrie `veltharis-save` = `{schema: 4, migratedFrom: 3, migratedAt, data}`, unde `data` este **copia identică** a obiectului v3 (aceleași id-uri, aceleași valori).
-4. Citește înapoi și compară cu originalul; la orice diferență, șterge doar cheia nouă și rămâne pe v3.
-5. Numele noi (Ascension, Relics, Essences) vin din tabelul de texte, nu din salvare; de aceea aceeași salvare se afișează cu numele noi fără să fie modificată.
-
-**Restaurarea salvării vechi:** butonul „Revino la salvarea veche” din Setări (și `SaveManager.restore()`) șterge doar `veltharis-save`; jocul pornește din nou din `morvan-save-v3`, care e identică octet cu octet cu cea dinaintea migrării. Testele de acceptare A4 verifică toate acestea pe fiecare fixture.
+Migrarea v3 → v4 **nu schimbă progresul, inventarul, echipamentul sau economia**, pentru că nu transformă datele: șirul v3 este copiat ca text, octet cu octet, într-un plic sub cheia nouă `veltharis-save`, cu hash SHA-256 în `source.sha256`. Cheia `morvan-save-v3` nu este modificată și nu este ștearsă niciodată. Specificația completă (structura v4, verificarea integrității, reluarea după întrerupere, revenirea) este în `docs/SAVES-AND-IDS.md` secțiunile 4–6; catalogul și rezerva sigură în secțiunea 7.
 
 ## 5. Criterii de acceptare pentru Faza 1 (finale; verificate prin rulare)
 
 | # | Criteriu | Cum se verifică |
 | --- | --- | --- |
-| A1 | **Zero referințe Phoenix și Morvan** în: textele vizibile, interfață, poveste și lore, numele obiectelor și recompenselor, simboluri și efecte vizuale, identitatea grafică a jocului. Nici motive de pasăre (pene, aripi, cenușă ca renaștere, flăcări ca simbol de renaștere) | (1) Test automat pe `dist/index.html`: textul randat al fiecărui ecran și tab, plus toate numele și lore-ul din date, fără /phoenix\|fenix\|morvan/i și fără cuvintele-motiv; (2) test pe fiecare fixture cu piese vechi: textele salvate vechi nu apar pe ecran; (3) revizie vizuală cu capturi a efectelor, simbolurilor și modelelor. Singurele apariții permise sunt excepțiile E1–E7 din `docs/LEGACY-EXCEPTIONS.md`, care rămân exclusiv în codul tehnic de compatibilitate și în teste |
+| A1 | **Zero referințe Phoenix și Morvan** în: textele vizibile, interfață, poveste și lore, numele obiectelor și recompenselor, simboluri și efecte vizuale, identitatea grafică a jocului. Nici motive de pasăre (pene, aripi, cenușă ca renaștere, flăcări ca simbol de renaștere) | (1) Test automat pe `dist/index.html`: textul randat al fiecărui ecran și tab, plus toate numele și lore-ul din date, fără /phoenix\|fenix\|morvan/i și fără cuvintele-motiv (excepție: numele rare deja salvate, după decizia D-1); test cu `docs/verification/item-texts-audit.js` (0 obiecte în afara universului, 0 neidentificate); (2) test pe fiecare fixture cu piese vechi: textele salvate vechi nu apar pe ecran; (3) revizie vizuală cu capturi a efectelor, simbolurilor și modelelor. Singurele apariții permise sunt excepțiile E1–E7 din `docs/LEGACY-EXCEPTIONS.md`, care rămân exclusiv în codul tehnic de compatibilitate și în teste |
 | A2 | 0 trimiteri la phoenixfe.ro sau la compania Phoenix în joc | Test automat pe fișierul construit |
 | A3 | Mecanici neschimbate | `node docs/baseline/generate.js` produce un fișier identic octet cu octet cu `docs/baseline/m0-d1-seeds-1-200.json` (configurația din `docs/baseline/README.md`); toate testele de economie trec neschimbate |
-| A4 | Salvări | Pentru fiecare fixture v3 (inclusiv salvări noi capturate din joc real): `data` din v4 e identic în profunzime cu v3; `sourceHash` corect; statisticile calculate (`Game.S`, `statsList()`) identice înainte și după; aceeași acțiune de economie cu aceeași sămânță dă același rezultat; o migrare întreruptă (cheie nouă coruptă sau incompletă) se reia fără pierdere; cheia `morvan-save-v3` rămâne identică octet cu octet; revenirea restaurează exact salvarea veche |
+| A4 | Salvări | Pentru fiecare fixture v3 (inclusiv salvări noi capturate din joc real): `data` din v4 e identic ca șir cu v3 (`===`) și `sha256(data) === source.sha256` la migrare; implementarea SHA-256 trece vectorii oficiali; fiecare moment de întrerupere din tabelul din `docs/SAVES-AND-IDS.md` §5 e simulat și se reia corect; o filă veche care scrie în v3 după migrare nu suprascrie nimic; statisticile calculate (`Game.S`, `statsList()`) identice înainte și după; aceeași acțiune de economie cu aceeași sămânță dă același rezultat; o migrare întreruptă (cheie nouă coruptă sau incompletă) se reia fără pierdere; cheia `morvan-save-v3` rămâne identică octet cu octet după migrare, joc și revenire; revenirea restaurează exact salvarea veche; catalogul identifică toate obiectele din fixture-uri, iar ID-urile necunoscute primesc rezerva sigură fără schimbarea inventarului și apar în `Game.catalogIssues` |
 | A5 | Fiecare nume din tabelul aprobat e aplicat | Test care compară numele din joc cu tabelul din secțiunea 3 |
 | A6 | Limba | Nume proprii și sisteme în engleză, interfața în română; niciun text vizibil în afara `strings.ro.js` (test) |
-| A7 | Identitate vizuală | Simbolul A conform `docs/identity/SYMBOL-SPEC.md`; Relic of Varkhen fără nicio urmă din setul Phoenix (conform `docs/LORE.md`); capturi înainte/după (titlu, HUD, tab-ul Ascension, efectul Ascension, relicva Varkhen); revizie de originalitate trecută |
+| A7 | Identitate vizuală | Simbolul A conform `docs/identity/SYMBOL-SPEC.md`, inclusiv verificarea la 16 și 32 px, monocrom și emblema Ascension cu latura NUL'KAR mereu neaprinsă; Relic of Varkhen fără nicio urmă din setul Phoenix (conform `docs/LORE.md`); capturi înainte/după (titlu, HUD, tab-ul Ascension, efectul Ascension, relicva Varkhen); revizie de originalitate trecută |
 | A8 | Regresie | Teste unitare și E2E verzi, CI verde pe HEAD, raport QA semnat |
 | A9 | Documente | Nicio contradicție cu `docs/IDENTITY.md` în afara documentelor listate la E6 (verificare cu `git grep`) |
+
+## 5.1 Decizii deschise pentru proprietar
+
+| # | Întrebare | Recomandare |
+| --- | --- | --- |
+| D-1 | Cuvântul „Cenușii” din lista de nume rare (`RB`) nu e Phoenix/Morvan, dar e un motiv de cenușă. Numele rare deja salvate nu au cheie de catalog | Păstrat. Canonul folosește deja „cinder”, iar numele salvate nu pot fi schimbate fără a inventa o asociere. Dacă proprietarul îl vrea scos, se înlocuiește doar pentru obiectele noi, iar cele salvate rămân excepție inventariată (E3) |
 
 ## 6. Riscuri
 

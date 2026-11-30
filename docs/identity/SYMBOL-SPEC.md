@@ -29,8 +29,9 @@ Fără auriu strălucitor, fără portocaliu de foc, fără litere sau rune pe s
 | Logo orizontal | `logo-horizontal.svg` | Simbol la stânga, la înălțimea a ~2 rânduri de text |
 | Icon de joc | `icon-512.svg` | Pătrat 512 px cu colțuri rotunjite (raza 96), fundal `#14141a`, doar simbolul, fără text; sursă pentru 192/180/48 px |
 | Dimensiuni mici | `icon-32.svg`, `icon-16.svg` | Fără noduri, laturi groase, ruptură mai largă; la 32 px punctul de coborâre devine un cerc plin; la 16 px un pătrat de 2×2 px. Sub 24 px nu se folosește linia punctată |
-| Monocrom | `mono-dark.svg`, `mono-light.svg` | O singură culoare (deschis pe negru, negru pe alb); linia de coborâre în aceeași culoare |
-| Emblema Ascension | `ascension-emblem-tiers.svg` | Fiecare latură aparține unui Suveran. La fiecare treaptă se aprinde latura Suveranului a cărui relicvă se deschide; latura ruptă (NUL'KAR) rămâne mereu goală |
+| Monocrom | `mono-dark.svg`, `mono-light.svg` | O singură culoare (deschis pe negru, negru pe alb); linia de coborâre în aceeași culoare. **Doar de la 48 px în sus** |
+| Monocrom mic | `mono-dark-16.svg`, `mono-light-16.svg`, `mono-dark-32.svg`, `mono-light-32.svg` | Geometria variantelor de 16/32 px, într-o singură culoare (`#e8e2d6` pe obsidian, obsidian pe alb). Sub 48 px se folosesc doar acestea |
+| Emblema Ascension | `ascension-emblem-tiers.svg` (generată de `generate-emblem.js`) | Fiecare latură aparține unui Suveran. La fiecare treaptă se aprinde latura Suveranului a cărui relicvă se deschide (laturile aprinse rămân aprinse). Latură aprinsă: bronz `#8a6a3e`; stinsă: `#2a2724`. **Latura NUL'KAR are un stil propriu, care nu se schimbă niciodată:** două capete scurte punctate în gri-albastru `#4a5a62`, golul din mijloc și linia de coborâre în lumină rece. Nu folosește niciodată culoarea bronz, deci nu poate fi confundată cu o latură aprinsă |
 | Simbolurile segmentelor | `sovereign-glyphs.svg` | Câte un semn pe Suveran, pentru iconițe de relicvă și tooltip-uri |
 | Motivul B | `motif-b-title-background.svg` | Doar fundal pentru ecranul principal, contrast scăzut (laturi `#2a2724`); nu apare niciodată lângă simbolul principal la aceeași intensitate |
 
@@ -49,6 +50,20 @@ Ordinea în sensul acelor de ceasornic, pornind de la latura dintre nodul de sus
 | 7 | VARKHEN | R5 | UNBOUND | două chevroane în jos (comanda) |
 
 Ordinea aprinderii urmează treapta la care se deschide relicva fiecărui Suveran.
+
+## Verificarea lizibilității (2026-11-30)
+
+Captura: `verificare-lizibilitate.png`. Fiecare variantă a fost randată în Chromium la dimensiunea reală (factor de scalare 1) și apoi mărită fără netezire pentru inspecție.
+
+| Variantă | Rezultat |
+| --- | --- |
+| `icon-16.svg` | Lizibil: heptagon, ruptura de jos și pătratul de lumină rece se disting. Ruptura a fost lărgită de la ~1 px la ~3 px după prima verificare |
+| `icon-32.svg` | Lizibil: ruptură clară (~3 px după lărgire), punct rece distinct |
+| `mono-dark-16/32`, `mono-light-16/32` | Lizibile pe ambele fundaluri |
+| `mono-dark.svg`, `mono-light.svg` la 16/32 px | **Nelizibile** (linii subțiri, noduri pierdute); de aici regula „doar de la 48 px” |
+| Emblema la ~50 px pe treaptă | Laturile aprinse și stinse se disting; NUL'KAR rămâne vizibil ca gol cu punct rece la toate treptele, inclusiv la R5 |
+
+Contrast pe obsidian `#0b0b0e`: bronz 3,94:1 (peste pragul de 3:1 pentru elemente grafice), lumină rece 12,58:1, NUL'KAR 2,74:1, latură stinsă 1,32:1 (intenționat slabă; starea nu se transmite doar prin culoare: treapta e scrisă și în text).
 
 ## Interdicții
 

@@ -1,0 +1,199 @@
+{
+  "universeSizes": {
+    "starter": 1,
+    "common": 30,
+    "magicSuffix": 10,
+    "rareA": 10,
+    "rareB": 10,
+    "legendaryNames": 10,
+    "legendaryPowerTexts": 12,
+    "setPieceNames": 30,
+    "setLore": 6
+  },
+  "rareCombinations": 100,
+  "forbiddenHits": {
+    "legendaryNames": [
+      "Ecoul lui Morvan"
+    ],
+    "setPieceNames": [
+      "Sceptrul Renașterii",
+      "Pieptarul Penelor",
+      "Ochiul Phoenixului"
+    ],
+    "setLore": [
+      "Țesute din penele pe care Phoenixul le-a primit înapoi."
+    ]
+  },
+  "motifHits": {
+    "rareB": [
+      "Cenușii"
+    ],
+    "legendaryNames": [
+      "Toiagul Cenușii",
+      "Coroana Jarului"
+    ],
+    "setPieceNames": [
+      "Coiful de Cenușă",
+      "Talismanul de Jar",
+      "Coroana de Jar",
+      "Inelul Cenușii"
+    ]
+  },
+  "catalogKeys": {
+    "legendary": 10,
+    "legendaryUnique": 10,
+    "legendarySlotWtypeUnique": 10,
+    "setPieces": 30,
+    "setPiecesUnique": 30
+  },
+  "generated": {
+    "common": 6000,
+    "magic": 6000,
+    "rare": 6000,
+    "legendary": 6000,
+    "set": 30
+  },
+  "outsideUniverse": [],
+  "unresolved": [],
+  "fixtures": {
+    "browser-d1-run.json": [
+      {
+        "rarity": "rare",
+        "resolved": {
+          "kind": "saved-name"
+        }
+      },
+      {
+        "rarity": "magic",
+        "resolved": {
+          "kind": "saved-name"
+        }
+      },
+      {
+        "rarity": "rare",
+        "resolved": {
+          "kind": "saved-name"
+        }
+      },
+      {
+        "rarity": "common",
+        "resolved": {
+          "kind": "saved-name"
+        }
+      }
+    ],
+    "fresh.json": [
+      {
+        "rarity": "common",
+        "resolved": {
+          "kind": "saved-name"
+        }
+      }
+    ],
+    "r0-set-plus7.json": [
+      {
+        "rarity": "rare",
+        "resolved": {
+          "kind": "saved-name"
+        }
+      },
+      {
+        "rarity": "common",
+        "resolved": {
+          "kind": "saved-name"
+        }
+      },
+      {
+        "rarity": "set",
+        "resolved": {
+          "kind": "set",
+          "key": "jar/helm"
+        }
+      }
+    ],
+    "r1-materials.json": [
+      {
+        "rarity": "common",
+        "resolved": {
+          "kind": "saved-name"
+        }
+      }
+    ]
+  },
+  "fallbackCases": [
+    {
+      "input": {
+        "slot": "helm",
+        "rarity": "set",
+        "set": "necunoscut",
+        "name": "x"
+      },
+      "result": {
+        "kind": "fallback",
+        "reason": "set necunoscut: necunoscut"
+      }
+    },
+    {
+      "input": {
+        "slot": "boots",
+        "rarity": "set",
+        "set": "jar",
+        "name": "x"
+      },
+      "result": {
+        "kind": "fallback",
+        "reason": "piesă lipsă: jar/boots"
+      }
+    },
+    {
+      "input": {
+        "slot": "weapon",
+        "wtype": "sword",
+        "rarity": "legendary",
+        "powers": [
+          {
+            "power": "altceva"
+          }
+        ],
+        "name": "x"
+      },
+      "result": {
+        "kind": "fallback",
+        "reason": "legendar necunoscut: weapon/sword/altceva"
+      }
+    },
+    {
+      "input": {
+        "slot": "cape",
+        "rarity": "rare",
+        "name": "x"
+      },
+      "result": {
+        "kind": "fallback",
+        "reason": "slot necunoscut"
+      }
+    },
+    {
+      "input": {
+        "slot": "ring",
+        "rarity": "mitic",
+        "name": "x"
+      },
+      "result": {
+        "kind": "fallback",
+        "reason": "raritate necunoscută: mitic"
+      }
+    },
+    {
+      "input": {
+        "slot": "ring",
+        "rarity": "rare",
+        "name": "Ochiul Phoenixului"
+      },
+      "result": {
+        "kind": "fallback",
+        "reason": "nume salvat cu termen interzis"
+      }
+    }
+  ]
+}
