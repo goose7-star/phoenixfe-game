@@ -96,3 +96,11 @@ Toate testele lucrează pe **copii în memorie** ale celor patru fixture-uri rea
 | `client/test/e2e/saves-v4.e2e.test.js` | B-5 ca a doua linie de apărare: fila care scrie nu suprascrie o salvare scrisă de o versiune fără lacăt |
 
 În testele unitare, `client/test/helpers/load.js` pornește jocul ca filă care deține lacătul (`writer: true`). Testele de concurență și de mod strict transmit explicit `false` sau `'unsupported'`.
+
+## Identitatea VELTHARIS și previzualizarea (Faza 1, P1.3)
+
+- `client/test/unit/catalog.test.js`: obiectele salvate (fixture-uri) se afișează din catalog după identificatori; id necunoscut → rezervă neutră, fără ștergere, înregistrat în `Game.catalogIssues`.
+- `client/test/unit/audit-p13.test.js`: auditul automat al textului vizibil (toate textele din `strings.ro.js` și textul randat al celor 86 de capturi din `fixtures/text-snapshot/ui.json`, comparat în E2E cu interfața reală) fără Phoenix/Morvan/phoenixfe și fără motivele interzise; panoul de test nu ajunge la jucători; previzualizarea își declară commit-ul.
+- `fixtures/text-snapshot/ui-p1.1.json` și `logic-p1.1.json` sunt referințele dinainte de P1.3; `strings.test.js` arată că față de ele s-au schimbat doar texte și trei culori de afișare aprobate.
+- Previzualizarea interactivă: `node tools/build-preview.mjs [--commit <ref>]` construiește din commit (git archive), nu din copia de lucru, și scrie branch-ul, commit-ul complet și ora build-ului în `<meta name="veltharis-build">`, în `window.VELTHARIS_BUILD` și în panoul MOD TEST. Refuză să pornească dacă `client/` sau `tools/` au modificări necomise (fără `--allow-dirty`).
+- Capturile înainte/după: `node client/test/helpers/screens.js` (vezi `docs/reports/P1.3/`).

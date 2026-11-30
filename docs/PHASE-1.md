@@ -206,10 +206,12 @@ Tipurile de arme și armuri (Sabie, Topor, Arc, Toiag, Coif, Armură, Mănuși, 
 | P1.2 | Tabelul de redenumiri finalizat (inclusiv piesele de set, negustorii, fierturile) și aprobat de proprietar | game-director |
 | P1.3 | Aplicarea redenumirilor doar în `strings.ro.js`; id-urile nu se schimbă. Numele și lore-ul pieselor de set și ale legendarelor se afișează din catalog după (`set`, `slot`), respectiv (`slot`, `wtype`, `powers[].power`), nu din textul salvat; ID necunoscut → rezerva sigură din `docs/SAVES-AND-IDS.md` secțiunea 7.3 | ui-ux, game-systems |
 | P1.4 | Salvări v4 după `docs/SAVES-AND-IDS.md`: cheia `veltharis-save`, plicul `{schema:4, migratedFrom:3, migratedAt, source:{key, sha256, bytes}, data}`, unde `data` este **șirul** v3 copiat octet cu octet; cheia `morvan-save-v3` nu se modifică și nu se șterge; reluare sigură după întrerupere; revenire din Setări | engine |
-| P1.5 | Identitatea vizuală: wordmark, semnul Ascension, efectul Ascension, lumina felinarului, paleta (după `docs/VISUAL_IDENTITY.md` aprobat) | rendering, ui-ux |
+| P1.5 | Identitatea vizuală: wordmark, semnul Ascension, efectul Ascension, lumina felinarului, paleta (după `docs/VISUAL_IDENTITY.md` aprobat). **Implementarea a fost mutată în P1.3** (decizia proprietarului, 2026-11-30: previzualizarea verificată trebuie să arate deja identitatea VELTHARIS). P1.5 rămâne etapă de **verificare**: toate verificările ei (A7: simbolul la 16 și 32 px, monocrom, emblema Ascension cu NUL'KAR neaprins, Relic of Varkhen fără urme Phoenix, capturi înainte/după, revizie de originalitate) se fac în continuare, fără să refacă munca deja terminată | rendering, ui-ux |
 | P1.6 | Identificatorii tehnici și comentariile (`startPhoenix`, `PHOENIX_C`, antetele) | engine, rendering, ui-ux |
 | P1.7 | Documentele: `ARCHITECTURE.md` rescris, `README.md`, `package.json` (`description`) | game-director |
 | P1.8 | QA independent + revizie de originalitate față de jocul de referință | qa |
+
+Ordinea aprobată de proprietar: P1.1 → P1.2 → P1.4 → P1.3 (cu identitatea vizuală mutată din P1.5) → P1.5 (verificare) → P1.6 → P1.7 → P1.8.
 
 Ordinea garantează că mecanicile nu se ating: P1.1 mută texte fără să le schimbe (testul compară textul jocului înainte și după), P1.3 schimbă doar textele, P1.4 doar împachetează salvarea sub o cheie nouă, fără să schimbe datele.
 

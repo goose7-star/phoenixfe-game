@@ -13,3 +13,5 @@ Statut: **inventar oficial.** Sunt singurele locuri în care numele Morvan sau P
 | E7 | Branch-ul `claude/wip-echipament-3d` | GitHub | Arhivă neîmbinată (conține aripi de foc la setul trezit) | Nu se integrează; orice reluare cere o propunere nouă, fără elemente Phoenix |
 
 Identificatorii care nu se salvează (funcții, constante, comentarii precum `startPhoenix`, `PHOENIX_C`, antetele „Adâncurile lui Morvan”) **nu** sunt excepții: se redenumesc în Faza 1 (pasul P1.6).
+
+Stare după P1.3: `PHOENIX_C` și silueta păsării au fost eliminate din `client/ui.js`; rămân până la P1.6 doar în cod, invizibile pentru jucător: funcția `startPhoenix` din `client/render.js` (desenează acum efectul Ascension rece, fără pasăre), antetele de comentariu „Adâncurile lui Morvan” și numele variabilelor CSS `--ember`/`--iron-*` (valorile sunt deja paleta VELTHARIS). Panoul de test `client/devtools.js` are textele în fișier (nu în `strings.ro.js`) pentru că nu face parte din joc: e inclus doar în previzualizare (`tools/build-preview.mjs`); un test verifică că nu ajunge în `index.html` și în fișierul pentru jucători.

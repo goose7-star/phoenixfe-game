@@ -1,6 +1,6 @@
 # VELTHARIS – Identitate vizuală și simboluri (propunere)
 
-Statut: **simbol aprobat (direcția A); restul propunere; nimic implementat în joc.** Respectă `docs/IDENTITY.md` și regulile de originalitate din `docs/ARCHITECTURE.md` (fără glugă și robă cu toiag pentru erou, fără cercuri de rune aurii sub personaje, fără doi ochi luminoși, fără Cinzel, fără buton roșu rotunjit tip „Joacă gratis”).
+Statut: **simbol aprobat (direcția A); implementat în joc la P1.3** (mutat din P1.5 la decizia proprietarului; verificările P1.5/A7 rămân obligatorii). Implementarea: tokenurile de mai jos în `client/ui.css` (numele vechi `--ember`, `--iron-*` rămân ca alias până la P1.6), semnul și emblemele Ascension în `client/ui.js` (`sigilSVG`), lumina rece și efectul Ascension în `client/render.js`, faviconul din `docs/identity/icon-32.svg`. Raport: `docs/reports/P1.3.md`. Respectă `docs/IDENTITY.md` și regulile de originalitate din `docs/ARCHITECTURE.md` (fără glugă și robă cu toiag pentru erou, fără cercuri de rune aurii sub personaje, fără doi ochi luminoși, fără Cinzel, fără buton roșu rotunjit tip „Joacă gratis”).
 
 ## Paletă
 
