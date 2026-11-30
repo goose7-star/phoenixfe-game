@@ -1,0 +1,69 @@
+# Roadmap
+
+Fiecare fază necesită **aprobarea explicită a proprietarului** înainte de start. Starea curentă: Faza 0 în lucru; fazele 1–8 neîncepute. Rebrandul „VELTHARIS – BEYOND THE ABYSS” este doar **planificat** (Faza 1); până atunci titlul rămâne „Adâncurile lui Morvan”, iar lore-ul Phoenix rămâne neschimbat până la redefinire.
+
+| Fază | Nume | Stare |
+| --- | --- | --- |
+| 0 | Bază tehnică | în lucru |
+| 1 | Fundația VELTHARIS | neîncepută |
+| 2 | Motor izometric | neîncepută |
+| 3 | Personaj | neîncepută |
+| 4 | Luptă hibridă | neîncepută |
+| 5 | Lume și temnițe | neîncepută |
+| 6 | Endgame | neîncepută |
+| 7 | Fundație online | neîncepută |
+| 8 | Lansare | neîncepută |
+
+## Faza 0 — Bază tehnică (în lucru)
+- **Scop:** build în Node, sămânță pentru `Game.rng()`, teste node:test și Playwright, test de compatibilitate a salvărilor v3, CI, `CLAUDE.md`, agenți, roadmap; revizia branch-ului `claude/wip-echipament-3d`. Detalii: `docs/MILESTONE-0.md`.
+- **Dependențe:** niciuna.
+- **Agenți:** engine, qa, game-director (docs/CI).
+- **Poartă de acceptare:** criteriile M0.1–M0.7 verificate prin rulare; CI verde; raport QA semnat pe copie curată.
+
+## Faza 1 — Fundația VELTHARIS (neîncepută)
+- **Scop:** branding „VELTHARIS – BEYOND THE ABYSS” (planificat), rolul Phoenix în noul univers, localizare (sistem de texte, mai multe limbi), migrare salvare la v4 cu migrare din v3.
+- **Dependențe:** Faza 0; decizie a proprietarului asupra lore-ului.
+- **Agenți:** game-director, ui-ux, engine, game-systems, qa.
+- **Poartă:** salvările v3 existente se migrează fără pierderi (fixture-uri); textele trec printr-un sistem de localizare; build și teste verzi.
+
+## Faza 2 — Motor izometric (neîncepută)
+- **Scop:** cameră și randare izometrică, trecerea spre structura `client/src/*`.
+- **Dependențe:** Faza 1.
+- **Agenți:** rendering, engine, ui-ux, qa.
+- **Poartă:** scenă izometrică stabilă pe telefon (țintă 60 fps), fără regresii de gameplay, teste e2e verzi.
+
+## Faza 3 — Personaj (neîncepută)
+- **Scop:** model, animații, echipament vizibil, personalizare.
+- **Dependențe:** Faza 2.
+- **Agenți:** rendering, game-systems, ui-ux, qa.
+- **Poartă:** fiecare slot de echipament e vizibil pe erou; capturi înainte/după; fără erori în consolă.
+
+## Faza 4 — Luptă hibridă (neîncepută)
+- **Scop:** combinație automat + control manual, abilități active, reacție la pericole.
+- **Dependențe:** Faza 2–3.
+- **Agenți:** combat-ai, game-systems, ui-ux, qa.
+- **Poartă:** simulări de echilibru reluate cu praguri noi aprobate; controale testate pe touch și PC.
+
+## Faza 5 — Lume și temnițe (neîncepută)
+- **Scop:** hărți noi, conținut de temnițe, boși, evenimente.
+- **Dependențe:** Faza 2, 4.
+- **Agenți:** world-design, combat-ai, rendering, qa.
+- **Poartă:** generare deterministă cu sămânță, fiecare temniță parcursă în teste automate.
+
+## Faza 6 — Endgame (neîncepută)
+- **Scop:** progres pe termen lung, trepte superioare, provocări repetabile.
+- **Dependențe:** Faza 5.
+- **Agenți:** game-systems, world-design, ui-ux, qa.
+- **Poartă:** economie verificată prin simulări de lungă durată, fără căi de progres blocate.
+
+## Faza 7 — Fundație online (neîncepută)
+- **Scop:** server Node.js, conturi, bază de date, decizie pe server pentru drop-uri, aur și întăriri.
+- **Dependențe:** Faza 1 (save v4), Faza 6.
+- **Agenți:** multiplayer, engine, qa, game-director.
+- **Poartă:** revizie de securitate; clientul nu poate falsifica progresul; teste de integrare client–server.
+
+## Faza 8 — Lansare (neîncepută)
+- **Scop:** stabilizare, performanță, monitorizare, pagină de lansare pe phoenixfe.ro.
+- **Dependențe:** Faza 7.
+- **Agenți:** game-director, qa, engine, ui-ux.
+- **Poartă:** raport QA final, aprobare scrisă a proprietarului.
