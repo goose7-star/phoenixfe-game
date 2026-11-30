@@ -897,7 +897,7 @@
     "r": 5,
     "nt": 12,
     "n": "Relic of Varkhen – Dominion",
-    "color": "#ffb347",
+    "color": "#8e1c26",
     "lore": "Varkhen a pus lanț fiecărui element. Când Ancorele s-au rupt, lanțurile au rămas, așteptând o nouă voință.",
     "pieces": {
      "weapon": {
@@ -1392,7 +1392,7 @@
    },
    "praf": {
     "n": "Abyssal Dust",
-    "c": "#7fd6e6"
+    "c": "#9aa3c7"
    },
    "cristal": {
     "n": "Silence Crystal",
@@ -1400,7 +1400,7 @@
    },
    "esenta": {
     "n": "Resonant Core",
-    "c": "#ff6a2b"
+    "c": "#a9d6e5"
    },
    "protect": {
     "n": "Warding Seal",
@@ -3139,7 +3139,7 @@
      "r": 5,
      "nt": 12,
      "n": "Relic of Varkhen – Dominion",
-     "color": "#ffb347",
+     "color": "#8e1c26",
      "lore": "Varkhen a pus lanț fiecărui element. Când Ancorele s-au rupt, lanțurile au rămas, așteptând o nouă voință.",
      "pieces": {
       "weapon": {
@@ -5398,7 +5398,7 @@
      "r": 5,
      "nt": 12,
      "n": "Relic of Varkhen – Dominion",
-     "color": "#ffb347",
+     "color": "#8e1c26",
      "lore": "Varkhen a pus lanț fiecărui element. Când Ancorele s-au rupt, lanțurile au rămas, așteptând o nouă voință.",
      "pieces": {
       "weapon": {

@@ -74,7 +74,7 @@ const SETS=[
   bonuses:{2:{stats:{maxHp:600,aps:10}},3:{powers:[P('lifesteal',6,S.sets.sange.bonus[3].lifesteal),P('cleave360',1,S.sets.sange.bonus[3].cleave360)]},
    5:{powers:[P('whirlDmg',60,S.sets.sange.bonus[5].whirlDmg),P('whirlRadius',35,S.sets.sange.bonus[5].whirlRadius),P('thorns',25,S.sets.sange.bonus[5].thorns)]}},
   awaken:{powers:[P('lifesteal',6,S.sets.sange.awaken.lifesteal),P('whirlDmg',60,S.sets.sange.awaken.whirlDmg)]}},
- {id:'morvan',r:5,nt:12,n:S.sets.morvan.n,color:'#ffb347',lore:S.sets.morvan.lore,
+ {id:'morvan',r:5,nt:12,n:S.sets.morvan.n,color:'#8e1c26',lore:S.sets.morvan.lore,
   pieces:{weapon:{wtype:'staff',n:S.sets.morvan.pieces.weapon,stats:{dmgPct:35,fire:20,cold:20,light:20}},helm:{n:S.sets.morvan.pieces.helm,stats:{maxHp:500,cdr:8,crit:4}},
    armor:{n:S.sets.morvan.pieces.armor,stats:{maxHp:700,armorPct:15,dmgPct:10}},ring:{n:S.sets.morvan.pieces.ring,stats:{fire:15,cold:15,light:15}},amulet:{n:S.sets.morvan.pieces.amulet,stats:{cdr:10,critDmg:40,maxMp:80}}},
   bonuses:{2:{stats:{fire:25,cold:25,light:25,cdr:10}},3:{powers:[P('procFireball',12,S.sets.morvan.bonus[3].procFireball),P('procChain',12,S.sets.morvan.bonus[3].procChain),P('frostVuln',25,S.sets.morvan.bonus[3].frostVuln)]},
@@ -104,8 +104,8 @@ const REBORN_BONUS=[{},
  {dmgPct:130,maxHp:2500,armorPct:40,crit:8,critDmg:50,aps:10,ms:10,gold:50,cdr:10}];
 const UPG={BONUS:[0,5,10,15,20,25,30,35,40,45,50,58,66,74,82,90],SUCC:[0,100,100,100,100,100,90,85,80,70,60,50,45,40,35,30],STONE:[0,1,1,1,2,2,2,3,3,4,4,5,6,7,8,10]};
 const STAR={MUL:[1,1.15,1.32,1.52,1.75,2.0],COST:[null,{praf:10,cristal:0,esenta:0,gold:300},{praf:25,cristal:1,esenta:0,gold:800},{praf:50,cristal:3,esenta:0,gold:2000},{praf:80,cristal:6,esenta:2,gold:5000},{praf:120,cristal:10,esenta:5,gold:12000}]};
-const MATS={stone:{n:S.mats.stone,c:'#b9c2cc'},praf:{n:S.mats.praf,c:'#7fd6e6'},cristal:{n:S.mats.cristal,c:'#b48cff'},
-  esenta:{n:S.mats.esenta,c:'#ff6a2b'},protect:{n:S.mats.protect,c:'#e8d9a8'},luck:{n:S.mats.luck,c:'#71d088'}};
+const MATS={stone:{n:S.mats.stone,c:'#b9c2cc'},praf:{n:S.mats.praf,c:'#9aa3c7'},cristal:{n:S.mats.cristal,c:'#b48cff'},
+  esenta:{n:S.mats.esenta,c:'#a9d6e5'},protect:{n:S.mats.protect,c:'#e8d9a8'},luck:{n:S.mats.luck,c:'#71d088'}};
 const ELIXIRS={eFurie:{k:'furie',n:S.elixirs.eFurie.n,d:S.elixirs.eFurie.d},eNoroc:{k:'noroc',n:S.elixirs.eNoroc.n,d:S.elixirs.eNoroc.d},eMinte:{k:'minte',n:S.elixirs.eMinte.n,d:S.elixirs.eMinte.d}};
 const SHOPS={
  negustor:{n:S.shops.negustor.n,items:[

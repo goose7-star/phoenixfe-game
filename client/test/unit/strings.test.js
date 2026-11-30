@@ -26,8 +26,15 @@ test('P1.3: față de referința P1.1, s-au schimbat DOAR textele (numerele, id-
   const now = JSON.parse(JSON.stringify(snapshot()));
   const isId = s => /^(#[0-9a-f]{3,8}|[a-z][A-Za-z0-9]*|d\d+|[a-z]+\/[a-z-]+)$/.test(s);
   const mask = v => typeof v === 'string' ? (isId(v) ? v : '·') : Array.isArray(v) ? v.map(mask) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, mask(x)])) : v;
-  assert.deepEqual(mask(now.data), mask(ref.data), 'DATA');
-  assert.deepEqual(mask(now.log), mask(ref.log), 'rezultatele tuturor acțiunilor');
+  // culorile de afișare: singurele schimbate la P1.3 sunt cele ale identității (relicva Varkhen, Resonant Core, Abyssal Dust)
+  const colors = (o, p = '', out = {}) => { if (typeof o === 'string' && /^#[0-9a-f]{3,8}$/i.test(o)) out[p] = o; else if (o && typeof o === 'object') for (const k of Object.keys(o)) colors(o[k], p + '.' + k, out); return out; };
+  const c0 = colors(ref.data), c1 = colors(now.data);
+  const changed = Object.keys(c1).filter(k => c0[k] !== c1[k]).sort();
+  assert.deepEqual(changed, ['.MATS.esenta.c', '.MATS.praf.c', '.SETS.5.color'], 'doar culorile aprobate');
+  assert.equal(c1['.SETS.5.color'], '#8e1c26'); assert.equal(c1['.MATS.esenta.c'], '#a9d6e5'); assert.equal(c1['.MATS.praf.c'], '#9aa3c7');
+  const noColor = v => typeof v === 'string' && /^#[0-9a-f]{3,8}$/i.test(v) ? '#' : Array.isArray(v) ? v.map(noColor) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, noColor(x)])) : v;
+  assert.deepEqual(noColor(mask(now.data)), noColor(mask(ref.data)), 'DATA');
+  assert.deepEqual(noColor(mask(now.log)), noColor(mask(ref.log)), 'rezultatele tuturor acțiunilor (culorile mesajelor pot urma paleta)');
   assert.deepEqual(mask(JSON.parse(now.save)), mask(JSON.parse(ref.save)), 'salvarea după scenariu');
   assert.equal(now.runSave, ref.runSave, 'salvarea după o coborâre: identică complet');
 });

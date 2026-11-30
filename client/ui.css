@@ -3,11 +3,14 @@
    (ember = action/primary, blood = HP, amethyst = magic/MP, gold = currency/legendary). */
 :root{
   color-scheme:dark;
-  --void:#09080a;--iron-0:#0e0d10;--iron-1:#151418;--iron-2:#1e1c21;--iron-3:#2a272d;--edge:#3d3a40;
-  --bronze:#8d6b3e;--bronze-hi:#c99d5c;--bone:#e2dccf;--bone-2:#aaa397;--bone-3:#716b62;
-  --ember:#ff6a2b;--ember-hi:#ff9a5c;--ember-deep:#b5401a;--blood:#b3202a;--hp:#cf3640;--hp-lo:#5e1016;
+  /* VELTHARIS (P1.3): obsidian, metal întunecat, piatră, bronz învechit, crimson pentru acțiuni, lumina rece a Abisului.
+     Numele vechi ale variabilelor (--ember, --iron-*) rămân până la P1.6; valorile sunt cele din docs/VISUAL_IDENTITY.md. */
+  --obsidian:#0b0b0e;--metal:#1c1f24;--stone:#6f6a64;--crimson:#8e1c26;--crimson-hi:#b9333f;--crimson-deep:#4e0c13;--abyss:#a9d6e5;
+  --void:var(--obsidian);--iron-0:#0f1013;--iron-1:#15171b;--iron-2:var(--metal);--iron-3:#272b31;--edge:#3a3f46;
+  --bronze:#8a6a3e;--bronze-hi:#b08a52;--bone:#e4e0d8;--bone-2:#a9a59d;--bone-3:var(--stone);
+  --ember:var(--crimson-hi);--ember-hi:#d06b74;--ember-deep:var(--crimson-deep);--blood:#b3202a;--hp:#cf3640;--hp-lo:#5e1016;
   --mp:#8a62f0;--mp-lo:#241650;--amethyst:#9b5cff;--xp:#c9b04a;--good:#71d088;--bad:#e5594d;--warn:#e9c04a;
-  --r-common:#a39e93;--r-magic:#5a92e0;--r-rare:#e6c445;--r-set:#43c27e;--r-legendary:#f07a2a;--r-reborn:#c03ad0;
+  --r-common:#a39e93;--r-magic:#5a92e0;--r-rare:#e6c445;--r-set:#43c27e;--r-legendary:#f07a2a;--r-reborn:var(--abyss);
   --gold:#e8b94a;--shard:#7fd6e6;--soul:#b48cff;
   --f-title:"Grenze Gotisch","UnifrakturCook",Georgia,serif;
   --f-head:"Grenze","Palatino Linotype",Palatino,Georgia,serif;
@@ -47,11 +50,11 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation;padding
 .btn:hover{background:#34313a;border-color:var(--bronze)}
 .btn:active{transform:translateY(1px) scale(.98)}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.btn-primary{color:#1a0b04;background:linear-gradient(180deg,#ff8a4a,var(--ember) 45%,var(--ember-deep));border-color:#ffb27a;
-  text-shadow:0 1px 0 rgba(255,200,150,.4);box-shadow:0 0 18px -4px var(--ember)}
-.btn-primary:hover{background:linear-gradient(180deg,#ffa066,#ff7a3c 45%,#c84b1f);border-color:#ffd0a8}
+.btn-primary{color:var(--bone);background:linear-gradient(180deg,var(--crimson-hi),var(--crimson) 50%,var(--crimson-deep));border-color:#cf5a66;
+  text-shadow:0 1px 0 rgba(0,0,0,.5);box-shadow:0 0 18px -6px var(--crimson-hi)}
+.btn-primary:hover{background:linear-gradient(180deg,#c9424f,#a0232f 50%,#5e0f18);border-color:#e08a92}
 .btn-danger{color:var(--bone);background:linear-gradient(180deg,#7e1a22,#4a0d12);border-color:#c4454e;position:relative;overflow:hidden}
-.btn-danger .hold{position:absolute;inset:0;background:rgba(255,120,90,.35);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.btn-danger .hold{position:absolute;inset:0;background:rgba(169,214,229,.25);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .btn-danger.is-holding .hold{transform:scaleX(1);transition:transform 1.2s linear}
 .btn-danger>span{position:relative}
 .btn-ghost{background:transparent;border-color:transparent;color:var(--bone-2)}
@@ -62,7 +65,7 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation;padding
 .btn-icon:hover{border-color:var(--bronze)}
 .btn-stone{width:56px;height:56px;display:grid;place-items:center;color:var(--ember-hi);border-radius:3px;border:1px solid #38343a;
   background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.06),transparent 40%),repeating-linear-gradient(37deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px),linear-gradient(180deg,#2a272c,#161418);
-  box-shadow:inset 0 1px 0 rgba(255,240,210,.08),inset 0 -3px 0 rgba(0,0,0,.5),0 2px 0 #000}
+  box-shadow:inset 0 1px 0 rgba(220,235,240,.08),inset 0 -3px 0 rgba(0,0,0,.5),0 2px 0 #000}
 .btn-stone svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6}
 .chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 7px;font:700 14px/1 var(--f-ui);
   background:rgba(9,8,10,.75);border:1px solid var(--edge);border-radius:var(--r);white-space:nowrap}
@@ -92,14 +95,14 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation;padding
 .crest-wrap{position:relative;flex:none}
 .crest{--n:9px;--c:var(--bronze);width:46px;height:46px;display:grid;place-items:center;font:700 20px/1 var(--f-head);color:var(--bronze-hi);padding-top:6px}
 .crest small{position:absolute;top:4px;left:0;right:0;text-align:center;font:600 8px/1 var(--f-head);letter-spacing:.12em;color:var(--bone-3)}
-.reborn-badge{position:absolute;right:-6px;bottom:-6px;min-width:20px;height:20px;padding:0 3px;display:grid;place-items:center;
-  font:700 10px/1 var(--f-head);color:#fff;background:var(--set-c,var(--r-reborn));transform:rotate(45deg);border:1px solid #000;box-shadow:0 0 8px var(--set-c,var(--r-reborn))}
-.reborn-badge>span{transform:rotate(-45deg)}
+.reborn-badge{position:absolute;right:-9px;bottom:-9px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle,rgba(11,11,14,.95) 55%,rgba(11,11,14,0) 72%);filter:drop-shadow(0 0 4px rgba(169,214,229,.35))}
+.reborn-badge>span{display:grid;place-items:center}
 .hud-wallet{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 .hud-top .xp-line{grid-column:1/-1}
 .quota{--v:0;grid-column:1/-1;position:relative;height:30px;display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:0 12px;background:rgba(12,11,14,.86);border:1px solid var(--edge);overflow:hidden;transition:height .3s var(--heavy)}
-.quota::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,106,43,.05),rgba(255,106,43,.38));transform-origin:left;transform:scaleX(var(--v));transition:transform .3s var(--ease)}
+.quota::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(142,28,38,.08),rgba(185,51,63,.45));transform-origin:left;transform:scaleX(var(--v));transition:transform .3s var(--ease)}
 .quota>*{position:relative}
 .quota .count{font:700 15px/1 var(--f-head);letter-spacing:.04em;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .quota .count b{color:var(--ember)}
@@ -122,21 +125,21 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation;padding
 .skill .k{position:absolute;z-index:3;left:4px;bottom:3px;font:700 9px/1 var(--f-ui);color:var(--bone-3)}
 .skill .n{position:absolute;z-index:3;right:4px;bottom:3px;font:800 11px/1 var(--f-ui);color:var(--bone)}
 .skill.is-auto{--c:var(--ember)}
-.skill.is-auto::before{content:"";position:absolute;inset:4px;border:1px dashed rgba(255,106,43,.7);border-radius:50%;animation:spin 6s linear infinite;z-index:0}
+.skill.is-auto::before{content:"";position:absolute;inset:4px;border:1px dashed rgba(185,51,63,.75);border-radius:50%;animation:spin 6s linear infinite;z-index:0}
 .skill .pip{position:absolute;z-index:3;top:3px;left:4px;font:800 9px/1 var(--f-head);color:var(--ember)}
 .skill.is-locked{opacity:.35}
 .skill.no-mana svg{color:var(--mp);opacity:.6}
 .skill.is-ready{animation:ready .5s var(--ease)}
 .hud-ctrl{display:flex;flex-direction:column;gap:6px}
 .toggle{min-width:44px;height:44px;padding:0 8px;font:700 12px/1 var(--f-head);letter-spacing:.1em;color:var(--bone-3);background:rgba(14,13,16,.88);border:1px solid var(--edge);border-radius:var(--r)}
-.toggle[aria-pressed="true"]{color:#1a0b04;background:var(--ember);border-color:#ffb27a;box-shadow:0 0 14px -2px var(--ember)}
+.toggle[aria-pressed="true"]{color:var(--bone);background:var(--crimson);border-color:#cf5a66;box-shadow:0 0 14px -2px var(--ember)}
 .toggle.speed[data-x="2"]{color:var(--bone);border-color:var(--bronze-hi)}
 .toast-stack{position:fixed;left:50%;top:calc(var(--safe-t) + 128px);transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
 .toast{padding:6px 12px;background:rgba(9,8,10,.88);border:1px solid var(--edge);font:600 14px/1.2 var(--f-ui);text-align:center;animation:toast 2.8s var(--ease) forwards}
 .announce{position:fixed;left:0;right:0;top:34%;z-index:29;text-align:center;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s var(--ease);padding:0 16px}
 .announce.on{opacity:1;transform:none}
-.announce .big{font:800 clamp(28px,7vw,54px)/1 var(--f-title);color:var(--bone);text-shadow:0 3px 0 #000,0 0 30px rgba(255,106,43,.35);text-wrap:balance}
-.announce .sub{margin-top:8px;font:600 13px/1 var(--f-head);letter-spacing:.2em;text-transform:uppercase;color:var(--ember-hi)}
+.announce .big{font:800 clamp(28px,7vw,54px)/1 var(--f-title);color:var(--bone);text-shadow:0 3px 0 #000,0 0 30px rgba(169,214,229,.28);text-wrap:balance}
+.announce .sub{margin-top:8px;font:600 13px/1 var(--f-head);letter-spacing:.2em;text-transform:uppercase;color:var(--abyss)}
 
 /* ---------- sheet ---------- */
 .scrim{position:fixed;inset:0;background:rgba(5,4,6,.6);z-index:20;animation:fade .2s}
@@ -183,7 +186,7 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation;padding
 .hero-layout{display:grid;gap:var(--s5)}
 .doll{display:grid;grid-template-columns:repeat(3,72px);grid-auto-rows:72px;gap:8px;justify-content:center;
   grid-template-areas:"helm fig amulet" "weapon fig ring" "gloves armor boots"}
-.doll .figure{grid-area:fig;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(255,106,43,.13),transparent 70%);--n:10px}
+.doll .figure{grid-area:fig;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(169,214,229,.10),transparent 70%);--n:10px}
 .doll .figure .lvl{font:800 34px/1 var(--f-title);color:var(--bone)}
 .doll .figure .lbl{font:600 10px/1.3 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--bone-3)}
 .slot{--c:var(--edge);--n:6px;display:grid;place-items:center;color:var(--bone-3)}
@@ -300,7 +303,7 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation;padding
 .switch[aria-checked="true"]::after{transform:translateX(22px);background:var(--ember);box-shadow:0 0 10px var(--ember)}
 
 /* Renaștere */
-.reborn-hero{--set-c:var(--r-reborn);position:relative;padding:var(--s5) var(--s4);overflow:hidden;--n:12px;margin-bottom:var(--s4)}
+.reborn-hero{--set-c:var(--abyss);position:relative;padding:var(--s5) var(--s4);overflow:hidden;--n:12px;margin-bottom:var(--s4)}
 .reborn-hero::before{content:"";position:absolute;right:-20%;top:-40%;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--set-c) 45%,transparent),transparent 65%);animation:breathe 4s ease-in-out infinite}
 .reborn-hero>*{position:relative}
 .reborn-hero .nums{font:800 60px/1 var(--f-title);display:flex;align-items:center;gap:14px}
@@ -317,10 +320,10 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation;padding
 /* reward / death / title overlays */
 .ambient{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .ambient::before{content:"";position:absolute;width:70vmax;height:70vmax;right:-22vmax;top:-26vmax;border-radius:50%;background:radial-gradient(circle,rgba(155,92,255,.22),rgba(155,92,255,.05) 45%,transparent 70%);animation:breathe 7s ease-in-out infinite}
-.mote{--x:50%;--d:9s;--dl:0s;--s:3px;position:absolute;left:var(--x);bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:var(--mc,#d9b8ff);box-shadow:0 0 6px var(--mc,#b98cff);opacity:0;animation:mote var(--d) linear var(--dl) infinite}
-.mote.ember{--mc:#ffb27a}
+.mote{--x:50%;--d:9s;--dl:0s;--s:3px;position:absolute;left:var(--x);bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:var(--mc,#8fb3c4);box-shadow:0 0 6px var(--mc,#6f95a8);opacity:0;animation:mote var(--d) linear var(--dl) infinite}
+.mote.ember{--mc:var(--abyss)}
 .overlay{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;padding:calc(var(--safe-t) + 28px) max(16px,var(--safe-r)) calc(var(--safe-b) + 16px) max(16px,var(--safe-l));
-  background:radial-gradient(80% 50% at 50% 40%,rgba(255,106,43,.12),transparent 70%),rgba(6,5,7,.9);animation:fade .3s;overflow:auto}
+  background:radial-gradient(80% 50% at 50% 40%,rgba(169,214,229,.08),transparent 70%),rgba(6,6,8,.92);animation:fade .3s;overflow:auto}
 .overlay>*:not(.ambient){position:relative;z-index:1}
 .overlay h1{margin:0 0 6px;font:800 46px/1 var(--f-title);letter-spacing:.02em}
 .overlay .sub{color:var(--bone-2);margin-bottom:var(--s5);font-size:15px}
@@ -341,9 +344,18 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation;padding
   padding:0 max(20px,var(--safe-r)) calc(var(--safe-b) + 32px) max(20px,var(--safe-l));
   background:radial-gradient(120% 80% at 70% 30%,transparent 25%,rgba(6,5,7,.92) 85%)}
 .title-screen>*:not(.ambient){position:relative;z-index:1}
-.title-screen .tag{font:600 12px/1 var(--f-head);letter-spacing:.3em;text-transform:uppercase;color:var(--bronze-hi)}
-.title-screen h1{margin:10px 0 8px;font:800 clamp(52px,12vw,112px)/.9 var(--f-title);color:var(--bone);text-shadow:0 2px 0 #000,0 0 40px rgba(255,106,43,.25);animation:title-in 1.4s var(--ease) both}
-.title-screen h1 span{display:block;font-size:.6em;color:var(--ember);padding-left:.4em}
+.title-screen .tag{font:600 12px/1.4 var(--f-head);letter-spacing:.3em;text-transform:uppercase;color:var(--abyss);margin:4px 0 10px}
+.title-screen h1{margin:10px 0 8px;font:700 clamp(48px,10vw,100px)/.95 var(--f-head);letter-spacing:.14em;color:var(--bone);text-shadow:0 2px 0 #000,0 0 40px rgba(169,214,229,.18);animation:title-in 1.4s var(--ease) both}
+.title-screen h1 span{display:block;margin-top:.35em;font:600 .24em/1 var(--f-head);letter-spacing:.42em;color:var(--stone);text-transform:uppercase}
+/* semnul VELTHARIS (Ancora ruptă) deasupra wordmark-ului; motivul B ca fundal cu contrast scăzut */
+.title-screen .sigil{width:clamp(64px,9vw,96px);margin:0 0 4px;filter:drop-shadow(0 0 18px rgba(169,214,229,.15));animation:title-in 1.4s var(--ease) both}
+.title-screen .sigil svg{display:block;width:100%;height:auto}
+.title-screen>.motif-b{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.16}
+.title-screen .motif-b svg{position:absolute;right:-4%;top:6%;width:min(70vw,900px);height:auto}
+.reborn-badge svg{width:22px;height:22px}
+.reborn-hero .emblem{width:120px;flex:none}
+.reborn-hero .emblem svg{display:block;width:100%;height:auto}
+.reborn-hero .nums{font:700 34px/1 var(--f-head);letter-spacing:.12em}
 .title-screen .blurb{max-width:42ch;color:var(--bone-2);font-size:15px;margin:0 0 6px}
 .title-screen .divider{height:9px;width:min(320px,80vw);background:var(--divider) center/100% 9px no-repeat;margin:12px 0 4px}
 .title-menu{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:2px;max-width:340px}

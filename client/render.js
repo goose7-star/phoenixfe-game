@@ -10,11 +10,11 @@ let dying=[];
 /* ---------- theme moods ---------- */
 const MOODS=[
  {name:'salt', bg:0x0b0a0a, fog:0x15120f, dens:.015, sky:0x8a8090, ground:0x14100c, hemi:.6, key:0xe8dccf, keyI:.45,
-  heroL:0xffb070, torch:0xffa860, floor:0x4a453f, floor2:0x413c36, wall:0x6e665c, wallTop:0x857c70, acc:0xf3e6ea},
+  heroL:0xc6dce4, torch:0xffa860, floor:0x4a453f, floor2:0x413c36, wall:0x6e665c, wallTop:0x857c70, acc:0xf3e6ea},
  {name:'forge', bg:0x0c0605, fog:0x180a06, dens:.016, sky:0x5a2a18, ground:0x120403, hemi:.6, key:0xff8a4a, keyI:.36,
-  heroL:0xffd2a0, torch:0xff5a1a, floor:0x262019, floor2:0x1f1a14, wall:0x35302c, wallTop:0x433c36, acc:0xff4a12},
+  heroL:0xd2dcde, torch:0xff5a1a, floor:0x262019, floor2:0x1f1a14, wall:0x35302c, wallTop:0x433c36, acc:0xff4a12},
  {name:'frozen', bg:0x060b10, fog:0x0d1a24, dens:.014, sky:0x9fc4e0, ground:0x0a1018, hemi:.62, key:0xd6ecff, keyI:.62,
-  heroL:0xffe0b8, torch:0x6fc8ff, floor:0x2b3a46, floor2:0x26333e, wall:0x4a6274, wallTop:0x5b7489, acc:0x7fd6e6},
+  heroL:0xcfe8f2, torch:0x6fc8ff, floor:0x2b3a46, floor2:0x26333e, wall:0x4a6274, wallTop:0x5b7489, acc:0x7fd6e6},
 ];
 const RCOL={common:'#a8a29a',magic:'#5a92e0',rare:'#e6c445',set:'#43c27e',legendary:'#f07a2a',reborn:'#c03ad0'};
 
@@ -34,7 +34,7 @@ function setupShared(){
     arrow:shared(MS(0xd9cfb8)),tip:shared(MS(0xe8e8e8,{metalness:.7})),tipE:shared(MB(0xff6a5a)),
     fire:shared(MB(0xffc060)),fireG:shared(MB(0xff6a20,{...add,opacity:.45})),bolt:shared(MB(0xeee6ff)),boltG:shared(MB(0x9a7aff,{...add,opacity:.45})),
     orb:shared(MB(0xe2ccff)),orbG:shared(MB(0xa060ff,{...add,opacity:.5})),shard:shared(MS(0xcfeeff,{emissive:0x3a7aa0,roughness:.2})),
-    lanternG:shared(MB(0xff9a3a,{...add,opacity:.35})),
+    lanternG:shared(MB(0x8fd0e6,{...add,opacity:.35})),
   };
   SH.pool=shared(new THREE.MeshBasicMaterial({map:poolTex(),...add}));
   SH.fire=SH.fire;SH.flame=shared(MB(0xffa030,{...add,opacity:.8,side:THREE.DoubleSide}));SH.flame2=shared(MB(0xff4a10,{...add,opacity:.5,side:THREE.DoubleSide}));
@@ -46,13 +46,16 @@ function MS(c,o={}){return new THREE.MeshStandardMaterial({color:c,roughness:.8,
 function MB(c,o={}){return new THREE.MeshBasicMaterial({color:c,...o})}
 function MT(c,o={}){return new THREE.MeshToonMaterial({color:c,gradientMap:TOON_GRAD,...o})}
 function radialTex(inner,outer){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,inner);gr.addColorStop(1,outer);g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
-function poolTex(){ // warm phoenix-ember light pool with faint feather strokes
+function poolTex(){ // lumina rece a fragmentului Abisului, cu fisuri (VELTHARIS: fără pene, fără foc)
   const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.translate(128,128);
-  const gr=g.createRadialGradient(0,0,0,0,0,128);gr.addColorStop(0,'rgba(255,200,120,.55)');gr.addColorStop(.6,'rgba(255,140,60,.18)');gr.addColorStop(1,'rgba(255,120,40,0)');
+  const gr=g.createRadialGradient(0,0,0,0,0,128);gr.addColorStop(0,'rgba(190,230,242,.42)');gr.addColorStop(.6,'rgba(110,170,200,.14)');gr.addColorStop(1,'rgba(80,140,180,0)');
   g.fillStyle=gr;g.beginPath();g.arc(0,0,128,0,7);g.fill();
-  g.strokeStyle='rgba(255,190,110,.10)';g.lineWidth=2;
-  for(let i=0;i<7;i++){g.save();g.rotate(i/7*Math.PI*2);g.beginPath();g.moveTo(14,0);g.quadraticCurveTo(60,-18,96,0);g.quadraticCurveTo(60,14,14,0);g.stroke();
-    for(let k=0;k<5;k++){const x=30+k*12;g.beginPath();g.moveTo(x,0);g.lineTo(x+8,-9+k);g.moveTo(x,0);g.lineTo(x+8,8-k);g.stroke()}g.restore()}
+  g.strokeStyle='rgba(205,240,250,.16)';g.lineWidth=1.6;g.lineJoin='round';
+  let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<7;i++){const a0=i/7*Math.PI*2-Math.PI/2;let x=Math.cos(a0)*10,y=Math.sin(a0)*10;g.beginPath();g.moveTo(x,y);
+    for(let k=1;k<=6;k++){const a=a0+(r()-.5)*.5,d=10+k*15;x=Math.cos(a)*d;y=Math.sin(a)*d;g.lineTo(x,y);
+      if(k===3){g.moveTo(x,y);const b=a+(r()<.5?-.6:.6);g.lineTo(x+Math.cos(b)*18,y+Math.sin(b)*18);g.moveTo(x,y)}}
+    g.stroke()}
   return new THREE.CanvasTexture(c);
 }
 function portalTex(){ // violet swirl rift (not a rune circle)
@@ -84,7 +87,7 @@ function setupLights(){
   sun=new THREE.DirectionalLight(0xc8d4ff,.5);sun.castShadow=true;
   const sm=Math.min(innerWidth,innerHeight)<700?1024:2048;sun.shadow.mapSize.set(sm,sm);
   Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:45});sun.shadow.bias=-.0006;scene.add(sun,sun.target);
-  heroLight=new THREE.PointLight(0xffb070,1.5,12,2);scene.add(heroLight);
+  heroLight=new THREE.PointLight(0xc6dce4,1.5,12,2);scene.add(heroLight);
   poolLights=[0,1,2,3].map(()=>{const l=new THREE.PointLight(0xff8a3a,0,7,2);scene.add(l);return l});
   bossLight=new THREE.PointLight(0xe0434d,0,9,2);scene.add(bossLight);
 }
@@ -185,7 +188,7 @@ let lanFlame=null,lanGlow=null,wings=null,rebornFx=null;
 let hero=null,heroPivot=null,heroW='',heroMats=[],pool=null,shadowDisc=null;
 function setupHero(){
   const g=new THREE.Group();
-  const iron=MT(0x6f7884),ironD=MT(0x434a55),cape=MT(0x1f5a63),capeD=MT(0x163f46),leather=MT(0x5a3a24),gold=MT(0xd8a84a,{emissive:0x2a1a00});
+  const iron=MT(0x6f7884),ironD=MT(0x434a55),cape=MT(0x1f5a63),capeD=MT(0x163f46),leather=MT(0x5a3a24),gold=MT(0x8a6a3e,{emissive:0x140e05});
   pool=mk(GEO.plane,SH.pool,3.2,3.2,1,0,.03,0,false);pool.rotation.x=-Math.PI/2;scene.add(pool);
   g.add(tk(GEO.sph,leather,.13,.1,.15,.03,.08,.12),tk(GEO.sph,leather,.13,.1,.15,.03,.08,-.12));
   g.add(tk(GEO.sph,cape,.36,.34,.36,0,.38,0));
@@ -197,19 +200,16 @@ function setupHero(){
   head.add(tk(GEO.sph,iron,.3,.29,.3));
   head.add(tk(GEO.box,ironD,.08,.09,.42,.25,-.02,0,.02));
   head.add(tk(GEO.cone,gold,.06,.2,.06,0,.32,0,.02));
-  const eyeM=MB(0xff5a1f);head.add(mk(GEO.box,eyeM,.03,.022,.24,.3,-.02,0,false));
+  const eyeM=MB(0xa9d6e5);head.add(mk(GEO.box,eyeM,.03,.022,.24,.3,-.02,0,false));
   head.add(mk(GEO.sph,SH.lanternG,.11,.07,.2,.31,-.02,0,false));
   g.add(tk(GEO.sph,cape,.27,.22,.3,-.12,.78,0,.03));
   const lan=new THREE.Group();lan.position.set(.05,.3,.34);g.add(lan);
-  lan.add(tk(GEO.box,ironD,.1,.13,.1,0,0,0,.02));lanFlame=mk(GEO.cone,MB(0xffc36a),.04,.09,.04,0,0,0,false);lanGlow=mk(GEO.sph,SH.lanternG,.14,.14,.14,0,0,0,false);lan.add(lanFlame,lanGlow);
+  lan.add(tk(GEO.box,ironD,.1,.13,.1,0,0,0,.02));lanFlame=mk(GEO.cone,MB(0xd6f2fa),.04,.09,.04,0,0,0,false);lanGlow=mk(GEO.sph,SH.lanternG,.14,.14,.14,0,0,0,false);lan.add(lanFlame,lanGlow);
   g.add(tk(GEO.sph,ironD,.1,.1,.1,.1,.48,-.36));
   heroPivot=new THREE.Group();heroPivot.position.set(.1,.48,.36);g.add(heroPivot);
   heroPivot.add(tk(GEO.sph,ironD,.1,.1,.1));
   hero=g;heroMats=regMats(g);scene.add(g);
-  // flame wings (hidden until Renaștere / level-up)
-  wings=new THREE.Group();wings.position.set(-.15,.6,0);
-  for(const s of [-1,1]){const w=new THREE.Group();for(let i=0;i<5;i++){const f=mk(GEO.cone,i%2?SH.flame2:SH.flame,.09,.7-i*.08,.09,0,.32-i*.03,0,false);f.rotation.x=s*(.5+i*.22);w.add(f)}w.position.z=s*.25;w.userData.s=s;wings.add(w)}
-  wings.visible=false;g.add(wings);
+  // VELTHARIS: fără aripi (interzise de identitate); efectul Ascension e în startPhoenix (nume tehnic păstrat până la P1.6)
   shadowDisc=mk(GEO.plane,SH.shadow,.9,.9,1,0,.02,0,false);shadowDisc.rotation.x=-Math.PI/2;scene.add(shadowDisc);
   const sw=new THREE.Mesh(new THREE.CircleGeometry(1,28,-.9,1.8),MB(0xf2ead8,{transparent:true,opacity:.25,side:THREE.DoubleSide,depthWrite:false}));
   sw.geometry.userData.own=true;sw.visible=false;scene.add(sw);hero.userData.swing=sw;hero.userData.arc=1.8;
@@ -217,11 +217,11 @@ function setupHero(){
 }
 function buildWeapon(w){
   while(heroPivot.children.length>1)disposeObj(heroPivot.children[1]);
-  const h=new THREE.Group();heroPivot.add(h);const steel=MT(0xc9ccd1),wood=MT(0x7a5530),gold=MT(0xd8a84a);
+  const h=new THREE.Group();heroPivot.add(h);const steel=MT(0xc9ccd1),wood=MT(0x7a5530),gold=MT(0x8a6a3e);
   if(w==='sword')h.add(tk(GEO.box,steel,.72,.035,.1,.46,0,0,.03),tk(GEO.box,gold,.05,.06,.3,.1,0,0,.02),tk(GEO.box,wood,.14,.05,.05,.02,0,0,.02));
   else if(w==='axe')h.add(tk(GEO.box,wood,.85,.05,.05,.36,0,0,.02),tk(GEO.box,steel,.18,.04,.36,.72,0,.08,.03));
   else if(w==='bow'){const b=tk(GEO.half,wood,.42,.42,.6,.12,.05,0,.02);b.rotation.z=-Math.PI/2;h.add(b);h.add(mk(GEO.box,MB(0xdddddd),.01,.84,.01,.12,.05,0,false))}
-  else{const s=tk(GEO.cyl,wood,.03,1.15,.03,.35,0,0,.02);s.rotation.z=Math.PI/2;h.add(s,mk(GEO.sph,MB(0xffb347),.08,.08,.08,.95,0,0,false),mk(GEO.sph,SH.lanternG,.2,.2,.2,.95,0,0,false))}
+  else{const s=tk(GEO.cyl,wood,.03,1.15,.03,.35,0,0,.02);s.rotation.z=Math.PI/2;h.add(s,mk(GEO.sph,MB(0xa9d6e5),.08,.08,.08,.95,0,0,false),mk(GEO.sph,SH.lanternG,.2,.2,.2,.95,0,0,false))}
   heroW=w;heroMats=regMats(hero);
 }
 
@@ -324,21 +324,23 @@ function buildFx(f){
     const pill=mk(GEO.cyl,MB(0xb070ff,{...add,opacity:.35}),.35,2,.35,0,1,0,false);g.add(pill);g.position.set(f.x/T,0,f.y/T);scene.add(g);return {m:g,disc,pill};
   }
   if(f.type==='levelup'){startPhoenix(.5);
-    const g=new THREE.Group();const ring=mk(GEO.plane,new THREE.MeshBasicMaterial({map:SH.pool.map,...add,color:0xff6a2b}),1,1,1,0,.05,0,false);ring.rotation.x=-Math.PI/2;
-    const pill=mk(GEO.cyl,MB(0xffc860,{...add,opacity:.4}),.6,3,.6,0,1.5,0,false);g.add(ring,pill);g.position.set(f.x/T,0,f.y/T);scene.add(g);return {m:g,ring,pill};
+    const g=new THREE.Group();const ring=mk(GEO.plane,new THREE.MeshBasicMaterial({map:SH.pool.map,...add,color:0xa9d6e5}),1,1,1,0,.05,0,false);ring.rotation.x=-Math.PI/2;
+    const pill=mk(GEO.cyl,MB(0x9fd3e6,{...add,opacity:.3}),.6,3,.6,0,1.5,0,false);g.add(ring,pill);g.position.set(f.x/T,0,f.y/T);scene.add(g);return {m:g,ring,pill};
   }
   const m=mk(GEO.ring,MB(new THREE.Color(f.c||'#ffffff'),add),1,1,1,f.x/T,.08,f.y/T,false);m.rotation.x=-Math.PI/2;scene.add(m);return {m};
 }
 
-/* ---------- phoenix fx ---------- */
+/* ---------- Ascension fx (VELTHARIS) ---------- */
+// Nume tehnic păstrat până la P1.6 (startPhoenix); efectul: fisuri de lumină rece în sol, o coloană rece subțire,
+// un vârtej întunecat al Abisului și particule care urcă. Fără foc, cenușă, pene sau aripi.
 function startPhoenix(scale){
   if(rebornFx)disposeObj(rebornFx.m);
   const g=new THREE.Group();const add={transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide};
-  const core=mk(GEO.cyl,MB(0xffd27a,{...add,opacity:.6}),.35*scale,4*scale,.35*scale,0,2*scale,0,false);
-  const outer=mk(GEO.cone,MB(0xff5a10,{...add,opacity:.45}),.9*scale,4.5*scale,.9*scale,0,2.25*scale,0,false);
-  const ring=mk(GEO.plane,new THREE.MeshBasicMaterial({map:SH.pool.map,...add,color:0xff5a1a,opacity:.9}),1,1,1,0,.05,0,false);ring.rotation.x=-Math.PI/2;
+  const core=mk(GEO.cyl,MB(0xbfe6f2,{...add,opacity:.45}),.12*scale,4*scale,.12*scale,0,2*scale,0,false);
+  const outer=mk(GEO.cone,MB(0x2c5b78,{...add,opacity:.35}),.9*scale,4.5*scale,.9*scale,0,2.25*scale,0,false);
+  const ring=mk(GEO.plane,new THREE.MeshBasicMaterial({map:SH.pool.map,...add,color:0xa9d6e5,opacity:.9}),1,1,1,0,.05,0,false);ring.rotation.x=-Math.PI/2;
   g.add(core,outer,ring);scene.add(g);
-  const ash=[];for(let i=0;i<Math.round(40*scale);i++)ash.push({a:Math.random()*7,r:rnd(.2,1.2)*scale,y:rnd(0,.5),vy:rnd(1,3)*scale,c:Math.random()<.5?0xffb040:0x8a8078});
+  const ash=[];for(let i=0;i<Math.round(40*scale);i++)ash.push({a:Math.random()*7,r:rnd(.2,1.2)*scale,y:rnd(0,.5),vy:rnd(1,3)*scale,c:Math.random()<.5?0x7fb8cc:0x3c4a5a});
   rebornFx={m:g,core,outer,ring,t:0,dur:scale>.8?2.4:1.3,scale,ash};
 }
 R.playReborn=function(){startPhoenix(1)};
@@ -405,9 +407,8 @@ R.frame=function(dt,Game){
     f.core.scale.y=4*f.scale*rise;f.core.position.y=2*f.scale*rise;f.core.material.opacity=.6*fade;
     f.outer.scale.y=4.5*f.scale*rise;f.outer.position.y=2.25*f.scale*rise;f.outer.material.opacity=.45*fade;f.outer.rotation.y=now*2;
     const rr=.5+k*3*f.scale;f.ring.scale.set(rr,rr,1);f.ring.material.opacity=.9*(1-k);
-    wings.visible=k<.85;if(wings.visible){const op=Math.sin(Math.min(1,k/.85)*Math.PI);wings.scale.setScalar((.6+op*.7)*Math.max(.6,f.scale));wings.children.forEach(w=>w.rotation.x=w.userData.s*(.3+Math.sin(now*14)*.15));}
     for(const a of f.ash){a.y+=a.vy*dt;a.a+=dt*.8}
-    if(k>=1){disposeObj(f.m);rebornFx=null;wings.visible=false}}
+    if(k>=1){disposeObj(f.m);rebornFx=null}}
   // enemies
   reconcile('enemy',Game.enemies,e=>e.boss?buildBoss(e):buildEnemy(e),(e,o)=>{
     const m=o.m;let y=0,sc=1;

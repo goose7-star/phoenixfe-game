@@ -34,21 +34,47 @@ const IC={
   t_dung:sv('M3 21V9l9-6 9 6v12|M9 21v-6h6v6|M3 21h18'),t_hero:sv('M6 20v-8a6 6 0 0 1 12 0v8|M6 13h12|M10 16h4'),
   t_bag:sv('M5 8h14l-1 13H6z|M9 8V6a3 3 0 0 1 6 0v2|M8 13h8'),t_forge:sv('M3 9h12l4 3H3z|M7 12v4h6v-4|M5 20h10|M17 6l2-2|M14 5l1-2'),
   t_shop:sv('M4 9l2-5h12l2 5|M4 9h16v11H4z|M9 20v-6h6v6'),t_skills:sv('M13 2L5 13h6l-2 9 9-12h-6z'),
-  t_reborn:sv('M12 21c-2-3-6-5-6-10a6 6 0 0 1 12 0c0 5-4 7-6 10z|M12 7c-1 2 2 3 0 6|M5 13c-2-1-3-3-3-5 2 0 4 1 5 3|M19 13c2-1 3-3 3-5-2 0-4 1-5 3'),
+  // Ascension: heptagonul cu latura de jos ruptă (NUL'KAR) și punctul de lumină rece de dedesubt
+  t_reborn:sv('M9.4 19.3L3.9 14.2 5 6.6 12 2.9 19 6.6 20.1 14.2 14.6 19.3|c:cx="12" cy="22" r="1.1"'),
   t_set:sv('M4 7h16|M4 12h16|M4 17h16|c:cx="9" cy="7" r="2"|c:cx="15" cy="12" r="2"|c:cx="8" cy="17" r="2"'),
   // mats
   stone:sv('M5 15l3-8 8-2 4 7-4 7-8 1z|M8 7l4 6 8-1|M12 13l-4 7'),praf:sv('M12 3v4|M12 17v4|M3 12h4|M17 12h4|M6 6l2.5 2.5|M15.5 15.5L18 18|M18 6l-2.5 2.5|M8.5 15.5L6 18|c:cx="12" cy="12" r="2"'),
-  cristal:sv('M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z'),esenta:sv('M5 20c4-1 10-6 14-16-6 2-11 7-13 13|M9 15l3-3|M7 18l-2 3'),
+  cristal:sv('M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z'),esenta:sv('M12 3.5l6.6 3.2 1.6 7.1-4.6 5.7H8.4l-4.6-5.7 1.6-7.1z|c:cx="12" cy="12" r="2.6"'), // Resonant Core: un miez în heptagon
   protect:sv('M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z'),luck:sv('M6 4c-3 4-3 12 6 16 9-4 9-12 6-16|M6 4v6|M18 4v6'),
   gold:sv('c:cx="12" cy="12" r="8"|M12 7v10|M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4'),
   elixir:sv('M10 3h4|M10 3v4l-4 5v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7l-4-5V3|M6 14h12'),
   scroll:sv('M6 4h11a3 3 0 0 1 0 6H6|M6 4a3 3 0 0 0 0 6v8a2 2 0 0 0 2 2h10V10'),box:sv('M3 8l9-5 9 5v8l-9 5-9-5z|M3 8l9 5 9-5|M12 13v8'),
   refresh:sv('M20 12a8 8 0 1 1-2.3-5.7|M20 4v4h-4'),
 };
-const PHOENIX_C=['#8a8590','#ff6a2b','#e9bf5f','#f4f1ea','#6fc8ff','#b98cff'];
-const phoenix=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${c}" d="M12 3c1.2 2.4.6 4.2-.2 5.6 1.8-.8 3.6-2.6 4.2-5 2.2 2.8 2.6 6 1.2 8.6 1.8-.6 3.4-1.8 4.6-3.6.2 4.6-2.6 8.2-6.6 9.4l1.4 3.2-2.8-1.6-1 2.4-1-2.4-2.8 1.6 1.4-3.2C6.4 16.8 3.6 13.2 3.8 8.6 5 10.4 6.6 11.6 8.4 12.2 7 9.6 7.4 6.4 9.6 3.6c.6 2.4 1.4 3.4 2.4 4.2C11.4 6.4 11.2 4.8 12 3z"/></svg>`;
+/* ---------- semnul VELTHARIS și emblema Ascension (docs/identity/SYMBOL-SPEC.md) ----------
+   Heptagon cu 7 noduri (cele Șapte Ancore), primul sus, în sensul acelor de ceasornic; latura 4 (jos) e ruptă: NUL'KAR.
+   Emblema: latura fiecărui Suveran se aprinde la treapta la care se deschide relicva lui; NUL'KAR nu se aprinde niciodată. */
+const SG={bronze:'#8a6a3e',lit:'#b08a52',unlit:'#2a2724',nul:'#4a5a62',cold:'#a9d6e5',bg:'#0b0b0e'};
+const EDGE_TIER={1:0,2:1,3:2,5:3,6:4,7:5}; // latura -> treapta R: DRAEVOR, ITHRAEL, AURETH, (NUL'KAR), MALTHERON, SYRELATH, VARKHEN
+const f1=n=>n.toFixed(1);
+function hept(cx,cy,R){return [...Array(7)].map((_,i)=>{const a=(-90+i*360/7)*Math.PI/180;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]})}
+// tier=null: semnul (toate laturile în bronz, ca în direcția A); tier=0..5: emblema Ascension. small: fără noduri, linii groase.
+function sigilSVG(tier,small){
+  const N=hept(50,46,small?38:34),w=small?9:5,L=(a,b,c,ww,ex)=>`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${c}" stroke-width="${ww}" stroke-linecap="round"${ex||''}/>`;
+  let h='';const lit=new Set();
+  for(let e=1;e<=7;e++){const a=N[e-1],b=N[e%7];
+    if(e===4){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],k=small?.55:.7,pa=[a[0]+(m[0]-a[0])*k,a[1]],pb=[b[0]+(m[0]-b[0])*k,b[1]];
+      const c=tier==null?SG.bronze:SG.nul,ex=tier==null||small?'':' stroke-dasharray="1 7"';
+      h+=L(a,pa,c,tier==null?w:(small?w*.55:w*.7),ex)+L(b,pb,c,tier==null?w:(small?w*.55:w*.7),ex);
+      if(small)h+=`<circle cx="50" cy="${f1(m[1]+12)}" r="5" fill="${SG.cold}"/>`;
+      else h+=L([50,m[1]+6],[50,m[1]+22],SG.cold,2.5,' stroke-dasharray="2 5"')+`<circle cx="50" cy="${f1(m[1]+28)}" r="4" fill="${SG.cold}"/>`;
+      continue}
+    const on=tier==null||EDGE_TIER[e]<=tier;if(on){lit.add(e-1);lit.add(e%7)}
+    h+=L(a,b,tier==null?SG.bronze:(on?SG.lit:SG.unlit),w)}
+  if(!small)N.forEach((p,i)=>{h+=`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="6.5" fill="${SG.bg}" stroke="${tier==null||lit.has(i)?(tier==null?SG.bronze:SG.lit):SG.unlit}" stroke-width="3.2"/>`});
+  return `<svg viewBox="0 0 100 ${small?100:110}" aria-hidden="true" focusable="false">${h}</svg>`;
+}
+// motivul B (fundalul ecranului de titlu): șapte lanțuri care coboară spre un punct; contrast scăzut
+const MOTIF_B=(()=>{let h='';const xs=[200,333,466,599,732,865,998];xs.forEach((x,i)=>{h+=`<line x1="${x}" y1="${130-Math.abs(3-i)*-10}" x2="600" y2="560" stroke="#24221f" stroke-width="10" stroke-linecap="round"${i===6?' stroke-dasharray="20 26" opacity=".55"':' opacity=".8"'}/>`});
+  return `<svg viewBox="0 0 1200 640" aria-hidden="true" focusable="false">${h}<circle cx="600" cy="560" r="10" fill="#3c5562"/></svg>`})();
+const tierName=r=>{const t=window.STR.ascension.tiers;return t[r]!=null?t[r]:String(r)};
 const MAT_IC={stone:'stone',praf:'praf',cristal:'cristal',esenta:'esenta',protect:'protect',luck:'luck'};
-const MAT_COL={stone:'#c8b9a0',praf:'#ffd27a',cristal:'#bfe8f0',esenta:'#ff7a3a',protect:'#9fd0a8',luck:'#e9bf5f'};
+const MAT_COL={stone:'#c8b9a0',praf:'#9aa3c7',cristal:'#bfe8f0',esenta:'#a9d6e5',protect:'#9fd0a8',luck:'#e9bf5f'};
 const SKILLS=['whirl','fireball','frost','chain','dash'];
 const KEYS={whirl:'1',fireball:'2',frost:'3',chain:'4',dash:'␣',potion:'Q'};
 const TABS=[['dung',U.tabs.dung,'t_dung'],['hero',U.tabs.hero,'t_hero'],['bag',U.tabs.bag,'t_bag'],['forge',U.tabs.forge,'t_forge'],['shop',U.tabs.shop,'t_shop'],['skills',U.tabs.skills,'t_skills'],['reborn',U.tabs.reborn,'t_reborn'],['settings',U.tabs.settings,'t_set']];
@@ -107,7 +133,7 @@ function build(){
   <div class="card-wrap" id="cardWrap" hidden><div class="compare" id="compare"></div></div>
   <div class="overlay" id="reward" hidden><div class="ambient">${motes(14)}</div><div id="rewardIn" style="display:flex;flex-direction:column;flex:1"></div></div>
   <div class="overlay death" id="death" hidden></div>
-  <div class="title-screen" id="title" hidden><div class="ambient">${motes(18)}</div><div id="titleIn"></div></div>`;
+  <div class="title-screen" id="title" hidden><div class="ambient">${motes(18)}</div><div class="motif-b">${MOTIF_B}</div><div id="titleIn"></div></div>`;
   ['hud','toasts','announce','scrim','sheet','cardWrap','reward','death','title','sheetBody','sheetTitle','sheetWallet','wallet','quota','qCount','qWhere','lvl','rbadge','hpBar','mpBar','xpLine','skills','autoBtn','speedBtn','tabbar','compare','rewardIn','titleIn'].forEach(id=>els[id]=$('#'+id));
   // skills row
   els.skills.innerHTML=[...SKILLS,'potion'].map(id=>`<button class="skill plate" data-skill="${id}" aria-label="${esc(id==='potion'?U.hud.potion:safe(()=>D().SK[id].n,id))}">${IC[id]}<span class="pip" hidden>A</span><span class="cd"></span><span class="k">${KEYS[id]}</span><span class="n"></span></button>`).join('');
@@ -126,8 +152,9 @@ function showTitle(){
     const g=G();
     if(!safe(()=>Game.sessionAllowed(),true)){els.titleIn.innerHTML=`<div class="tag">${esc(GAME_TAG)}</div><div class="saves-choice no-safe-save" role="alert"><h2>${U.noSafeSave.title}</h2><p class="blurb">${U.noSafeSave.text}</p></div>`;return}
     if(Game.saves&&Game.saves.state==='choice'){els.titleIn.innerHTML=`<div class="tag">${esc(GAME_TAG)}</div>${savesChoiceHTML()}`;return}
-    els.titleIn.innerHTML=`<div class="tag">${esc(GAME_TAG)}</div>
-    <h1>${esc(GAME_TITLE).replace(' lui ','<span>lui ')}${GAME_TITLE.includes(' lui ')?'</span>':''}</h1>
+    els.titleIn.innerHTML=`<div class="sigil">${sigilSVG(null,false)}</div>
+    <h1>${esc(GAME_TITLE.split(' – ')[0])}${GAME_TITLE.includes(' – ')?`<span>${esc(GAME_TITLE.split(' – ').slice(1).join(' – '))}</span>`:''}</h1>
+    <div class="tag">${esc(GAME_TAG)}</div>
     <p class="blurb">${U.titleScreen.blurb}</p>
     <div class="divider"></div>
     <ul class="title-menu">
@@ -267,8 +294,8 @@ function tabSkills(){
 }
 function tabReborn(){
   const ri=safe(()=>Game.rebornInfo(),null);if(!ri)return `<p class="empty">${U.reborn.none}</p>`;
-  const set=ri.set;const col=set?set.color:PHOENIX_C[Math.min(5,(ri.next||ri.R))];
-  let h=`<div class="reborn-hero plate" style="--set-c:${col}"><div class="nums"><span>${roman(ri.R)}</span>${ri.next!=null?`<span class="arrow">→</span><span class="next">${roman(ri.next)}</span>`:''}</div><div class="cap">${ri.next!=null?U.reborn.cap:U.reborn.last}</div></div>`;
+  const set=ri.set;const col=SG.cold;
+  let h=`<div class="reborn-hero plate" style="--set-c:${col}"><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><div class="emblem">${sigilSVG(ri.R,false)}</div><div class="nums"><span>${esc(tierName(ri.R))}</span>${ri.next!=null?`<span class="arrow">→</span><span class="next">${esc(tierName(ri.next))}</span>`:''}</div></div><div class="cap">${ri.next!=null?U.reborn.cap:U.reborn.last}</div></div>`;
   if(ri.next!=null){
     h+=secT(U.reborn.reqs,'t_reborn')+(ri.reqs||[]).map(r=>`<div class="req${r.ok?' ok':''}">${esc(r.text)}</div>`).join('');
     h+=secT(U.reborn.rewards,'t_reborn')+`<ul class="rew">${(ri.rewards||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
@@ -442,7 +469,7 @@ function hud(){
   set('mp',mpV.toFixed(3),v=>els.mpBar.style.setProperty('--v',v));
   set('xp',(g.xp/Math.max(1,safe(()=>Game.xpNeed(),1))).toFixed(3),v=>els.xpLine.style.setProperty('--v',Math.min(1,v)));
   set('lvl',g.level,v=>els.lvl.textContent=v);
-  set('R',g.R,v=>{els.rbadge.hidden=!v;els.rbadge.style.setProperty('--set-c',PHOENIX_C[Math.min(5,v)]);els.rbadge.firstChild.innerHTML=v?phoenix('#160a04'):'';els.rbadge.title=U.hud.rebornBadge(roman(v))});
+  set('R',g.R,v=>{els.rbadge.hidden=false;els.rbadge.firstChild.innerHTML=sigilSVG(v,true);els.rbadge.title=U.hud.rebornBadge(roman(v))});
   updWallet();
   // quota / boss
   const r=Game.run;
