@@ -133,7 +133,31 @@ Game.itemEff=it=>{
   for(const k in it.aff)e.aff[k]=it.setStats?Math.round(it.aff[k]*m*st*10)/10:it.aff[k];
   return e;
 };
-function setCounts(G){const c={};for(const s of D.SLOTS){const it=G.equip[s];if(it&&it.set){const x=c[it.set]=c[it.set]||{count:0,minStar:5};x.count++;x.minStar=Math.min(x.minStar,it.stars||0)}}return c}
+// ---- catalog (P1.3): numele, lore-ul și puterile afișate ale unui obiect salvat, după identificatori ----
+// docs/SAVES-AND-IDS.md §7. Piese de relicvă: (set, slot); legendare: (slot, tipul armei, puterile). Obiectele comune,
+// magice și rare își păstrează numele salvat (generic). Un identificator necunoscut primește un nume neutru; obiectul NU
+// se șterge și NU se modifică; problema se notează o singură dată pe obiect în Game.catalogIssues (pentru QA).
+Game.catalogIssues=[];const catSeen=new Set();
+function catIssue(it,code){const k=(it&&it.uid)+':'+code;if(catSeen.has(k))return;catSeen.add(k);Game.catalogIssues.push({uid:it&&it.uid,code});
+  if(typeof console!=='undefined')console.warn('[catalog]',code,it&&it.uid)}
+const OLD_NAME=/phoenix|fenix|morvan/i;
+function legEntry(it){const L=D.LEG.find(l=>l.slot===it.slot&&(l.wtype||'-')===(it.wtype||'-'));if(!L)return null;
+  const mine=(it.powers||[]).map(p=>p&&p.power).join('+');if(mine!==L.powers.map(p=>p.power).join('+'))return null;
+  return STR.leg[`${L.slot}/${L.wtype||'-'}`]||null}
+function catFallback(it,code){catIssue(it,code);const C=STR.ui.catalog;
+  return C.fallback(D.SLOTNAME[it.slot]||C.item,(D.RAR[it.rarity]&&D.RAR[it.rarity].n)||C.rarity)}
+Game.itemName=it=>{
+  if(!it)return '';
+  if(!D.SLOTS.includes(it.slot))return catFallback(it,'unknown-slot');
+  if(it.rarity==='set'){const s=SET[it.set],t=STR.sets[it.set];if(s&&s.pieces[it.slot]&&t&&t.pieces[it.slot])return t.pieces[it.slot];return catFallback(it,'unknown-set-piece')}
+  if(it.rarity==='legendary'){const L=legEntry(it);return L?L.n:catFallback(it,'unknown-legendary')}
+  if(it.rarity==='common'||it.rarity==='magic'||it.rarity==='rare'){const n=typeof it.name==='string'?it.name:'';return n&&!OLD_NAME.test(n)?n:catFallback(it,'saved-name')}
+  return catFallback(it,'unknown-rarity')};
+Game.itemLore=it=>{if(!it||it.rarity!=='set')return '';const t=STR.sets[it.set];return SET[it.set]&&t?t.lore:''};
+Game.powerText=(it,p)=>{if(!p)return '';if(it&&it.rarity==='legendary'){const L=legEntry(it);if(L&&L.p&&L.p[p.power])return L.p[p.power]}
+  catIssue(it,'unknown-power');return STR.ui.catalog.power(p.power,p.value)};
+// Un set necunoscut (id absent din date) nu are bonusuri: e ignorat la calcul, nu oprește jocul.
+function setCounts(G){const c={};for(const s of D.SLOTS){const it=G.equip[s];if(it&&it.set&&SET[it.set]){const x=c[it.set]=c[it.set]||{count:0,minStar:5};x.count++;x.minStar=Math.min(x.minStar,it.stars||0)}}return c}
 function activeSetParts(id,count,minStar){ // [{tier, stats, powers}]
   const s=SET[id],out=[];const mul=1+.1*minStar;
   for(const n of [2,3,5]){const b=s.bonuses[n];if(!b||count<n)continue;out.push({n,stats:b.stats||{},powers:b.powers||[],mul})}
@@ -172,7 +196,7 @@ Game.itemLines=(it,cmp)=>{
   if(e.min!==undefined){out.push({text:TX.lineDmg(e.min,e.max),cls:d(e.min+e.max,(c&&c.min!==undefined)?c.min+c.max:0)});out.push({text:TX.lineAps(String(e.aps).replace('.',','))})}
   if(e.armor)out.push({text:TX.lineArmor(e.armor),cls:d(e.armor,c?c.armor||0:0)});
   for(const k in e.aff)out.push({text:statText(k,e.aff[k]),cls:c?d(e.aff[k],c.aff[k]||0):undefined});
-  if(it.powers)for(const p of it.powers)out.push({text:p.d,cls:'power'});
+  if(it.powers)for(const p of it.powers)out.push({text:Game.powerText(it,p),cls:'power'});
   return out;
 };
 Game.setInfo=id=>{const s=SET[id],G=Game.G;const sc=setCounts(G)[id]||{count:0,minStar:0};const tiers=[];
@@ -192,7 +216,7 @@ Game.upgradeInfo=uid=>{const f=Game.findItem(uid);if(!f)return {can:false};const
   if(to>15)return {can:false,from:it.plus,to:it.plus,max:true};
   const chance=Math.min(100,D.UPG.SUCC[to]+5*(it.fail||0));const stones=D.UPG.STONE[to],gold=upgGold(to,it.T);
   return {can:G.mats.stone>=stones&&G.gold>=gold,from:it.plus,to,chance,stones,gold,protectNeeded:to>=10,fail:it.fail||0}};
-Game.evolveInfo=uid=>{const f=Game.findItem(uid);if(!f||!f.it.set)return {can:false};const it=f.it,G=Game.G;if(it.stars>=5)return {can:false,from:5,to:5,max:true};
+Game.evolveInfo=uid=>{const f=Game.findItem(uid);if(!f||!f.it.set)return {can:false};if(!SET[f.it.set])return {can:false,max:true,unknown:true};const it=f.it,G=Game.G;if(it.stars>=5)return {can:false,from:5,to:5,max:true};
   const c=D.STAR.COST[it.stars+1];const cost={praf:c.praf,cristal:c.cristal,esenta:c.esenta,gold:c.gold*SET[it.set].nt};
   return {can:G.mats.praf>=cost.praf&&G.mats.cristal>=cost.cristal&&G.mats.esenta>=cost.esenta&&G.gold>=cost.gold,from:it.stars,to:it.stars+1,cost}};
 const gateFor=R=>D.DUNGEONS.find(d=>d.gate&&d.minReborn===R);
@@ -215,7 +239,7 @@ function collect(d){const run=Game.run;return commit(G=>{
   if(d.kind==='gold'){G.gold+=d.amt;if(run)run.gold+=d.amt;emitText(`+${d.amt}`,'#e8b94a',d)}
   else if(d.kind==='potion'){G.potions++;emitText(TX.potionPick,'#e0566a',d)}
   else if(d.kind==='mat'){G.mats[d.mat]+=d.n;if(run)run.mats[d.mat]=(run.mats[d.mat]||0)+d.n;emitText(TX.matPick(d.n,D.MATS[d.mat].n),D.MATS[d.mat].c,d)}
-  else if(d.kind==='item'){const r=addLootItem(G,d.item,run);if(r==='bag'){toast(d.item.name,d.item.rarity==='set'?SET[d.item.set].color:D.RAR[d.item.rarity].c);if(d.item.rarity==='set'||d.item.rarity==='legendary')emit('announce',d.item.name,d.item.rarity==='set'?SET[d.item.set].n:'Legendar')}}
+  else if(d.kind==='item'){const r=addLootItem(G,d.item,run);if(r==='bag'){const nm=Game.itemName(d.item),st=SET[d.item.set];toast(nm,d.item.rarity==='set'&&st?st.color:(D.RAR[d.item.rarity]||D.RAR.common).c);if(d.item.rarity==='set'||d.item.rarity==='legendary')emit('announce',nm,d.item.rarity==='set'&&st?st.n:D.RAR.legendary.n)}}
   emit('pickup',d)})}
 function emitText(t,c,d){Game.texts.push({x:d.x,y:d.y,t,c,a:0,life:1})}
 // roll drops for a killed enemy (economy decides WHAT, sim places drops)
@@ -250,7 +274,7 @@ function gainXP(n){if(!n)return;commit(G=>{if(Game.run)Game.run.xp+=n;G.xp+=n;
 
 // ---- actions (all through commit) ----
 Game.equip=uid=>{const f=Game.findItem(uid);if(!f||f.where!=='bag')return fail(TX.notInBag);
-  return commit(G=>{const it=G.bag.splice(f.index,1)[0];const old=G.equip[it.slot];G.equip[it.slot]=it;if(old)G.bag.push(old);return ok(TX.equipped(it.name))})};
+  return commit(G=>{const it=G.bag.splice(f.index,1)[0];const old=G.equip[it.slot];G.equip[it.slot]=it;if(old)G.bag.push(old);return ok(TX.equipped(Game.itemName(it)))})};
 Game.unequip=slot=>{const G=Game.G;if(!G.equip[slot])return fail(TX.slotEmpty);if(G.bag.length>=40)return fail(TX.bagFull);
   return commit(G=>{G.bag.push(G.equip[slot]);G.equip[slot]=null;return ok(TX.unequipped)})};
 Game.sell=uid=>{const f=Game.findItem(uid);if(!f||f.where!=='bag')return fail(TX.sellOnlyBag);if(f.it.rarity==='set')return fail(TX.sellNoSet);
@@ -265,12 +289,12 @@ Game.upgrade=(uid,o={})=>{const inf=Game.upgradeInfo(uid);if(inf.max)return fail
   const G=Game.G;const useLuck=o.luck&&G.mats.luck>0;const useProt=inf.protectNeeded&&(o.protect||G.auto.autoProtect)&&G.mats.protect>0;
   return commit(G=>{const it=Game.findItem(uid).it;G.mats.stone-=inf.stones;G.gold-=inf.gold;if(useLuck)G.mats.luck--;
     const chance=Math.min(100,inf.chance+(useLuck?10:0));const from=it.plus;
-    if(rng()*100<chance){it.plus++;it.fail=0;return ok(TX.upgOk(it.name,it.plus),{success:true,from,to:it.plus})}
+    if(rng()*100<chance){it.plus++;it.fail=0;return ok(TX.upgOk(Game.itemName(it),it.plus),{success:true,from,to:it.plus})}
     it.fail=(it.fail||0)+1;let msg=TX.upgFail;
     if(inf.to>=10){if(useProt){G.mats.protect--;msg+=TX.upgProtected}else{it.plus=Math.max(0,it.plus-1);msg+=TX.upgDropped(it.plus)}}
     toast(msg,'#e5594d');return {ok:true,success:false,msg,from,to:it.plus}})};
-Game.evolve=uid=>{const inf=Game.evolveInfo(uid);if(inf.max)return fail(TX.evoMax);if(!inf.can)return fail(TX.evoCant);
-  return commit(G=>{const it=Game.findItem(uid).it;const c=inf.cost;G.mats.praf-=c.praf;G.mats.cristal-=c.cristal;G.mats.esenta-=c.esenta;G.gold-=c.gold;it.stars++;return ok(TX.evoOk(it.name,it.stars),{stars:it.stars})})};
+Game.evolve=uid=>{const inf=Game.evolveInfo(uid);if(inf.unknown)return fail(STR.ui.catalog.unknownSet);if(inf.max)return fail(TX.evoMax);if(!inf.can)return fail(TX.evoCant);
+  return commit(G=>{const it=Game.findItem(uid).it;const c=inf.cost;G.mats.praf-=c.praf;G.mats.cristal-=c.cristal;G.mats.esenta-=c.esenta;G.gold-=c.gold;it.stars++;return ok(TX.evoOk(Game.itemName(it),it.stars),{stars:it.stars})})};
 Game.reforge=uid=>{const f=Game.findItem(uid);if(!f)return fail(TX.noItem);const it=f.it;if(it.rarity==='set'||!Object.keys(it.aff).length)return fail(TX.noReforge);
   const price=300*it.T;if(Game.G.gold<price)return fail(TX.needGold(price));
   return commit(G=>{G.gold-=price;const keys=Object.keys(it.aff);const old=rpick(keys);delete it.aff[old];

@@ -9,7 +9,9 @@ const vm = require('node:vm');
 const CLIENT = path.resolve(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(CLIENT, f), 'utf8');
 
-function loadSTR() { const c = {}; c.window = c; vm.createContext(c); vm.runInContext(read('strings.ro.js'), c); return c.STR; }
+// loadSTR = textele DINAINTE de aplicarea tabelului (copia înghețată de la P1.1); loadCurrentSTR = client/strings.ro.js.
+function loadSTR() { const c = {}; c.window = c; vm.createContext(c); vm.runInContext(read('test/fixtures/strings/strings-p1.1.ro.js'), c); return c.STR; }
+function loadCurrentSTR() { const c = {}; c.window = c; vm.createContext(c); vm.runInContext(read('strings.ro.js'), c); return c.STR; }
 function loadRenames() { const c = {}; c.window = c; vm.createContext(c); vm.runInContext(read('renames.ro.js'), c); return c.RENAMES; }
 function loadDATA(STR) { const c = { STR }; c.window = c; vm.createContext(c); vm.runInContext(read('data.js'), c); return c.DATA; }
 
@@ -57,4 +59,4 @@ const MOTIF_ALLOWED = p => /^gen\.rb\[/.test(p);
 const STALE = /\bIorga\b|\bZaharia\b|\bSanda\b|\bCremen|Pulbere de Felinar|Lacrimă de Sare|Pecete(a)? de Ocrotire|Potcoava Norocului|Fiertura/;
 const SET_WORD = /(^|[\s(])set(ul|uri|urile|ului)?(?=[\s.,:;!)]|$)/i;
 
-module.exports = { loadSTR, loadRenames, loadDATA, leaves, get, apply, texts, FORBIDDEN, MOTIF, MOTIF_ALLOWED, STALE, SET_WORD, SAMPLE };
+module.exports = { loadSTR, loadCurrentSTR, loadRenames, loadDATA, leaves, get, apply, texts, FORBIDDEN, MOTIF, MOTIF_ALLOWED, STALE, SET_WORD, SAMPLE };

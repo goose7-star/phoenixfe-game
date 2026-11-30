@@ -95,11 +95,18 @@ test('tabelul schimbă doar texte: numerele, id-urile și structura DATA rămân
   for (const k of Object.keys(D)) assert.deepEqual(Object.keys(D2[k]), Object.keys(D[k]), 'chei DATA.' + k);
 });
 
-test('tabelul NU este aplicat în joc la P1.2', () => {
+test('P1.3: client/strings.ro.js este EXACT tabelul aprobat aplicat pe textele P1.1 (toate textele, inclusiv cele generate de funcții)', () => {
+  const NOW = H.loadCurrentSTR();
+  // chei noi adăugate la P1.3, în afara tabelului (catalogul pentru obiecte cu identificator necunoscut)
+  const P13 = p => /^ui\.catalog\./.test(p);
+  assert.equal(JSON.stringify(H.texts(NOW).filter(([p]) => !P13(p))), JSON.stringify(H.texts(S2)));
+  assert.deepEqual([...NOW.ascension.tiers], ['MARKED', 'AWAKENED', 'RESONANT', 'TRANSCENDENT', 'ABYSSWROUGHT', 'UNBOUND']);
+  assert.equal(NOW.leg['helm/-'].n, 'Kilnhelm');
+  assert.equal(STR.ui.title, 'Adâncurile lui Morvan', 'referința P1.1 e neschimbată');
+  // tabelul rămâne un document: jocul nu îl încarcă
   const html = fs.readFileSync(path.join(CLIENT, 'index.html'), 'utf8');
   assert.doesNotMatch(html, /renames/);
   for (const f of ['data.js', 'game.js', 'ui.js', 'main.js', 'render.js', 'strings.ro.js']) assert.doesNotMatch(fs.readFileSync(path.join(CLIENT, f), 'utf8'), /RENAMES|renames\.ro/, f);
-  assert.equal(STR.ui.title, 'Adâncurile lui Morvan', 'jocul afișează încă numele actuale');
 });
 
 test('docs/RENAMES.md este generat din tabel și e la zi', () => {

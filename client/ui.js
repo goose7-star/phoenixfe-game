@@ -174,7 +174,7 @@ function tabDung(){
 }
 function slotHTML(slot){
   const it=G().equip[slot];
-  return `<button class="slot plate ${it?rarClass(it):'empty'}" ${rarStyle(it)} style="grid-area:${slot}" data-act="card" data-slot="${slot}" aria-label="${esc(slotName(slot))}${it?': '+esc(it.name):''}">${it?itemIcon(it)+upgBadge(it)+(it.set?starsHTML(it.stars||0):''):(IC[slot==='weapon'?'sword':slot]+`<span class="slbl">${esc(slotName(slot))}</span>`)}</button>`;
+  return `<button class="slot plate ${it?rarClass(it):'empty'}" ${rarStyle(it)} style="grid-area:${slot}" data-act="card" data-slot="${slot}" aria-label="${esc(slotName(slot))}${it?': '+esc(Game.itemName(it)):''}">${it?itemIcon(it)+upgBadge(it)+(it.set?starsHTML(it.stars||0):''):(IC[slot==='weapon'?'sword':slot]+`<span class="slbl">${esc(slotName(slot))}</span>`)}</button>`;
 }
 function tabHero(){
   const g=G();
@@ -189,7 +189,7 @@ function tabBag(){
   const g=G();let list=g.bag.map((it,i)=>({it,i}));
   if(bagSort){const ord={legendary:0,set:1,rare:2,magic:3,common:4};list.sort((a,b)=>(a.it.set?1:ord[a.it.rarity]??5)-(b.it.set?1:ord[b.it.rarity]??5)||(b.it.T||0)-(a.it.T||0))}
   let h=`<div class="toolbar"><span class="label grow">${U.bag.slots(g.bag.length)}</span><button class="chip ${bagSort?'sel':''}" data-act="sort" aria-pressed="${bagSort}">${U.bag.sort}</button><button class="btn btn-sm" data-act="sellJunk">${U.bag.sellJunk}</button></div><div class="inv-grid">`;
-  for(const {it} of list)h+=`<button class="inv-cell plate ${rarClass(it)}${newUids.has(it.uid)?' is-new':''}" ${rarStyle(it)} data-act="card" data-uid="${it.uid}" aria-label="${esc(it.name)}">${itemIcon(it)}${upgBadge(it)}${it.set?starsHTML(it.stars||0):''}</button>`;
+  for(const {it} of list)h+=`<button class="inv-cell plate ${rarClass(it)}${newUids.has(it.uid)?' is-new':''}" ${rarStyle(it)} data-act="card" data-uid="${it.uid}" aria-label="${esc(Game.itemName(it))}">${itemIcon(it)}${upgBadge(it)}${it.set?starsHTML(it.stars||0):''}</button>`;
   for(let i=g.bag.length;i<40;i++)h+='<div class="inv-cell plate free" aria-hidden="true"></div>';
   h+='</div>';
   if(!g.bag.length)h+=`<p class="empty">${U.bag.empty}</p>`;
@@ -201,7 +201,7 @@ function tabForge(){
   if(!items.length)return `<p class="empty">${U.forge.empty}</p>`;
   if(!forgeSel||!items.find(i=>i.uid===forgeSel))forgeSel=items[0].uid;
   const g=G();const eqU=new Set(Object.values(g.equip).filter(Boolean).map(i=>i.uid));
-  let h=`<p class="lead">${U.forge.lead}</p><div class="picker" role="listbox" aria-label="${U.forge.pick}">${items.map(it=>`<button class="inv-cell plate ${rarClass(it)}${it.uid===forgeSel?' sel':''}" ${rarStyle(it)} data-act="fsel" data-uid="${it.uid}" role="option" aria-selected="${it.uid===forgeSel}" aria-label="${esc(it.name)}${eqU.has(it.uid)?U.forge.worn:''}">${itemIcon(it)}${upgBadge(it)}${it.set?starsHTML(it.stars||0):''}</button>`).join('')}</div>`;
+  let h=`<p class="lead">${U.forge.lead}</p><div class="picker" role="listbox" aria-label="${U.forge.pick}">${items.map(it=>`<button class="inv-cell plate ${rarClass(it)}${it.uid===forgeSel?' sel':''}" ${rarStyle(it)} data-act="fsel" data-uid="${it.uid}" role="option" aria-selected="${it.uid===forgeSel}" aria-label="${esc(Game.itemName(it))}${eqU.has(it.uid)?U.forge.worn:''}">${itemIcon(it)}${upgBadge(it)}${it.set?starsHTML(it.stars||0):''}</button>`).join('')}</div>`;
   const f=safe(()=>Game.findItem(forgeSel),null);if(!f)return h;const it=f.it;
   h+=`<div class="forge" id="forgeBox">${cardHTML(it,null,{compact:true})}`;
   const u=safe(()=>Game.upgradeInfo(forgeSel),null);
@@ -372,7 +372,7 @@ function cardHTML(it,cmp,opt={}){
   const type=[it.set?(s?s.n:U.card.set):rarName(it.rarity),slotName(it.slot)+(it.wtype&&safe(()=>D().WEAP[it.wtype].tn,null)?` · ${D().WEAP[it.wtype].tn}`:''),it.T?U.card.tier(it.T):''].filter(Boolean).join(' · ');
   let h=`<article class="item-card plate ${rarClass(it)}${opt.equipped?' equipped':''}" ${rarStyle(it)}><span class="orn tl"></span><span class="orn tr"></span><span class="orn bl"></span><span class="orn br"></span>
   ${opt.equipped?`<span class="tag">${U.card.worn}</span>`:''}
-  <div class="head"><svg class="gem" viewBox="0 0 24 24"><path d="M12 1l9 8-9 14-9-14z" fill="var(--rc)"/><path d="M12 1l4 8h-8zM3 9h18l-9 14z" fill="#000" opacity=".28"/></svg><div><div class="name">${esc(it.name)}</div><div class="type">${esc(type)}</div></div>${it.plus?`<span class="upg-badge${it.plus>=15?' max':it.plus>=10?' hi':''}">+${it.plus}</span>`:''}</div>
+  <div class="head"><svg class="gem" viewBox="0 0 24 24"><path d="M12 1l9 8-9 14-9-14z" fill="var(--rc)"/><path d="M12 1l4 8h-8zM3 9h18l-9 14z" fill="#000" opacity=".28"/></svg><div><div class="name">${esc(Game.itemName(it))}</div><div class="type">${esc(type)}</div></div>${it.plus?`<span class="upg-badge${it.plus>=15?' max':it.plus>=10?' hi':''}">+${it.plus}</span>`:''}</div>
   <div class="body">${it.set?starsHTML(it.stars||0):''}<hr>
   <ul class="stats">${safe(()=>Game.itemLines(it,cmp),[]).map(l=>`<li class="${l.cls||''}">${l.cls==='up'||l.cls==='down'?`<span class="${l.cls}">${esc(l.text)}</span>`:esc(l.text)}</li>`).join('')}</ul>`;
   if(s&&!opt.compact){const si=safe(()=>Game.setInfo(s.id),null);if(si)h+=`<ul class="set-bonus"><li class="set-name">${esc(s.n)} · ${si.count}/5${si.awakened?U.card.awakened:''}</li>${(si.tiers||[]).map(t=>`<li data-n="${t.n}" class="${t.on?'on':''}">${esc(t.text)}</li>`).join('')}</ul>`;if(s.lore)h+=`<p class="lore">${esc(s.lore)}</p>`}
@@ -401,7 +401,7 @@ function showReward(sum){
   lastRunEnd=sum;const d=sum.d||{};const nx=sum.win?nextDungeon(d):null;
   const loot=(sum.loot||[]).slice(0,24);
   let h=`<h1>${sum.win?U.reward.win:U.reward.done}</h1><div class="sub">${esc(d.n||'')}${sum.win&&d.bossN?U.reward.bossDown(esc(d.bossN)):''}</div>
-  <div class="loot-grid">${loot.map((it,i)=>`<button class="loot ${rarClass(it)}" ${rarStyle(it)} style="--i:${i}" data-act="card" data-uid="${it.uid}"><span class="plate">${itemIcon(it)}<span>${esc(it.name)}${it.plus?` +${it.plus}`:''}</span></span></button>`).join('')||`<p class="empty">${U.reward.noLoot}</p>`}</div>
+  <div class="loot-grid">${loot.map((it,i)=>`<button class="loot ${rarClass(it)}" ${rarStyle(it)} style="--i:${i}" data-act="card" data-uid="${it.uid}"><span class="plate">${itemIcon(it)}<span>${esc(Game.itemName(it))}${it.plus?` +${it.plus}`:''}</span></span></button>`).join('')||`<p class="empty">${U.reward.noLoot}</p>`}</div>
   <div class="totals">${chip('gold',sum.gold||0)}<span class="chip" style="--cc:var(--xp)"><i></i>${fmt(sum.xp||0)} ${U.reward.xp}</span>${Object.entries(sum.mats||{}).filter(([k,v])=>v).map(([k,v])=>chip(k,v)).join('')}</div>
   <div class="actions"><button class="btn btn-primary" data-act="again">${U.reward.again}</button>${nx?`<button class="btn" data-act="next" data-id="${nx.id}">${U.reward.deeper(esc(nx.n))}</button>`:''}<button class="btn btn-ghost" data-act="toDung">${U.reward.other}</button></div>
   <div class="countdown" id="cdLine" hidden></div>`;

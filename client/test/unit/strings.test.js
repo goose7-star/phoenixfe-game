@@ -21,6 +21,17 @@ test('textele logicii, tabelele DATA și salvările sunt identice cu instantaneu
   assert.equal(got.runSave, expected.runSave, 'șirul salvării după o coborâre');
 });
 
+test('P1.3: față de referința P1.1, s-au schimbat DOAR textele (numerele, id-urile, structura și salvările identice)', () => {
+  const ref = JSON.parse(fs.readFileSync(path.join(FIX, 'logic-p1.1.json'), 'utf8'));
+  const now = JSON.parse(JSON.stringify(snapshot()));
+  const isId = s => /^(#[0-9a-f]{3,8}|[a-z][A-Za-z0-9]*|d\d+|[a-z]+\/[a-z-]+)$/.test(s);
+  const mask = v => typeof v === 'string' ? (isId(v) ? v : '·') : Array.isArray(v) ? v.map(mask) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, mask(x)])) : v;
+  assert.deepEqual(mask(now.data), mask(ref.data), 'DATA');
+  assert.deepEqual(mask(now.log), mask(ref.log), 'rezultatele tuturor acțiunilor');
+  assert.deepEqual(mask(JSON.parse(now.save)), mask(JSON.parse(ref.save)), 'salvarea după scenariu');
+  assert.equal(now.runSave, ref.runSave, 'salvarea după o coborâre: identică complet');
+});
+
 test('niciun text în română în afara strings.ro.js (fără comentarii)', () => {
   for (const f of ['data.js', 'save.js', 'game.js', 'ui.js', 'main.js', 'render.js']) {
     const lines = stripComments(read(f)).split('\n');

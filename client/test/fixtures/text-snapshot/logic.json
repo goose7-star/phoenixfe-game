@@ -262,7 +262,7 @@
     "c": "#e6c445"
    },
    "set": {
-    "n": "Obiect de set",
+    "n": "Piesă de relicvă",
     "c": "#43c27e"
    },
    "legendary": {
@@ -274,19 +274,19 @@
    {
     "slot": "weapon",
     "wtype": "sword",
-    "n": "Ecoul lui Morvan",
+    "n": "Echo of the First Silence",
     "powers": [
      {
       "power": "procFireball",
       "value": 20,
-      "d": "Atacurile de bază au 20% șansă să lanseze gratuit o Sferă de foc."
+      "d": "Atacurile de bază au 20% șansă să lanseze gratuit un Fire Orb."
      }
     ]
    },
    {
     "slot": "weapon",
     "wtype": "bow",
-    "n": "Coarda Vântului",
+    "n": "Windstring",
     "powers": [
      {
       "power": "multishot",
@@ -298,7 +298,7 @@
    {
     "slot": "weapon",
     "wtype": "staff",
-    "n": "Toiagul Cenușii",
+    "n": "Cinderstaff",
     "powers": [
      {
       "power": "pierce",
@@ -310,7 +310,7 @@
    {
     "slot": "weapon",
     "wtype": "axe",
-    "n": "Despicătorul de Munți",
+    "n": "Mountaincleaver",
     "powers": [
      {
       "power": "cleave360",
@@ -321,7 +321,7 @@
    },
    {
     "slot": "amulet",
-    "n": "Inima Lipitorii",
+    "n": "Leechheart",
     "powers": [
      {
       "power": "lifesteal",
@@ -332,66 +332,66 @@
    },
    {
     "slot": "gloves",
-    "n": "Strânsoarea Ghețarului",
+    "n": "Glacier's Grip",
     "powers": [
      {
       "power": "frostCdr",
       "value": 50,
-      "d": "Nova de gheață se reîncarcă de 2× mai repede."
+      "d": "Frost Nova se reîncarcă de 2× mai repede."
      },
      {
       "power": "frostDouble",
       "value": 1,
-      "d": "Nova de gheață provoacă daune duble."
+      "d": "Frost Nova provoacă daune duble."
      }
     ]
    },
    {
     "slot": "ring",
-    "n": "Pecetea Fulgerului",
+    "n": "Thunderseal",
     "powers": [
      {
       "power": "chainJumps",
       "value": 3,
-      "d": "Lanțul de fulger sare de încă 3 ori."
+      "d": "Chain Lightning sare de încă 3 ori."
      }
     ]
    },
    {
     "slot": "armor",
-    "n": "Vârtejul de Oțel",
+    "n": "Steel Maelstrom",
     "powers": [
      {
       "power": "whirlDmg",
       "value": 80,
-      "d": "Lovitura circulară: +80% daune."
+      "d": "Whirling Strike: +80% daune."
      },
      {
       "power": "whirlRadius",
       "value": 25,
-      "d": "Lovitura circulară: rază +25%."
+      "d": "Whirling Strike: rază +25%."
      }
     ]
    },
    {
     "slot": "boots",
-    "n": "Pașii Umbrei",
+    "n": "Shadowstep Greaves",
     "powers": [
      {
       "power": "dashInvuln",
       "value": 1.2,
-      "d": "Saltul te face invulnerabil încă 1,2 secunde."
+      "d": "Abyss Step te face invulnerabil încă 1,2 secunde."
      }
     ]
    },
    {
     "slot": "helm",
-    "n": "Coroana Jarului",
+    "n": "Kilnhelm",
     "powers": [
      {
       "power": "fbRadius",
       "value": 60,
-      "d": "Exploziile Sferei de foc sunt cu 60% mai mari."
+      "d": "Exploziile Fire Orb sunt cu 60% mai mari."
      }
     ]
    }
@@ -401,13 +401,13 @@
     "id": "jar",
     "r": 0,
     "nt": 3,
-    "n": "Jarul Pustnicului",
+    "n": "Relic of Draevor – Kindled Matter",
     "color": "#ff6a2a",
-    "lore": "Un sihastru a ars în ocne, dar flacăra lui n-a murit.",
+    "lore": "Unelte ale celui care a turnat lumea; materia își amintește focul care a modelat-o.",
     "pieces": {
      "weapon": {
       "wtype": "staff",
-      "n": "Lampa Pustnicului",
+      "n": "Draevor's Kindling Rod",
       "stats": {
        "dmgPct": 18,
        "fire": 15,
@@ -415,7 +415,7 @@
       }
      },
      "helm": {
-      "n": "Coiful de Cenușă",
+      "n": "Helm of Cooling Slag",
       "stats": {
        "maxHp": 40,
        "fire": 10,
@@ -423,7 +423,7 @@
       }
      },
      "armor": {
-      "n": "Zalele Pârjolite",
+      "n": "Scorched Mail of Draevor",
       "stats": {
        "maxHp": 70,
        "armor": 12,
@@ -431,14 +431,14 @@
       }
      },
      "gloves": {
-      "n": "Mănușile Scânteii",
+      "n": "Sparkwright Gauntlets",
       "stats": {
        "aps": 6,
        "fire": 10
       }
      },
      "amulet": {
-      "n": "Talismanul de Jar",
+      "n": "Ember Core Talisman",
       "stats": {
        "cdr": 6,
        "fire": 12,
@@ -457,7 +457,7 @@
        {
         "power": "procFireball",
         "value": 15,
-        "d": "15% șansă ca atacul de bază să arunce o Sferă de foc gratuită."
+        "d": "15% șansă ca atacul de bază să arunce un Fire Orb gratuit."
        }
       ]
      },
@@ -466,12 +466,12 @@
        {
         "power": "fbSplit",
         "value": 3,
-        "d": "Sfera de foc se desparte în 3 proiectile."
+        "d": "Fire Orb se desparte în 3 proiectile."
        },
        {
         "power": "fbRadius",
         "value": 40,
-        "d": "Raza exploziei de foc crește cu 40%."
+        "d": "Raza exploziei Fire Orb crește cu 40%."
        }
       ]
      }
@@ -485,7 +485,7 @@
       {
        "power": "procFireball",
        "value": 15,
-       "d": "Șansa de Sferă de foc gratuită crește la 30%."
+       "d": "Șansa de Fire Orb gratuit crește la 30%."
       }
      ]
     }
@@ -494,13 +494,13 @@
     "id": "ger",
     "r": 1,
     "nt": 5,
-    "n": "Bastionul Ghețarului",
+    "n": "Relic of Ithrael – Frozen Memory",
     "color": "#7fd4ff",
-    "lore": "Zidit din gheața care nu se topește niciodată.",
+    "lore": "Gheața păstrează intact tot ce a fost; cine o poartă nu uită și nu cedează.",
     "pieces": {
      "weapon": {
       "wtype": "sword",
-      "n": "Lama Ghețarului",
+      "n": "Blade of Kept Memory",
       "stats": {
        "dmgPct": 20,
        "cold": 15,
@@ -508,14 +508,14 @@
       }
      },
      "helm": {
-      "n": "Coiful de Chiciură",
+      "n": "Rimebound Helm",
       "stats": {
        "maxHp": 120,
        "armor": 20
       }
      },
      "armor": {
-      "n": "Platoșa Ghețarului",
+      "n": "Plate of Remembrance",
       "stats": {
        "maxHp": 200,
        "armorPct": 15,
@@ -523,7 +523,7 @@
       }
      },
      "boots": {
-      "n": "Cizmele Polare",
+      "n": "Stillfrost Greaves",
       "stats": {
        "maxHp": 80,
        "ms": 6,
@@ -531,7 +531,7 @@
       }
      },
      "ring": {
-      "n": "Inelul Iernii",
+      "n": "Ring of the Long Winter",
       "stats": {
        "cold": 15,
        "hpRegen": 4,
@@ -556,7 +556,7 @@
        {
         "power": "frostCdr",
         "value": 30,
-        "d": "Nova de gheață se reîncarcă cu 30% mai repede."
+        "d": "Frost Nova se reîncarcă cu 30% mai repede."
        }
       ]
      },
@@ -565,12 +565,12 @@
        {
         "power": "frostDouble",
         "value": 1,
-        "d": "Nova de gheață provoacă daune duble."
+        "d": "Frost Nova provoacă daune duble."
        },
        {
         "power": "frostVuln",
         "value": 20,
-        "d": "Inamicii loviți de Nova primesc +20% daune."
+        "d": "Inamicii loviți de Frost Nova primesc +20% daune."
        },
        {
         "power": "thorns",
@@ -597,13 +597,13 @@
     "id": "furtuna",
     "r": 2,
     "nt": 7,
-    "n": "Cântecul Vijeliei",
+    "n": "Relic of Aureth – Stolen Hours",
     "color": "#ffe14a",
-    "lore": "Vânătorul care a tras în fulger și l-a prins.",
+    "lore": "Săgeți trase în clipe furate dintre secunde.",
     "pieces": {
      "weapon": {
       "wtype": "bow",
-      "n": "Arcul Tunetului",
+      "n": "Aureth's Hourbow",
       "stats": {
        "dmgPct": 22,
        "light": 18,
@@ -611,28 +611,28 @@
       }
      },
      "gloves": {
-      "n": "Mănușile Descărcării",
+      "n": "Gauntlets of the Quick Second",
       "stats": {
        "aps": 10,
        "crit": 3
       }
      },
      "boots": {
-      "n": "Pașii Vijeliei",
+      "n": "Stridesteal Boots",
       "stats": {
        "ms": 10,
        "aps": 5
       }
      },
      "ring": {
-      "n": "Inelul Scânteii",
+      "n": "Ring of Borrowed Time",
       "stats": {
        "light": 15,
        "critDmg": 15
       }
      },
      "amulet": {
-      "n": "Pandantivul Norilor",
+      "n": "Pendant of the Storm Hour",
       "stats": {
        "light": 12,
        "cdr": 6,
@@ -657,7 +657,7 @@
        {
         "power": "procChain",
         "value": 12,
-        "d": "12% șansă ca atacul să declanșeze gratuit Lanț de fulger."
+        "d": "12% șansă ca atacul să declanșeze gratuit Chain Lightning."
        }
       ]
      },
@@ -669,7 +669,7 @@
        {
         "power": "chainJumps",
         "value": 3,
-        "d": "Lanțul de fulger sare de încă 3 ori."
+        "d": "Chain Lightning sare de încă 3 ori."
        },
        {
         "power": "pierce",
@@ -687,7 +687,7 @@
       {
        "power": "procChain",
        "value": 13,
-       "d": "Șansa de fulger gratuit crește la 25%."
+       "d": "Șansa de Chain Lightning gratuit crește la 25%."
       }
      ]
     }
@@ -696,13 +696,13 @@
     "id": "umbra",
     "r": 3,
     "nt": 9,
-    "n": "Pașii Amurgului",
+    "n": "Relic of Maltheron – Last Breath",
     "color": "#a05cff",
-    "lore": "Nimeni nu i-a văzut chipul; doar rănile.",
+    "lore": "Lama care știe când se termină o viață.",
     "pieces": {
      "weapon": {
       "wtype": "sword",
-      "n": "Lama Amurgului",
+      "n": "Maltheron's Final Edge",
       "stats": {
        "dmgPct": 25,
        "crit": 5,
@@ -710,28 +710,28 @@
       }
      },
      "helm": {
-      "n": "Masca fără Chip",
+      "n": "Faceless Mourning Mask",
       "stats": {
        "crit": 4,
        "maxHp": 150
       }
      },
      "gloves": {
-      "n": "Ghearele Nopții",
+      "n": "Talons of the Last Hour",
       "stats": {
        "aps": 8,
        "critDmg": 30
       }
      },
      "boots": {
-      "n": "Tălpile Tăcerii",
+      "n": "Soles of Quiet Endings",
       "stats": {
        "ms": 12,
        "crit": 3
       }
      },
      "ring": {
-      "n": "Inelul Ultimei Răsuflări",
+      "n": "Ring of the Last Breath",
       "stats": {
        "critDmg": 35,
        "dmgPct": 10
@@ -756,7 +756,7 @@
        {
         "power": "dashInvuln",
         "value": 1,
-        "d": "Saltul te face invulnerabil încă 1 secundă."
+        "d": "Abyss Step te face invulnerabil încă 1 secundă."
        }
       ]
      },
@@ -793,27 +793,27 @@
     "id": "sange",
     "r": 4,
     "nt": 11,
-    "n": "Răsuflarea Roșie",
+    "n": "Relic of Syrelath – Living Wound",
     "color": "#d0103a",
-    "lore": "Fiecare picătură vărsată se întoarce acasă.",
+    "lore": "Rana care se vindecă hrănindu-se din alții.",
     "pieces": {
      "weapon": {
       "wtype": "axe",
-      "n": "Securea Roșie",
+      "n": "Syrelath's Living Axe",
       "stats": {
        "dmgPct": 28,
        "lifeHit": 25
       }
      },
      "helm": {
-      "n": "Coroana Lacomă",
+      "n": "Crown of Hunger",
       "stats": {
        "maxHp": 300,
        "lifeHit": 15
       }
      },
      "armor": {
-      "n": "Mantia Purpurie",
+      "n": "Mantle of Open Veins",
       "stats": {
        "maxHp": 450,
        "armorPct": 12,
@@ -821,14 +821,14 @@
       }
      },
      "gloves": {
-      "n": "Strânsoarea Sângerie",
+      "n": "Grip of the Blooming Wound",
       "stats": {
        "aps": 10,
        "dmgPct": 10
       }
      },
      "amulet": {
-      "n": "Pecetea Răsuflării",
+      "n": "Heartseed Seal",
       "stats": {
        "maxHp": 250,
        "critDmg": 30,
@@ -862,12 +862,12 @@
        {
         "power": "whirlDmg",
         "value": 60,
-        "d": "Lovitura circulară: +60% daune."
+        "d": "Whirling Strike: +60% daune."
        },
        {
         "power": "whirlRadius",
         "value": 35,
-        "d": "Raza Loviturii circulare crește cu 35%."
+        "d": "Raza Whirling Strike crește cu 35%."
        },
        {
         "power": "thorns",
@@ -887,7 +887,7 @@
       {
        "power": "whirlDmg",
        "value": 60,
-       "d": "Lovitura circulară: încă +60% daune."
+       "d": "Whirling Strike: încă +60% daune."
       }
      ]
     }
@@ -896,13 +896,13 @@
     "id": "morvan",
     "r": 5,
     "nt": 12,
-    "n": "Aripile Phoenixului",
+    "n": "Relic of Varkhen – Dominion",
     "color": "#ffb347",
-    "lore": "Țesute din penele pe care Phoenixul le-a primit înapoi.",
+    "lore": "Varkhen a pus lanț fiecărui element. Când Ancorele s-au rupt, lanțurile au rămas, așteptând o nouă voință.",
     "pieces": {
      "weapon": {
       "wtype": "staff",
-      "n": "Sceptrul Renașterii",
+      "n": "Varkhen's Scepter of Command",
       "stats": {
        "dmgPct": 35,
        "fire": 20,
@@ -911,7 +911,7 @@
       }
      },
      "helm": {
-      "n": "Coroana de Jar",
+      "n": "Crown of Dominion",
       "stats": {
        "maxHp": 500,
        "cdr": 8,
@@ -919,7 +919,7 @@
       }
      },
      "armor": {
-      "n": "Pieptarul Penelor",
+      "n": "Dominion Plate",
       "stats": {
        "maxHp": 700,
        "armorPct": 15,
@@ -927,7 +927,7 @@
       }
      },
      "ring": {
-      "n": "Inelul Cenușii",
+      "n": "Seal of Will",
       "stats": {
        "fire": 15,
        "cold": 15,
@@ -935,7 +935,7 @@
       }
      },
      "amulet": {
-      "n": "Ochiul Phoenixului",
+      "n": "Eye of Varkhen",
       "stats": {
        "cdr": 10,
        "critDmg": 40,
@@ -957,17 +957,17 @@
        {
         "power": "procFireball",
         "value": 12,
-        "d": "12% șansă de Sferă de foc gratuită la atac."
+        "d": "12% șansă de Fire Orb gratuit la atac."
        },
        {
         "power": "procChain",
         "value": 12,
-        "d": "12% șansă de Lanț de fulger gratuit la atac."
+        "d": "12% șansă de Chain Lightning gratuit la atac."
        },
        {
         "power": "frostVuln",
         "value": 25,
-        "d": "Inamicii loviți de Nova primesc +25% daune."
+        "d": "Inamicii loviți de Frost Nova primesc +25% daune."
        }
       ]
      },
@@ -976,17 +976,17 @@
        {
         "power": "fbSplit",
         "value": 3,
-        "d": "Sfera de foc se desparte în 3."
+        "d": "Fire Orb se desparte în 3."
        },
        {
         "power": "chainJumps",
         "value": 4,
-        "d": "Lanțul de fulger sare de încă 4 ori."
+        "d": "Chain Lightning sare de încă 4 ori."
        },
        {
         "power": "frostDouble",
         "value": 1,
-        "d": "Nova de gheață provoacă daune duble."
+        "d": "Frost Nova provoacă daune duble."
        },
        {
         "power": "dmgReduce",
@@ -1009,12 +1009,12 @@
       {
        "power": "procFireball",
        "value": 13,
-       "d": "Sfera de foc gratuită: 25%."
+       "d": "Fire Orb gratuit: 25%."
       },
       {
        "power": "procChain",
        "value": 13,
-       "d": "Fulgerul gratuit: 25%."
+       "d": "Chain Lightning gratuit: 25%."
       }
      ]
     }
@@ -1023,9 +1023,9 @@
   "DUNGEONS": [
    {
     "id": "d1",
-    "n": "Fântâna Secată",
-    "bossN": "Fântânarul",
-    "bossT": "Cel care a căzut primul",
+    "n": "The Dry Cistern",
+    "bossN": "The Cistern Warden",
+    "bossT": "First to Fall",
     "theme": 0,
     "minLevel": 1,
     "minReborn": 0,
@@ -1039,9 +1039,9 @@
    },
    {
     "id": "d2",
-    "n": "Vatra Stinsă",
-    "bossN": "Tăciunea",
-    "bossT": "Torcătoarea de scântei",
+    "n": "The Cold Hearth",
+    "bossN": "Saint Isveth",
+    "bossT": "Who Prayed to the Furnace",
     "theme": 1,
     "minLevel": 15,
     "minReborn": 0,
@@ -1056,9 +1056,9 @@
    },
    {
     "id": "d3",
-    "n": "Ocna de Chiciură",
-    "bossN": "Bătrânul Ocnei",
-    "bossT": "Paznicul sării înghețate",
+    "n": "Rimehold Pit",
+    "bossN": "The Frozen Herald",
+    "bossT": "Keeper of the Salt Ice",
     "theme": 2,
     "minLevel": 30,
     "minReborn": 0,
@@ -1074,9 +1074,9 @@
    },
    {
     "id": "d4",
-    "n": "Hrubele Ocnașilor",
-    "bossN": "Căpitanul Ocnașilor",
-    "bossT": "Lanțul nu l-a ținut",
+    "n": "The Convict Galleries",
+    "bossN": "Drazhul, Iron Devourer",
+    "bossT": "No Chain Held Him",
     "theme": 0,
     "minLevel": 1,
     "minReborn": 1,
@@ -1091,9 +1091,9 @@
    },
    {
     "id": "d5",
-    "n": "Cuptorul Clopotarilor",
-    "bossN": "Clopotărița Arsă",
-    "bossT": "Bate a foc",
+    "n": "Bellwright's Furnace",
+    "bossN": "Eryndra, Keeper of Lost Hours",
+    "bossT": "Tolls the Burning Hour",
     "theme": 1,
     "minLevel": 30,
     "minReborn": 1,
@@ -1109,9 +1109,9 @@
    },
    {
     "id": "d6",
-    "n": "Lacul de Sub Munte",
-    "bossN": "Cel Fără Răsuflare",
-    "bossT": "Doarme sub gheața neagră",
+    "n": "The Undermere",
+    "bossN": "The Furnace Beast",
+    "bossT": "Sleeps Beneath Black Ice",
     "theme": 2,
     "minLevel": 1,
     "minReborn": 2,
@@ -1126,9 +1126,9 @@
    },
    {
     "id": "d7",
-    "n": "Moara Fără Râu",
-    "bossN": "Morarul de Oase",
-    "bossT": "Macină ce găsește",
+    "n": "The Riverless Mill",
+    "bossN": "Varkhen's Remnant",
+    "bossT": "Grinds What It Finds",
     "theme": 0,
     "minLevel": 35,
     "minReborn": 2,
@@ -1144,9 +1144,9 @@
    },
    {
     "id": "d8",
-    "n": "Gura Zmeului",
-    "bossN": "Mireasa Zmeului",
-    "bossT": "Nuntă de jar",
+    "n": "The Ember Maw",
+    "bossN": "The Nameless Choir",
+    "bossT": "A Wedding of Embers",
     "theme": 1,
     "minLevel": 1,
     "minReborn": 3,
@@ -1161,9 +1161,9 @@
    },
    {
     "id": "d9",
-    "n": "Orga de Gheață",
-    "bossN": "Organistul Înghețat",
-    "bossT": "Cântă doar o notă",
+    "n": "The Frozen Organ",
+    "bossN": "Orvaleth, the Cinder King",
+    "bossT": "Plays a Single Note",
     "theme": 2,
     "minLevel": 40,
     "minReborn": 3,
@@ -1180,9 +1180,9 @@
    },
    {
     "id": "d10",
-    "n": "Arhiva Lanternelor",
-    "bossN": "Arhivarul Orb",
-    "bossT": "Ține minte fiecare flacără stinsă",
+    "n": "Archive of Spent Lights",
+    "bossN": "The First Anchor-Bearer",
+    "bossT": "Remembers Every Extinguished Light",
     "theme": 0,
     "minLevel": 1,
     "minReborn": 4,
@@ -1198,9 +1198,9 @@
    },
    {
     "id": "d11",
-    "n": "Forja Fără Fund",
-    "bossN": "Fierăreasa Fără Somn",
-    "bossT": "Nu lasă nicio vatră rece",
+    "n": "The Endless Anvil",
+    "bossN": "The Regent of Spent Fires",
+    "bossT": "Lets No Hearth Grow Cold",
     "theme": 1,
     "minLevel": 45,
     "minReborn": 4,
@@ -1217,9 +1217,9 @@
    },
    {
     "id": "d12",
-    "n": "Inima lui Morvan",
-    "bossN": "Morvan",
-    "bossT": "Cel din Adânc",
+    "n": "The Abyssal Throne",
+    "bossN": "The Abyss",
+    "bossT": "It Is Alive",
     "theme": 2,
     "minLevel": 1,
     "minReborn": 5,
@@ -1387,33 +1387,33 @@
   },
   "MATS": {
    "stone": {
-    "n": "Cremene",
+    "n": "Anchor Shard",
     "c": "#b9c2cc"
    },
    "praf": {
-    "n": "Pulbere de Felinar",
+    "n": "Abyssal Dust",
     "c": "#7fd6e6"
    },
    "cristal": {
-    "n": "Lacrimă de Sare",
+    "n": "Silence Crystal",
     "c": "#b48cff"
    },
    "esenta": {
-    "n": "Pană de Phoenix",
+    "n": "Resonant Core",
     "c": "#ff6a2b"
    },
    "protect": {
-    "n": "Pecete de Ocrotire",
+    "n": "Warding Seal",
     "c": "#e8d9a8"
    },
    "luck": {
-    "n": "Potcoava Norocului",
+    "n": "Thread of Aureth",
     "c": "#71d088"
    }
   },
   "SHOPS": {
    "negustor": {
-    "n": "Zaharia, negustorul de drum",
+    "n": "Hesk, the Wayside Trader",
     "items": [
      {
       "id": "pot",
@@ -1505,11 +1505,11 @@
     ]
    },
    "fierar": {
-    "n": "Meșterul Iorga",
+    "n": "Master Thorne of the Crucible",
     "items": [
      {
       "id": "stone",
-      "n": "Cremene",
+      "n": "Anchor Shard",
       "cur": "gold",
       "price": {
        "fn": {
@@ -1530,7 +1530,7 @@
      },
      {
       "id": "stone10",
-      "n": "10 Cremeni",
+      "n": "10 Anchor Shards",
       "cur": "gold",
       "price": {
        "fn": {
@@ -1551,7 +1551,7 @@
      },
      {
       "id": "protect",
-      "n": "Pecete de Ocrotire",
+      "n": "Warding Seal",
       "d": "La +10 și peste, eșecul nu mai scade nivelul",
       "cur": "gold",
       "price": {
@@ -1573,7 +1573,7 @@
      },
      {
       "id": "luck",
-      "n": "Potcoava Norocului",
+      "n": "Thread of Aureth",
       "d": "+10% șansă la o încercare",
       "cur": "gold",
       "price": {
@@ -1596,11 +1596,11 @@
     ]
    },
    "alchimist": {
-    "n": "Alchimista Sanda",
+    "n": "Isolde the Distiller",
     "items": [
      {
       "id": "praf",
-      "n": "Pulbere de Felinar",
+      "n": "Abyssal Dust",
       "cur": "gold",
       "price": {
        "fn": {
@@ -1622,7 +1622,7 @@
      },
      {
       "id": "cristal",
-      "n": "Lacrimă de Sare",
+      "n": "Silence Crystal",
       "cur": "gold",
       "price": {
        "fn": {
@@ -1643,7 +1643,7 @@
      },
      {
       "id": "cristalE",
-      "n": "Lacrimă de Sare",
+      "n": "Silence Crystal",
       "cur": "esenta",
       "price": {
        "fn": {
@@ -1664,7 +1664,7 @@
      },
      {
       "id": "eFurie",
-      "n": "Fiertura Furiei",
+      "n": "Draught of Fury",
       "d": "+25% daune, 3 coborâri",
       "cur": "gold",
       "price": {
@@ -1686,7 +1686,7 @@
      },
      {
       "id": "eNoroc",
-      "n": "Fiertura Norocului",
+      "n": "Draught of Fortune",
       "d": "+50% aur și +25% obiecte, 3 coborâri",
       "cur": "gold",
       "price": {
@@ -1708,7 +1708,7 @@
      },
      {
       "id": "eMinte",
-      "n": "Fiertura Minții",
+      "n": "Draught of Insight",
       "d": "+50% experiență, 3 coborâri",
       "cur": "gold",
       "price": {
@@ -1751,8 +1751,8 @@
      },
      {
       "id": "setBox",
-      "n": "Cufăr de set",
-      "d": "Alegi setul (deblocat) și piesa",
+      "n": "Cufăr de relicvă",
+      "d": "Alegi relicva (deblocată) și piesa",
       "cur": "esenta",
       "price": {
        "fn": {
@@ -1776,7 +1776,7 @@
   },
   "SK": {
    "whirl": {
-    "n": "Lovitură circulară",
+    "n": "Whirling Strike",
     "key": "1",
     "mp": 12,
     "cd": 4,
@@ -1798,29 +1798,29 @@
     }
    },
    "fireball": {
-    "n": "Sferă de foc",
+    "n": "Fire Orb",
     "key": "2",
     "mp": 9,
     "cd": 0.8,
     "desc": {
      "fn": {
-      "1": "O sferă de foc care explodează la impact: 200% daune de foc în zonă.",
-      "2": "O sferă de foc care explodează la impact: 235% daune de foc în zonă.",
-      "3": "O sferă de foc care explodează la impact: 270% daune de foc în zonă.",
-      "4": "O sferă de foc care explodează la impact: 305% daune de foc în zonă.",
-      "5": "O sferă de foc care explodează la impact: 340% daune de foc în zonă.",
-      "6": "O sferă de foc care explodează la impact: 375% daune de foc în zonă.",
-      "7": "O sferă de foc care explodează la impact: 410% daune de foc în zonă.",
-      "8": "O sferă de foc care explodează la impact: 445% daune de foc în zonă.",
-      "9": "O sferă de foc care explodează la impact: 480% daune de foc în zonă.",
-      "10": "O sferă de foc care explodează la impact: 515% daune de foc în zonă.",
-      "11": "O sferă de foc care explodează la impact: 550% daune de foc în zonă.",
-      "12": "O sferă de foc care explodează la impact: 585% daune de foc în zonă."
+      "1": "Un orb de foc care explodează la impact: 200% daune de foc în zonă.",
+      "2": "Un orb de foc care explodează la impact: 235% daune de foc în zonă.",
+      "3": "Un orb de foc care explodează la impact: 270% daune de foc în zonă.",
+      "4": "Un orb de foc care explodează la impact: 305% daune de foc în zonă.",
+      "5": "Un orb de foc care explodează la impact: 340% daune de foc în zonă.",
+      "6": "Un orb de foc care explodează la impact: 375% daune de foc în zonă.",
+      "7": "Un orb de foc care explodează la impact: 410% daune de foc în zonă.",
+      "8": "Un orb de foc care explodează la impact: 445% daune de foc în zonă.",
+      "9": "Un orb de foc care explodează la impact: 480% daune de foc în zonă.",
+      "10": "Un orb de foc care explodează la impact: 515% daune de foc în zonă.",
+      "11": "Un orb de foc care explodează la impact: 550% daune de foc în zonă.",
+      "12": "Un orb de foc care explodează la impact: 585% daune de foc în zonă."
      }
     }
    },
    "frost": {
-    "n": "Nova de gheață",
+    "n": "Frost Nova",
     "key": "3",
     "mp": 16,
     "cd": 8,
@@ -1842,7 +1842,7 @@
     }
    },
    "chain": {
-    "n": "Lanț de fulger",
+    "n": "Chain Lightning",
     "key": "4",
     "mp": 14,
     "cd": 2.5,
@@ -1864,7 +1864,7 @@
     }
    },
    "dash": {
-    "n": "Salt",
+    "n": "Abyss Step",
     "key": "Spațiu",
     "mp": 5,
     "cd": 3,
@@ -1886,7 +1886,7 @@
     }
    },
    "vigor": {
-    "n": "Vigoare",
+    "n": "Vigor",
     "passive": true,
     "desc": {
      "fn": {
@@ -1906,7 +1906,7 @@
     }
    },
    "precision": {
-    "n": "Precizie",
+    "n": "Precision",
     "passive": true,
     "desc": {
      "fn": {
@@ -1928,7 +1928,7 @@
   },
   "EN": {
    "skeleton": {
-    "n": "Ocnaș Uscat",
+    "n": "Fallen Husk",
     "hpM": 1,
     "dmgM": 1,
     "sp": 72,
@@ -1938,7 +1938,7 @@
     "cd": 1.2
    },
    "bat": {
-    "n": "Fâlfâitor",
+    "n": "Aberrant Flitter",
     "hpM": 0.45,
     "dmgM": 0.6,
     "sp": 135,
@@ -1948,7 +1948,7 @@
     "cd": 0.9
    },
    "archer": {
-    "n": "Țintaș de Sare",
+    "n": "Fallen Saltbow",
     "hpM": 0.75,
     "dmgM": 0.9,
     "sp": 62,
@@ -1958,7 +1958,7 @@
     "ps": 240
    },
    "brute": {
-    "n": "Hoitar",
+    "n": "Aberrant Gorger",
     "hpM": 2.6,
     "dmgM": 1.8,
     "sp": 52,
@@ -1968,7 +1968,7 @@
     "cd": 1.6
    },
    "caster": {
-    "n": "Descântătoare",
+    "n": "Awakened Chanter",
     "hpM": 0.9,
     "dmgM": 1.2,
     "sp": 58,
@@ -1981,19 +1981,19 @@
   },
   "BOSSES": {
    "bone": {
-    "n": "Străjerul de Oase",
+    "n": "Bone Sentinel",
     "title": "Paznicul ocnelor",
     "sp": 48,
     "r": 26
    },
    "witch": {
-    "n": "Vrăjitoarea Cenușie",
+    "n": "Ashen Weaver",
     "title": "Cea care țese spirale",
     "sp": 75,
     "r": 20
    },
    "ice": {
-    "n": "Colosul de Gheață",
+    "n": "Frost Colossus",
     "title": "Inima înghețată",
     "sp": 44,
     "r": 30
@@ -2024,17 +2024,17 @@
   "ELIXIRS": {
    "eFurie": {
     "k": "furie",
-    "n": "Fiertura Furiei",
+    "n": "Draught of Fury",
     "d": "+25% daune, 3 coborâri"
    },
    "eNoroc": {
     "k": "noroc",
-    "n": "Fiertura Norocului",
+    "n": "Draught of Fortune",
     "d": "+50% aur și +25% obiecte, 3 coborâri"
    },
    "eMinte": {
     "k": "minte",
-    "n": "Fiertura Minții",
+    "n": "Draught of Insight",
     "d": "+50% experiență, 3 coborâri"
    }
   },
@@ -2114,7 +2114,7 @@
      "+0%"
     ],
     [
-     "Renaștere",
+     "Ascension",
      0
     ]
    ]
@@ -2147,7 +2147,7 @@
    "dungeonState:d4",
    {
     "unlocked": false,
-    "reason": "Necesită Renașterea 1",
+    "reason": "Necesită Ascension: AWAKENED",
     "cleared": false
    }
   ],
@@ -2155,7 +2155,7 @@
    "dungeonState:d5",
    {
     "unlocked": false,
-    "reason": "Necesită Renașterea 1",
+    "reason": "Necesită Ascension: AWAKENED",
     "cleared": false
    }
   ],
@@ -2163,7 +2163,7 @@
    "dungeonState:d6",
    {
     "unlocked": false,
-    "reason": "Necesită Renașterea 2",
+    "reason": "Necesită Ascension: RESONANT",
     "cleared": false
    }
   ],
@@ -2171,7 +2171,7 @@
    "dungeonState:d7",
    {
     "unlocked": false,
-    "reason": "Necesită Renașterea 2",
+    "reason": "Necesită Ascension: RESONANT",
     "cleared": false
    }
   ],
@@ -2179,7 +2179,7 @@
    "dungeonState:d8",
    {
     "unlocked": false,
-    "reason": "Necesită Renașterea 3",
+    "reason": "Necesită Ascension: TRANSCENDENT",
     "cleared": false
    }
   ],
@@ -2187,7 +2187,7 @@
    "dungeonState:d9",
    {
     "unlocked": false,
-    "reason": "Necesită Renașterea 3",
+    "reason": "Necesită Ascension: TRANSCENDENT",
     "cleared": false
    }
   ],
@@ -2195,7 +2195,7 @@
    "dungeonState:d10",
    {
     "unlocked": false,
-    "reason": "Necesită Renașterea 4",
+    "reason": "Necesită Ascension: ABYSSWROUGHT",
     "cleared": false
    }
   ],
@@ -2203,7 +2203,7 @@
    "dungeonState:d11",
    {
     "unlocked": false,
-    "reason": "Necesită Renașterea 4",
+    "reason": "Necesită Ascension: ABYSSWROUGHT",
     "cleared": false
    }
   ],
@@ -2211,7 +2211,7 @@
    "dungeonState:d12",
    {
     "unlocked": false,
-    "reason": "Necesită Renașterea 5",
+    "reason": "Necesită Ascension: UNBOUND",
     "cleared": false
    }
   ],
@@ -2227,7 +2227,7 @@
       "ok": false
      },
      {
-      "text": "Învinge gardianul din Ocna de Chiciură",
+      "text": "Învinge gardianul din Rimehold Pit",
       "ok": false
      },
      {
@@ -2236,26 +2236,26 @@
      }
     ],
     "rewards": [
-     "15 Pană de Phoenix",
+     "15 Resonant Core",
      "+3 puncte de abilitate",
      "Limita rangului abilităților: 12",
      "+15% daune (permanent, total)",
      "+150 viață (permanent, total)",
      "+10% aur găsit (permanent, total)",
-     "Se deschide setul Bastionul Ghețarului",
-     "Noi adâncuri"
+     "Se deschide relicva Relic of Ithrael – Frozen Memory",
+     "Noi Descent Chambers"
     ],
     "set": {
      "id": "ger",
      "r": 1,
      "nt": 5,
-     "n": "Bastionul Ghețarului",
+     "n": "Relic of Ithrael – Frozen Memory",
      "color": "#7fd4ff",
-     "lore": "Zidit din gheața care nu se topește niciodată.",
+     "lore": "Gheața păstrează intact tot ce a fost; cine o poartă nu uită și nu cedează.",
      "pieces": {
       "weapon": {
        "wtype": "sword",
-       "n": "Lama Ghețarului",
+       "n": "Blade of Kept Memory",
        "stats": {
         "dmgPct": 20,
         "cold": 15,
@@ -2263,14 +2263,14 @@
        }
       },
       "helm": {
-       "n": "Coiful de Chiciură",
+       "n": "Rimebound Helm",
        "stats": {
         "maxHp": 120,
         "armor": 20
        }
       },
       "armor": {
-       "n": "Platoșa Ghețarului",
+       "n": "Plate of Remembrance",
        "stats": {
         "maxHp": 200,
         "armorPct": 15,
@@ -2278,7 +2278,7 @@
        }
       },
       "boots": {
-       "n": "Cizmele Polare",
+       "n": "Stillfrost Greaves",
        "stats": {
         "maxHp": 80,
         "ms": 6,
@@ -2286,7 +2286,7 @@
        }
       },
       "ring": {
-       "n": "Inelul Iernii",
+       "n": "Ring of the Long Winter",
        "stats": {
         "cold": 15,
         "hpRegen": 4,
@@ -2311,7 +2311,7 @@
         {
          "power": "frostCdr",
          "value": 30,
-         "d": "Nova de gheață se reîncarcă cu 30% mai repede."
+         "d": "Frost Nova se reîncarcă cu 30% mai repede."
         }
        ]
       },
@@ -2320,12 +2320,12 @@
         {
          "power": "frostDouble",
          "value": 1,
-         "d": "Nova de gheață provoacă daune duble."
+         "d": "Frost Nova provoacă daune duble."
         },
         {
          "power": "frostVuln",
          "value": 20,
-         "d": "Inamicii loviți de Nova primesc +20% daune."
+         "d": "Inamicii loviți de Frost Nova primesc +20% daune."
         },
         {
          "power": "thorns",
@@ -2358,13 +2358,13 @@
      "id": "jar",
      "r": 0,
      "nt": 3,
-     "n": "Jarul Pustnicului",
+     "n": "Relic of Draevor – Kindled Matter",
      "color": "#ff6a2a",
-     "lore": "Un sihastru a ars în ocne, dar flacăra lui n-a murit.",
+     "lore": "Unelte ale celui care a turnat lumea; materia își amintește focul care a modelat-o.",
      "pieces": {
       "weapon": {
        "wtype": "staff",
-       "n": "Lampa Pustnicului",
+       "n": "Draevor's Kindling Rod",
        "stats": {
         "dmgPct": 18,
         "fire": 15,
@@ -2372,7 +2372,7 @@
        }
       },
       "helm": {
-       "n": "Coiful de Cenușă",
+       "n": "Helm of Cooling Slag",
        "stats": {
         "maxHp": 40,
         "fire": 10,
@@ -2380,7 +2380,7 @@
        }
       },
       "armor": {
-       "n": "Zalele Pârjolite",
+       "n": "Scorched Mail of Draevor",
        "stats": {
         "maxHp": 70,
         "armor": 12,
@@ -2388,14 +2388,14 @@
        }
       },
       "gloves": {
-       "n": "Mănușile Scânteii",
+       "n": "Sparkwright Gauntlets",
        "stats": {
         "aps": 6,
         "fire": 10
        }
       },
       "amulet": {
-       "n": "Talismanul de Jar",
+       "n": "Ember Core Talisman",
        "stats": {
         "cdr": 6,
         "fire": 12,
@@ -2414,7 +2414,7 @@
         {
          "power": "procFireball",
          "value": 15,
-         "d": "15% șansă ca atacul de bază să arunce o Sferă de foc gratuită."
+         "d": "15% șansă ca atacul de bază să arunce un Fire Orb gratuit."
         }
        ]
       },
@@ -2423,12 +2423,12 @@
         {
          "power": "fbSplit",
          "value": 3,
-         "d": "Sfera de foc se desparte în 3 proiectile."
+         "d": "Fire Orb se desparte în 3 proiectile."
         },
         {
          "power": "fbRadius",
          "value": 40,
-         "d": "Raza exploziei de foc crește cu 40%."
+         "d": "Raza exploziei Fire Orb crește cu 40%."
         }
        ]
       }
@@ -2442,7 +2442,7 @@
        {
         "power": "procFireball",
         "value": 15,
-        "d": "Șansa de Sferă de foc gratuită crește la 30%."
+        "d": "Șansa de Fire Orb gratuit crește la 30%."
        }
       ]
      }
@@ -2458,44 +2458,44 @@
      },
      {
       "n": 3,
-      "text": "15% șansă ca atacul de bază să arunce o Sferă de foc gratuită.",
+      "text": "15% șansă ca atacul de bază să arunce un Fire Orb gratuit.",
       "on": false
      },
      {
       "n": 5,
-      "text": "Sfera de foc se desparte în 3 proiectile. · Raza exploziei de foc crește cu 40%.",
+      "text": "Fire Orb se desparte în 3 proiectile. · Raza exploziei Fire Orb crește cu 40%.",
       "on": false
      },
      {
       "n": "★",
-      "text": "Set Trezit (5 piese ★5): +50% daune de foc · -10% timp de reîncărcare · Șansa de Sferă de foc gratuită crește la 30%.",
+      "text": "Relicvă trezită (5 piese ★5): +50% daune de foc · -10% timp de reîncărcare · Șansa de Fire Orb gratuit crește la 30%.",
       "on": false
      }
     ],
     "pieces": [
      {
       "slot": "weapon",
-      "n": "Lampa Pustnicului",
+      "n": "Draevor's Kindling Rod",
       "owned": false
      },
      {
       "slot": "helm",
-      "n": "Coiful de Cenușă",
+      "n": "Helm of Cooling Slag",
       "owned": false
      },
      {
       "slot": "armor",
-      "n": "Zalele Pârjolite",
+      "n": "Scorched Mail of Draevor",
       "owned": false
      },
      {
       "slot": "gloves",
-      "n": "Mănușile Scânteii",
+      "n": "Sparkwright Gauntlets",
       "owned": false
      },
      {
       "slot": "amulet",
-      "n": "Talismanul de Jar",
+      "n": "Ember Core Talisman",
       "owned": false
      }
     ]
@@ -2508,13 +2508,13 @@
      "id": "ger",
      "r": 1,
      "nt": 5,
-     "n": "Bastionul Ghețarului",
+     "n": "Relic of Ithrael – Frozen Memory",
      "color": "#7fd4ff",
-     "lore": "Zidit din gheața care nu se topește niciodată.",
+     "lore": "Gheața păstrează intact tot ce a fost; cine o poartă nu uită și nu cedează.",
      "pieces": {
       "weapon": {
        "wtype": "sword",
-       "n": "Lama Ghețarului",
+       "n": "Blade of Kept Memory",
        "stats": {
         "dmgPct": 20,
         "cold": 15,
@@ -2522,14 +2522,14 @@
        }
       },
       "helm": {
-       "n": "Coiful de Chiciură",
+       "n": "Rimebound Helm",
        "stats": {
         "maxHp": 120,
         "armor": 20
        }
       },
       "armor": {
-       "n": "Platoșa Ghețarului",
+       "n": "Plate of Remembrance",
        "stats": {
         "maxHp": 200,
         "armorPct": 15,
@@ -2537,7 +2537,7 @@
        }
       },
       "boots": {
-       "n": "Cizmele Polare",
+       "n": "Stillfrost Greaves",
        "stats": {
         "maxHp": 80,
         "ms": 6,
@@ -2545,7 +2545,7 @@
        }
       },
       "ring": {
-       "n": "Inelul Iernii",
+       "n": "Ring of the Long Winter",
        "stats": {
         "cold": 15,
         "hpRegen": 4,
@@ -2570,7 +2570,7 @@
         {
          "power": "frostCdr",
          "value": 30,
-         "d": "Nova de gheață se reîncarcă cu 30% mai repede."
+         "d": "Frost Nova se reîncarcă cu 30% mai repede."
         }
        ]
       },
@@ -2579,12 +2579,12 @@
         {
          "power": "frostDouble",
          "value": 1,
-         "d": "Nova de gheață provoacă daune duble."
+         "d": "Frost Nova provoacă daune duble."
         },
         {
          "power": "frostVuln",
          "value": 20,
-         "d": "Inamicii loviți de Nova primesc +20% daune."
+         "d": "Inamicii loviți de Frost Nova primesc +20% daune."
         },
         {
          "power": "thorns",
@@ -2618,44 +2618,44 @@
      },
      {
       "n": 3,
-      "text": "Primești cu 12% mai puține daune. · Nova de gheață se reîncarcă cu 30% mai repede.",
+      "text": "Primești cu 12% mai puține daune. · Frost Nova se reîncarcă cu 30% mai repede.",
       "on": false
      },
      {
       "n": 5,
-      "text": "Nova de gheață provoacă daune duble. · Inamicii loviți de Nova primesc +20% daune. · Reflectă 30% din daunele primite corp la corp.",
+      "text": "Frost Nova provoacă daune duble. · Inamicii loviți de Frost Nova primesc +20% daune. · Reflectă 30% din daunele primite corp la corp.",
       "on": false
      },
      {
       "n": "★",
-      "text": "Set Trezit (5 piese ★5): +30% armură · Încă 8% reducere a daunelor primite.",
+      "text": "Relicvă trezită (5 piese ★5): +30% armură · Încă 8% reducere a daunelor primite.",
       "on": false
      }
     ],
     "pieces": [
      {
       "slot": "weapon",
-      "n": "Lama Ghețarului",
+      "n": "Blade of Kept Memory",
       "owned": false
      },
      {
       "slot": "helm",
-      "n": "Coiful de Chiciură",
+      "n": "Rimebound Helm",
       "owned": false
      },
      {
       "slot": "armor",
-      "n": "Platoșa Ghețarului",
+      "n": "Plate of Remembrance",
       "owned": false
      },
      {
       "slot": "boots",
-      "n": "Cizmele Polare",
+      "n": "Stillfrost Greaves",
       "owned": false
      },
      {
       "slot": "ring",
-      "n": "Inelul Iernii",
+      "n": "Ring of the Long Winter",
       "owned": false
      }
     ]
@@ -2668,13 +2668,13 @@
      "id": "furtuna",
      "r": 2,
      "nt": 7,
-     "n": "Cântecul Vijeliei",
+     "n": "Relic of Aureth – Stolen Hours",
      "color": "#ffe14a",
-     "lore": "Vânătorul care a tras în fulger și l-a prins.",
+     "lore": "Săgeți trase în clipe furate dintre secunde.",
      "pieces": {
       "weapon": {
        "wtype": "bow",
-       "n": "Arcul Tunetului",
+       "n": "Aureth's Hourbow",
        "stats": {
         "dmgPct": 22,
         "light": 18,
@@ -2682,28 +2682,28 @@
        }
       },
       "gloves": {
-       "n": "Mănușile Descărcării",
+       "n": "Gauntlets of the Quick Second",
        "stats": {
         "aps": 10,
         "crit": 3
        }
       },
       "boots": {
-       "n": "Pașii Vijeliei",
+       "n": "Stridesteal Boots",
        "stats": {
         "ms": 10,
         "aps": 5
        }
       },
       "ring": {
-       "n": "Inelul Scânteii",
+       "n": "Ring of Borrowed Time",
        "stats": {
         "light": 15,
         "critDmg": 15
        }
       },
       "amulet": {
-       "n": "Pandantivul Norilor",
+       "n": "Pendant of the Storm Hour",
        "stats": {
         "light": 12,
         "cdr": 6,
@@ -2728,7 +2728,7 @@
         {
          "power": "procChain",
          "value": 12,
-         "d": "12% șansă ca atacul să declanșeze gratuit Lanț de fulger."
+         "d": "12% șansă ca atacul să declanșeze gratuit Chain Lightning."
         }
        ]
       },
@@ -2740,7 +2740,7 @@
         {
          "power": "chainJumps",
          "value": 3,
-         "d": "Lanțul de fulger sare de încă 3 ori."
+         "d": "Chain Lightning sare de încă 3 ori."
         },
         {
          "power": "pierce",
@@ -2758,7 +2758,7 @@
        {
         "power": "procChain",
         "value": 13,
-        "d": "Șansa de fulger gratuit crește la 25%."
+        "d": "Șansa de Chain Lightning gratuit crește la 25%."
        }
       ]
      }
@@ -2774,44 +2774,44 @@
      },
      {
       "n": 3,
-      "text": "Atacul de bază trage încă 2 săgeți. · 12% șansă ca atacul să declanșeze gratuit Lanț de fulger.",
+      "text": "Atacul de bază trage încă 2 săgeți. · 12% șansă ca atacul să declanșeze gratuit Chain Lightning.",
       "on": false
      },
      {
       "n": 5,
-      "text": "+10% viteză de mișcare · Lanțul de fulger sare de încă 3 ori. · Săgețile străpung 2 inamici.",
+      "text": "+10% viteză de mișcare · Chain Lightning sare de încă 3 ori. · Săgețile străpung 2 inamici.",
       "on": false
      },
      {
       "n": "★",
-      "text": "Set Trezit (5 piese ★5): +20% viteză de atac · Șansa de fulger gratuit crește la 25%.",
+      "text": "Relicvă trezită (5 piese ★5): +20% viteză de atac · Șansa de Chain Lightning gratuit crește la 25%.",
       "on": false
      }
     ],
     "pieces": [
      {
       "slot": "weapon",
-      "n": "Arcul Tunetului",
+      "n": "Aureth's Hourbow",
       "owned": false
      },
      {
       "slot": "gloves",
-      "n": "Mănușile Descărcării",
+      "n": "Gauntlets of the Quick Second",
       "owned": false
      },
      {
       "slot": "boots",
-      "n": "Pașii Vijeliei",
+      "n": "Stridesteal Boots",
       "owned": false
      },
      {
       "slot": "ring",
-      "n": "Inelul Scânteii",
+      "n": "Ring of Borrowed Time",
       "owned": false
      },
      {
       "slot": "amulet",
-      "n": "Pandantivul Norilor",
+      "n": "Pendant of the Storm Hour",
       "owned": false
      }
     ]
@@ -2824,13 +2824,13 @@
      "id": "umbra",
      "r": 3,
      "nt": 9,
-     "n": "Pașii Amurgului",
+     "n": "Relic of Maltheron – Last Breath",
      "color": "#a05cff",
-     "lore": "Nimeni nu i-a văzut chipul; doar rănile.",
+     "lore": "Lama care știe când se termină o viață.",
      "pieces": {
       "weapon": {
        "wtype": "sword",
-       "n": "Lama Amurgului",
+       "n": "Maltheron's Final Edge",
        "stats": {
         "dmgPct": 25,
         "crit": 5,
@@ -2838,28 +2838,28 @@
        }
       },
       "helm": {
-       "n": "Masca fără Chip",
+       "n": "Faceless Mourning Mask",
        "stats": {
         "crit": 4,
         "maxHp": 150
        }
       },
       "gloves": {
-       "n": "Ghearele Nopții",
+       "n": "Talons of the Last Hour",
        "stats": {
         "aps": 8,
         "critDmg": 30
        }
       },
       "boots": {
-       "n": "Tălpile Tăcerii",
+       "n": "Soles of Quiet Endings",
        "stats": {
         "ms": 12,
         "crit": 3
        }
       },
       "ring": {
-       "n": "Inelul Ultimei Răsuflări",
+       "n": "Ring of the Last Breath",
        "stats": {
         "critDmg": 35,
         "dmgPct": 10
@@ -2884,7 +2884,7 @@
         {
          "power": "dashInvuln",
          "value": 1,
-         "d": "Saltul te face invulnerabil încă 1 secundă."
+         "d": "Abyss Step te face invulnerabil încă 1 secundă."
         }
        ]
       },
@@ -2928,7 +2928,7 @@
      },
      {
       "n": 3,
-      "text": "+60% daune împotriva inamicilor sub 30% viață. · Saltul te face invulnerabil încă 1 secundă.",
+      "text": "+60% daune împotriva inamicilor sub 30% viață. · Abyss Step te face invulnerabil încă 1 secundă.",
       "on": false
      },
      {
@@ -2938,34 +2938,34 @@
      },
      {
       "n": "★",
-      "text": "Set Trezit (5 piese ★5): Execuția: +100% daune sub 40% viață.",
+      "text": "Relicvă trezită (5 piese ★5): Execuția: +100% daune sub 40% viață.",
       "on": false
      }
     ],
     "pieces": [
      {
       "slot": "weapon",
-      "n": "Lama Amurgului",
+      "n": "Maltheron's Final Edge",
       "owned": false
      },
      {
       "slot": "helm",
-      "n": "Masca fără Chip",
+      "n": "Faceless Mourning Mask",
       "owned": false
      },
      {
       "slot": "gloves",
-      "n": "Ghearele Nopții",
+      "n": "Talons of the Last Hour",
       "owned": false
      },
      {
       "slot": "boots",
-      "n": "Tălpile Tăcerii",
+      "n": "Soles of Quiet Endings",
       "owned": false
      },
      {
       "slot": "ring",
-      "n": "Inelul Ultimei Răsuflări",
+      "n": "Ring of the Last Breath",
       "owned": false
      }
     ]
@@ -2978,27 +2978,27 @@
      "id": "sange",
      "r": 4,
      "nt": 11,
-     "n": "Răsuflarea Roșie",
+     "n": "Relic of Syrelath – Living Wound",
      "color": "#d0103a",
-     "lore": "Fiecare picătură vărsată se întoarce acasă.",
+     "lore": "Rana care se vindecă hrănindu-se din alții.",
      "pieces": {
       "weapon": {
        "wtype": "axe",
-       "n": "Securea Roșie",
+       "n": "Syrelath's Living Axe",
        "stats": {
         "dmgPct": 28,
         "lifeHit": 25
        }
       },
       "helm": {
-       "n": "Coroana Lacomă",
+       "n": "Crown of Hunger",
        "stats": {
         "maxHp": 300,
         "lifeHit": 15
        }
       },
       "armor": {
-       "n": "Mantia Purpurie",
+       "n": "Mantle of Open Veins",
        "stats": {
         "maxHp": 450,
         "armorPct": 12,
@@ -3006,14 +3006,14 @@
        }
       },
       "gloves": {
-       "n": "Strânsoarea Sângerie",
+       "n": "Grip of the Blooming Wound",
        "stats": {
         "aps": 10,
         "dmgPct": 10
        }
       },
       "amulet": {
-       "n": "Pecetea Răsuflării",
+       "n": "Heartseed Seal",
        "stats": {
         "maxHp": 250,
         "critDmg": 30,
@@ -3047,12 +3047,12 @@
         {
          "power": "whirlDmg",
          "value": 60,
-         "d": "Lovitura circulară: +60% daune."
+         "d": "Whirling Strike: +60% daune."
         },
         {
          "power": "whirlRadius",
          "value": 35,
-         "d": "Raza Loviturii circulare crește cu 35%."
+         "d": "Raza Whirling Strike crește cu 35%."
         },
         {
          "power": "thorns",
@@ -3072,7 +3072,7 @@
        {
         "power": "whirlDmg",
         "value": 60,
-        "d": "Lovitura circulară: încă +60% daune."
+        "d": "Whirling Strike: încă +60% daune."
        }
       ]
      }
@@ -3093,39 +3093,39 @@
      },
      {
       "n": 5,
-      "text": "Lovitura circulară: +60% daune. · Raza Loviturii circulare crește cu 35%. · Reflectă 25% din daunele primite corp la corp.",
+      "text": "Whirling Strike: +60% daune. · Raza Whirling Strike crește cu 35%. · Reflectă 25% din daunele primite corp la corp.",
       "on": false
      },
      {
       "n": "★",
-      "text": "Set Trezit (5 piese ★5): Încă 6% furt de viață. · Lovitura circulară: încă +60% daune.",
+      "text": "Relicvă trezită (5 piese ★5): Încă 6% furt de viață. · Whirling Strike: încă +60% daune.",
       "on": false
      }
     ],
     "pieces": [
      {
       "slot": "weapon",
-      "n": "Securea Roșie",
+      "n": "Syrelath's Living Axe",
       "owned": false
      },
      {
       "slot": "helm",
-      "n": "Coroana Lacomă",
+      "n": "Crown of Hunger",
       "owned": false
      },
      {
       "slot": "armor",
-      "n": "Mantia Purpurie",
+      "n": "Mantle of Open Veins",
       "owned": false
      },
      {
       "slot": "gloves",
-      "n": "Strânsoarea Sângerie",
+      "n": "Grip of the Blooming Wound",
       "owned": false
      },
      {
       "slot": "amulet",
-      "n": "Pecetea Răsuflării",
+      "n": "Heartseed Seal",
       "owned": false
      }
     ]
@@ -3138,13 +3138,13 @@
      "id": "morvan",
      "r": 5,
      "nt": 12,
-     "n": "Aripile Phoenixului",
+     "n": "Relic of Varkhen – Dominion",
      "color": "#ffb347",
-     "lore": "Țesute din penele pe care Phoenixul le-a primit înapoi.",
+     "lore": "Varkhen a pus lanț fiecărui element. Când Ancorele s-au rupt, lanțurile au rămas, așteptând o nouă voință.",
      "pieces": {
       "weapon": {
        "wtype": "staff",
-       "n": "Sceptrul Renașterii",
+       "n": "Varkhen's Scepter of Command",
        "stats": {
         "dmgPct": 35,
         "fire": 20,
@@ -3153,7 +3153,7 @@
        }
       },
       "helm": {
-       "n": "Coroana de Jar",
+       "n": "Crown of Dominion",
        "stats": {
         "maxHp": 500,
         "cdr": 8,
@@ -3161,7 +3161,7 @@
        }
       },
       "armor": {
-       "n": "Pieptarul Penelor",
+       "n": "Dominion Plate",
        "stats": {
         "maxHp": 700,
         "armorPct": 15,
@@ -3169,7 +3169,7 @@
        }
       },
       "ring": {
-       "n": "Inelul Cenușii",
+       "n": "Seal of Will",
        "stats": {
         "fire": 15,
         "cold": 15,
@@ -3177,7 +3177,7 @@
        }
       },
       "amulet": {
-       "n": "Ochiul Phoenixului",
+       "n": "Eye of Varkhen",
        "stats": {
         "cdr": 10,
         "critDmg": 40,
@@ -3199,17 +3199,17 @@
         {
          "power": "procFireball",
          "value": 12,
-         "d": "12% șansă de Sferă de foc gratuită la atac."
+         "d": "12% șansă de Fire Orb gratuit la atac."
         },
         {
          "power": "procChain",
          "value": 12,
-         "d": "12% șansă de Lanț de fulger gratuit la atac."
+         "d": "12% șansă de Chain Lightning gratuit la atac."
         },
         {
          "power": "frostVuln",
          "value": 25,
-         "d": "Inamicii loviți de Nova primesc +25% daune."
+         "d": "Inamicii loviți de Frost Nova primesc +25% daune."
         }
        ]
       },
@@ -3218,17 +3218,17 @@
         {
          "power": "fbSplit",
          "value": 3,
-         "d": "Sfera de foc se desparte în 3."
+         "d": "Fire Orb se desparte în 3."
         },
         {
          "power": "chainJumps",
          "value": 4,
-         "d": "Lanțul de fulger sare de încă 4 ori."
+         "d": "Chain Lightning sare de încă 4 ori."
         },
         {
          "power": "frostDouble",
          "value": 1,
-         "d": "Nova de gheață provoacă daune duble."
+         "d": "Frost Nova provoacă daune duble."
         },
         {
          "power": "dmgReduce",
@@ -3251,12 +3251,12 @@
        {
         "power": "procFireball",
         "value": 13,
-        "d": "Sfera de foc gratuită: 25%."
+        "d": "Fire Orb gratuit: 25%."
        },
        {
         "power": "procChain",
         "value": 13,
-        "d": "Fulgerul gratuit: 25%."
+        "d": "Chain Lightning gratuit: 25%."
        }
       ]
      }
@@ -3272,44 +3272,44 @@
      },
      {
       "n": 3,
-      "text": "12% șansă de Sferă de foc gratuită la atac. · 12% șansă de Lanț de fulger gratuit la atac. · Inamicii loviți de Nova primesc +25% daune.",
+      "text": "12% șansă de Fire Orb gratuit la atac. · 12% șansă de Chain Lightning gratuit la atac. · Inamicii loviți de Frost Nova primesc +25% daune.",
       "on": false
      },
      {
       "n": 5,
-      "text": "Sfera de foc se desparte în 3. · Lanțul de fulger sare de încă 4 ori. · Nova de gheață provoacă daune duble. · Primești cu 15% mai puține daune. · +25% daune împotriva boșilor.",
+      "text": "Fire Orb se desparte în 3. · Chain Lightning sare de încă 4 ori. · Frost Nova provoacă daune duble. · Primești cu 15% mai puține daune. · +25% daune împotriva boșilor.",
       "on": false
      },
      {
       "n": "★",
-      "text": "Set Trezit (5 piese ★5): -10% timp de reîncărcare · Sfera de foc gratuită: 25%. · Fulgerul gratuit: 25%.",
+      "text": "Relicvă trezită (5 piese ★5): -10% timp de reîncărcare · Fire Orb gratuit: 25%. · Chain Lightning gratuit: 25%.",
       "on": false
      }
     ],
     "pieces": [
      {
       "slot": "weapon",
-      "n": "Sceptrul Renașterii",
+      "n": "Varkhen's Scepter of Command",
       "owned": false
      },
      {
       "slot": "helm",
-      "n": "Coroana de Jar",
+      "n": "Crown of Dominion",
       "owned": false
      },
      {
       "slot": "armor",
-      "n": "Pieptarul Penelor",
+      "n": "Dominion Plate",
       "owned": false
      },
      {
       "slot": "ring",
-      "n": "Inelul Cenușii",
+      "n": "Seal of Will",
       "owned": false
      },
      {
       "slot": "amulet",
-      "n": "Ochiul Phoenixului",
+      "n": "Eye of Varkhen",
       "owned": false
      }
     ]
@@ -3346,7 +3346,7 @@
   [
    "event:toast",
    [
-    "Nu îndeplinești condițiile Renașterii.",
+    "Nu îndeplinești condițiile Ascension.",
     "#e5594d"
    ]
   ],
@@ -3354,7 +3354,7 @@
    "reborn-early",
    {
     "ok": false,
-    "msg": "Nu îndeplinești condițiile Renașterii."
+    "msg": "Nu îndeplinești condițiile Ascension."
    }
   ],
   [
@@ -3453,7 +3453,7 @@
      "+0%"
     ],
     [
-     "Renaștere",
+     "Ascension",
      0
     ]
    ]
@@ -3510,7 +3510,7 @@
    "buy:fierar:stone",
    {
     "ok": true,
-    "msg": "Ai cumpărat: Cremene."
+    "msg": "Ai cumpărat: Anchor Shard."
    }
   ],
   [
@@ -3521,7 +3521,7 @@
    "buy:fierar:stone10",
    {
     "ok": true,
-    "msg": "Ai cumpărat: 10 Cremeni."
+    "msg": "Ai cumpărat: 10 Anchor Shards."
    }
   ],
   [
@@ -3532,7 +3532,7 @@
    "buy:fierar:protect",
    {
     "ok": true,
-    "msg": "Ai cumpărat: Pecete de Ocrotire."
+    "msg": "Ai cumpărat: Warding Seal."
    }
   ],
   [
@@ -3543,7 +3543,7 @@
    "buy:fierar:luck",
    {
     "ok": true,
-    "msg": "Ai cumpărat: Potcoava Norocului."
+    "msg": "Ai cumpărat: Thread of Aureth."
    }
   ],
   [
@@ -3554,7 +3554,7 @@
    "buy:alchimist:praf",
    {
     "ok": true,
-    "msg": "Ai cumpărat: Pulbere de Felinar."
+    "msg": "Ai cumpărat: Abyssal Dust."
    }
   ],
   [
@@ -3565,7 +3565,7 @@
    "buy:alchimist:cristal",
    {
     "ok": true,
-    "msg": "Ai cumpărat: Lacrimă de Sare."
+    "msg": "Ai cumpărat: Silence Crystal."
    }
   ],
   [
@@ -3576,7 +3576,7 @@
    "buy:alchimist:cristalE",
    {
     "ok": true,
-    "msg": "Ai cumpărat: Lacrimă de Sare."
+    "msg": "Ai cumpărat: Silence Crystal."
    }
   ],
   [
@@ -3587,7 +3587,7 @@
    "buy:alchimist:eFurie",
    {
     "ok": true,
-    "msg": "Ai cumpărat: Fiertura Furiei."
+    "msg": "Ai cumpărat: Draught of Fury."
    }
   ],
   [
@@ -3598,7 +3598,7 @@
    "buy:alchimist:eNoroc",
    {
     "ok": true,
-    "msg": "Ai cumpărat: Fiertura Norocului."
+    "msg": "Ai cumpărat: Draught of Fortune."
    }
   ],
   [
@@ -3609,7 +3609,7 @@
    "buy:alchimist:eMinte",
    {
     "ok": true,
-    "msg": "Ai cumpărat: Fiertura Minții."
+    "msg": "Ai cumpărat: Draught of Insight."
    }
   ],
   [
@@ -3631,7 +3631,7 @@
    "buy:alchimist:setBox",
    {
     "ok": true,
-    "msg": "Ai cumpărat: Cufăr de set."
+    "msg": "Ai cumpărat: Cufăr de relicvă."
    }
   ],
   [
@@ -3649,49 +3649,49 @@
    "skillUp:whirl",
    {
     "ok": true,
-    "msg": "Lovitură circulară rang 2."
+    "msg": "Whirling Strike rang 2."
    }
   ],
   [
    "skillUp:fireball",
    {
     "ok": true,
-    "msg": "Sferă de foc rang 2."
+    "msg": "Fire Orb rang 2."
    }
   ],
   [
    "skillUp:frost",
    {
     "ok": true,
-    "msg": "Nova de gheață rang 1."
+    "msg": "Frost Nova rang 1."
    }
   ],
   [
    "skillUp:chain",
    {
     "ok": true,
-    "msg": "Lanț de fulger rang 1."
+    "msg": "Chain Lightning rang 1."
    }
   ],
   [
    "skillUp:dash",
    {
     "ok": true,
-    "msg": "Salt rang 2."
+    "msg": "Abyss Step rang 2."
    }
   ],
   [
    "skillUp:vigor",
    {
     "ok": true,
-    "msg": "Vigoare rang 1."
+    "msg": "Vigor rang 1."
    }
   ],
   [
    "skillUp:precision",
    {
     "ok": true,
-    "msg": "Precizie rang 1."
+    "msg": "Precision rang 1."
    }
   ],
   [
@@ -3829,7 +3829,7 @@
      "cls": "up"
     },
     {
-     "text": "Atacurile de bază au 20% șansă să lanseze gratuit o Sferă de foc.",
+     "text": "Atacurile de bază au 20% șansă să lanseze gratuit un Fire Orb.",
      "cls": "power"
     }
    ]
@@ -4004,11 +4004,11 @@
      "text": "+5% daune"
     },
     {
-     "text": "Nova de gheață se reîncarcă de 2× mai repede.",
+     "text": "Frost Nova se reîncarcă de 2× mai repede.",
      "cls": "power"
     },
     {
-     "text": "Nova de gheață provoacă daune duble.",
+     "text": "Frost Nova provoacă daune duble.",
      "cls": "power"
     }
    ]
@@ -4040,7 +4040,7 @@
      "text": "+5% daune"
     },
     {
-     "text": "Lanțul de fulger sare de încă 3 ori.",
+     "text": "Chain Lightning sare de încă 3 ori.",
      "cls": "power"
     }
    ]
@@ -4072,11 +4072,11 @@
      "text": "+5% daune"
     },
     {
-     "text": "Lovitura circulară: +80% daune.",
+     "text": "Whirling Strike: +80% daune.",
      "cls": "power"
     },
     {
-     "text": "Lovitura circulară: rază +25%.",
+     "text": "Whirling Strike: rază +25%.",
      "cls": "power"
     }
    ]
@@ -4108,7 +4108,7 @@
      "text": "+5% daune"
     },
     {
-     "text": "Saltul te face invulnerabil încă 1,2 secunde.",
+     "text": "Abyss Step te face invulnerabil încă 1,2 secunde.",
      "cls": "power"
     }
    ]
@@ -4140,7 +4140,7 @@
      "text": "+5% daune"
     },
     {
-     "text": "Exploziile Sferei de foc sunt cu 60% mai mari.",
+     "text": "Exploziile Fire Orb sunt cu 60% mai mari.",
      "cls": "power"
     }
    ]
@@ -4166,14 +4166,14 @@
    "equip-set",
    {
     "ok": true,
-    "msg": "Ai echipat Coiful de Cenușă."
+    "msg": "Ai echipat Helm of Cooling Slag."
    }
   ],
   [
    "upgrade-set-0",
    {
     "ok": true,
-    "msg": "Succes! Coiful de Cenușă +1",
+    "msg": "Succes! Helm of Cooling Slag +1",
     "success": true,
     "from": 0,
     "to": 1
@@ -4183,7 +4183,7 @@
    "upgrade-set-1",
    {
     "ok": true,
-    "msg": "Succes! Coiful de Cenușă +2",
+    "msg": "Succes! Helm of Cooling Slag +2",
     "success": true,
     "from": 1,
     "to": 2
@@ -4193,7 +4193,7 @@
    "upgrade-set-2",
    {
     "ok": true,
-    "msg": "Succes! Coiful de Cenușă +3",
+    "msg": "Succes! Helm of Cooling Slag +3",
     "success": true,
     "from": 2,
     "to": 3
@@ -4203,7 +4203,7 @@
    "upgrade-set-3",
    {
     "ok": true,
-    "msg": "Succes! Coiful de Cenușă +4",
+    "msg": "Succes! Helm of Cooling Slag +4",
     "success": true,
     "from": 3,
     "to": 4
@@ -4213,7 +4213,7 @@
    "upgrade-set-4",
    {
     "ok": true,
-    "msg": "Succes! Coiful de Cenușă +5",
+    "msg": "Succes! Helm of Cooling Slag +5",
     "success": true,
     "from": 4,
     "to": 5
@@ -4223,7 +4223,7 @@
    "upgrade-set-5",
    {
     "ok": true,
-    "msg": "Succes! Coiful de Cenușă +6",
+    "msg": "Succes! Helm of Cooling Slag +6",
     "success": true,
     "from": 5,
     "to": 6
@@ -4233,7 +4233,7 @@
    "upgrade-set-6",
    {
     "ok": true,
-    "msg": "Succes! Coiful de Cenușă +7",
+    "msg": "Succes! Helm of Cooling Slag +7",
     "success": true,
     "from": 6,
     "to": 7
@@ -4260,7 +4260,7 @@
    "upgrade-set-8",
    {
     "ok": true,
-    "msg": "Succes! Coiful de Cenușă +8",
+    "msg": "Succes! Helm of Cooling Slag +8",
     "success": true,
     "from": 7,
     "to": 8
@@ -4270,7 +4270,7 @@
    "upgrade-set-9",
    {
     "ok": true,
-    "msg": "Succes! Coiful de Cenușă +9",
+    "msg": "Succes! Helm of Cooling Slag +9",
     "success": true,
     "from": 8,
     "to": 9
@@ -4279,7 +4279,7 @@
   [
    "event:toast",
    [
-    "Întărirea a eșuat. Pecetea de Ocrotire a păstrat nivelul.",
+    "Întărirea a eșuat. Warding Seal a păstrat nivelul.",
     "#e5594d"
    ]
   ],
@@ -4288,7 +4288,7 @@
    {
     "ok": true,
     "success": false,
-    "msg": "Întărirea a eșuat. Pecetea de Ocrotire a păstrat nivelul.",
+    "msg": "Întărirea a eșuat. Warding Seal a păstrat nivelul.",
     "from": 9,
     "to": 9
    }
@@ -4297,7 +4297,7 @@
    "upgrade-set-11",
    {
     "ok": true,
-    "msg": "Succes! Coiful de Cenușă +10",
+    "msg": "Succes! Helm of Cooling Slag +10",
     "success": true,
     "from": 9,
     "to": 10
@@ -4306,7 +4306,7 @@
   [
    "event:toast",
    [
-    "Întărirea a eșuat. Pecetea de Ocrotire a păstrat nivelul.",
+    "Întărirea a eșuat. Warding Seal a păstrat nivelul.",
     "#e5594d"
    ]
   ],
@@ -4315,7 +4315,7 @@
    {
     "ok": true,
     "success": false,
-    "msg": "Întărirea a eșuat. Pecetea de Ocrotire a păstrat nivelul.",
+    "msg": "Întărirea a eșuat. Warding Seal a păstrat nivelul.",
     "from": 10,
     "to": 10
    }
@@ -4323,7 +4323,7 @@
   [
    "event:toast",
    [
-    "Întărirea a eșuat. Pecetea de Ocrotire a păstrat nivelul.",
+    "Întărirea a eșuat. Warding Seal a păstrat nivelul.",
     "#e5594d"
    ]
   ],
@@ -4332,7 +4332,7 @@
    {
     "ok": true,
     "success": false,
-    "msg": "Întărirea a eșuat. Pecetea de Ocrotire a păstrat nivelul.",
+    "msg": "Întărirea a eșuat. Warding Seal a păstrat nivelul.",
     "from": 10,
     "to": 10
    }
@@ -4341,7 +4341,7 @@
    "upgrade-set-14",
    {
     "ok": true,
-    "msg": "Succes! Coiful de Cenușă +11",
+    "msg": "Succes! Helm of Cooling Slag +11",
     "success": true,
     "from": 10,
     "to": 11
@@ -4350,7 +4350,7 @@
   [
    "event:toast",
    [
-    "Întărirea a eșuat. Pecetea de Ocrotire a păstrat nivelul.",
+    "Întărirea a eșuat. Warding Seal a păstrat nivelul.",
     "#e5594d"
    ]
   ],
@@ -4359,7 +4359,7 @@
    {
     "ok": true,
     "success": false,
-    "msg": "Întărirea a eșuat. Pecetea de Ocrotire a păstrat nivelul.",
+    "msg": "Întărirea a eșuat. Warding Seal a păstrat nivelul.",
     "from": 11,
     "to": 11
    }
@@ -4368,7 +4368,7 @@
    "evolve-0",
    {
     "ok": true,
-    "msg": "Coiful de Cenușă a evoluat la ★1!",
+    "msg": "Helm of Cooling Slag a evoluat la ★1!",
     "stars": 1
    }
   ],
@@ -4376,7 +4376,7 @@
    "evolve-1",
    {
     "ok": true,
-    "msg": "Coiful de Cenușă a evoluat la ★2!",
+    "msg": "Helm of Cooling Slag a evoluat la ★2!",
     "stars": 2
    }
   ],
@@ -4384,7 +4384,7 @@
    "evolve-2",
    {
     "ok": true,
-    "msg": "Coiful de Cenușă a evoluat la ★3!",
+    "msg": "Helm of Cooling Slag a evoluat la ★3!",
     "stars": 3
    }
   ],
@@ -4392,7 +4392,7 @@
    "evolve-3",
    {
     "ok": true,
-    "msg": "Coiful de Cenușă a evoluat la ★4!",
+    "msg": "Helm of Cooling Slag a evoluat la ★4!",
     "stars": 4
    }
   ],
@@ -4400,7 +4400,7 @@
    "evolve-4",
    {
     "ok": true,
-    "msg": "Coiful de Cenușă a evoluat la ★5!",
+    "msg": "Helm of Cooling Slag a evoluat la ★5!",
     "stars": 5
    }
   ],
@@ -4425,13 +4425,13 @@
      "id": "jar",
      "r": 0,
      "nt": 3,
-     "n": "Jarul Pustnicului",
+     "n": "Relic of Draevor – Kindled Matter",
      "color": "#ff6a2a",
-     "lore": "Un sihastru a ars în ocne, dar flacăra lui n-a murit.",
+     "lore": "Unelte ale celui care a turnat lumea; materia își amintește focul care a modelat-o.",
      "pieces": {
       "weapon": {
        "wtype": "staff",
-       "n": "Lampa Pustnicului",
+       "n": "Draevor's Kindling Rod",
        "stats": {
         "dmgPct": 18,
         "fire": 15,
@@ -4439,7 +4439,7 @@
        }
       },
       "helm": {
-       "n": "Coiful de Cenușă",
+       "n": "Helm of Cooling Slag",
        "stats": {
         "maxHp": 40,
         "fire": 10,
@@ -4447,7 +4447,7 @@
        }
       },
       "armor": {
-       "n": "Zalele Pârjolite",
+       "n": "Scorched Mail of Draevor",
        "stats": {
         "maxHp": 70,
         "armor": 12,
@@ -4455,14 +4455,14 @@
        }
       },
       "gloves": {
-       "n": "Mănușile Scânteii",
+       "n": "Sparkwright Gauntlets",
        "stats": {
         "aps": 6,
         "fire": 10
        }
       },
       "amulet": {
-       "n": "Talismanul de Jar",
+       "n": "Ember Core Talisman",
        "stats": {
         "cdr": 6,
         "fire": 12,
@@ -4481,7 +4481,7 @@
         {
          "power": "procFireball",
          "value": 15,
-         "d": "15% șansă ca atacul de bază să arunce o Sferă de foc gratuită."
+         "d": "15% șansă ca atacul de bază să arunce un Fire Orb gratuit."
         }
        ]
       },
@@ -4490,12 +4490,12 @@
         {
          "power": "fbSplit",
          "value": 3,
-         "d": "Sfera de foc se desparte în 3 proiectile."
+         "d": "Fire Orb se desparte în 3 proiectile."
         },
         {
          "power": "fbRadius",
          "value": 40,
-         "d": "Raza exploziei de foc crește cu 40%."
+         "d": "Raza exploziei Fire Orb crește cu 40%."
         }
        ]
       }
@@ -4509,7 +4509,7 @@
        {
         "power": "procFireball",
         "value": 15,
-        "d": "Șansa de Sferă de foc gratuită crește la 30%."
+        "d": "Șansa de Fire Orb gratuit crește la 30%."
        }
       ]
      }
@@ -4525,44 +4525,44 @@
      },
      {
       "n": 3,
-      "text": "15% șansă ca atacul de bază să arunce o Sferă de foc gratuită.",
+      "text": "15% șansă ca atacul de bază să arunce un Fire Orb gratuit.",
       "on": false
      },
      {
       "n": 5,
-      "text": "Sfera de foc se desparte în 3 proiectile. · Raza exploziei de foc crește cu 40%.",
+      "text": "Fire Orb se desparte în 3 proiectile. · Raza exploziei Fire Orb crește cu 40%.",
       "on": false
      },
      {
       "n": "★",
-      "text": "Set Trezit (5 piese ★5): +50% daune de foc · -10% timp de reîncărcare · Șansa de Sferă de foc gratuită crește la 30%.",
+      "text": "Relicvă trezită (5 piese ★5): +50% daune de foc · -10% timp de reîncărcare · Șansa de Fire Orb gratuit crește la 30%.",
       "on": false
      }
     ],
     "pieces": [
      {
       "slot": "weapon",
-      "n": "Lampa Pustnicului",
+      "n": "Draevor's Kindling Rod",
       "owned": false
      },
      {
       "slot": "helm",
-      "n": "Coiful de Cenușă",
+      "n": "Helm of Cooling Slag",
       "owned": true
      },
      {
       "slot": "armor",
-      "n": "Zalele Pârjolite",
+      "n": "Scorched Mail of Draevor",
       "owned": false
      },
      {
       "slot": "gloves",
-      "n": "Mănușile Scânteii",
+      "n": "Sparkwright Gauntlets",
       "owned": false
      },
      {
       "slot": "amulet",
-      "n": "Talismanul de Jar",
+      "n": "Ember Core Talisman",
       "owned": false
      }
     ]
@@ -4579,7 +4579,7 @@
    "salvage",
    {
     "ok": true,
-    "msg": "Ai topit: 1 Cremene",
+    "msg": "Ai topit: 1 Anchor Shard",
     "got": {
      "stone": 1
     }
@@ -4589,7 +4589,7 @@
    "equip-leg",
    {
     "ok": true,
-    "msg": "Ai echipat Ecoul lui Morvan."
+    "msg": "Ai echipat Echo of the First Silence."
    }
   ],
   [
@@ -4725,7 +4725,7 @@
      "+0%"
     ],
     [
-     "Renaștere",
+     "Ascension",
      0
     ]
    ]
@@ -4742,7 +4742,7 @@
       "ok": true
      },
      {
-      "text": "Învinge gardianul din Ocna de Chiciură",
+      "text": "Învinge gardianul din Rimehold Pit",
       "ok": true
      },
      {
@@ -4751,26 +4751,26 @@
      }
     ],
     "rewards": [
-     "15 Pană de Phoenix",
+     "15 Resonant Core",
      "+3 puncte de abilitate",
      "Limita rangului abilităților: 12",
      "+15% daune (permanent, total)",
      "+150 viață (permanent, total)",
      "+10% aur găsit (permanent, total)",
-     "Se deschide setul Bastionul Ghețarului",
-     "Noi adâncuri"
+     "Se deschide relicva Relic of Ithrael – Frozen Memory",
+     "Noi Descent Chambers"
     ],
     "set": {
      "id": "ger",
      "r": 1,
      "nt": 5,
-     "n": "Bastionul Ghețarului",
+     "n": "Relic of Ithrael – Frozen Memory",
      "color": "#7fd4ff",
-     "lore": "Zidit din gheața care nu se topește niciodată.",
+     "lore": "Gheața păstrează intact tot ce a fost; cine o poartă nu uită și nu cedează.",
      "pieces": {
       "weapon": {
        "wtype": "sword",
-       "n": "Lama Ghețarului",
+       "n": "Blade of Kept Memory",
        "stats": {
         "dmgPct": 20,
         "cold": 15,
@@ -4778,14 +4778,14 @@
        }
       },
       "helm": {
-       "n": "Coiful de Chiciură",
+       "n": "Rimebound Helm",
        "stats": {
         "maxHp": 120,
         "armor": 20
        }
       },
       "armor": {
-       "n": "Platoșa Ghețarului",
+       "n": "Plate of Remembrance",
        "stats": {
         "maxHp": 200,
         "armorPct": 15,
@@ -4793,7 +4793,7 @@
        }
       },
       "boots": {
-       "n": "Cizmele Polare",
+       "n": "Stillfrost Greaves",
        "stats": {
         "maxHp": 80,
         "ms": 6,
@@ -4801,7 +4801,7 @@
        }
       },
       "ring": {
-       "n": "Inelul Iernii",
+       "n": "Ring of the Long Winter",
        "stats": {
         "cold": 15,
         "hpRegen": 4,
@@ -4826,7 +4826,7 @@
         {
          "power": "frostCdr",
          "value": 30,
-         "d": "Nova de gheață se reîncarcă cu 30% mai repede."
+         "d": "Frost Nova se reîncarcă cu 30% mai repede."
         }
        ]
       },
@@ -4835,12 +4835,12 @@
         {
          "power": "frostDouble",
          "value": 1,
-         "d": "Nova de gheață provoacă daune duble."
+         "d": "Frost Nova provoacă daune duble."
         },
         {
          "power": "frostVuln",
          "value": 20,
-         "d": "Inamicii loviți de Nova primesc +20% daune."
+         "d": "Inamicii loviți de Frost Nova primesc +20% daune."
         },
         {
          "power": "thorns",
@@ -4875,15 +4875,15 @@
   [
    "event:announce",
    [
-    "Renașterea 1",
-    "Phoenixul și-a recăpătat o pană · setul Bastionul Ghețarului s-a deschis"
+    "Ascension · AWAKENED",
+    "Relicvă nouă: Relic of Ithrael – Frozen Memory"
    ]
   ],
   [
    "reborn:0",
    {
     "ok": true,
-    "msg": "Renașterea 1!",
+    "msg": "Ascension · AWAKENED!",
     "R": 1
    }
   ],
@@ -4899,7 +4899,7 @@
       "ok": true
      },
      {
-      "text": "Învinge gardianul din Cuptorul Clopotarilor",
+      "text": "Învinge gardianul din Bellwright's Furnace",
       "ok": true
      },
      {
@@ -4908,7 +4908,7 @@
      }
     ],
     "rewards": [
-     "20 Pană de Phoenix",
+     "20 Resonant Core",
      "+6 puncte de abilitate",
      "Limita rangului abilităților: 14",
      "+35% daune (permanent, total)",
@@ -4916,20 +4916,20 @@
      "+10% armură (permanent, total)",
      "+20% aur găsit (permanent, total)",
      "-5% timp de reîncărcare (permanent, total)",
-     "Se deschide setul Cântecul Vijeliei",
-     "Noi adâncuri"
+     "Se deschide relicva Relic of Aureth – Stolen Hours",
+     "Noi Descent Chambers"
     ],
     "set": {
      "id": "furtuna",
      "r": 2,
      "nt": 7,
-     "n": "Cântecul Vijeliei",
+     "n": "Relic of Aureth – Stolen Hours",
      "color": "#ffe14a",
-     "lore": "Vânătorul care a tras în fulger și l-a prins.",
+     "lore": "Săgeți trase în clipe furate dintre secunde.",
      "pieces": {
       "weapon": {
        "wtype": "bow",
-       "n": "Arcul Tunetului",
+       "n": "Aureth's Hourbow",
        "stats": {
         "dmgPct": 22,
         "light": 18,
@@ -4937,28 +4937,28 @@
        }
       },
       "gloves": {
-       "n": "Mănușile Descărcării",
+       "n": "Gauntlets of the Quick Second",
        "stats": {
         "aps": 10,
         "crit": 3
        }
       },
       "boots": {
-       "n": "Pașii Vijeliei",
+       "n": "Stridesteal Boots",
        "stats": {
         "ms": 10,
         "aps": 5
        }
       },
       "ring": {
-       "n": "Inelul Scânteii",
+       "n": "Ring of Borrowed Time",
        "stats": {
         "light": 15,
         "critDmg": 15
        }
       },
       "amulet": {
-       "n": "Pandantivul Norilor",
+       "n": "Pendant of the Storm Hour",
        "stats": {
         "light": 12,
         "cdr": 6,
@@ -4983,7 +4983,7 @@
         {
          "power": "procChain",
          "value": 12,
-         "d": "12% șansă ca atacul să declanșeze gratuit Lanț de fulger."
+         "d": "12% șansă ca atacul să declanșeze gratuit Chain Lightning."
         }
        ]
       },
@@ -4995,7 +4995,7 @@
         {
          "power": "chainJumps",
          "value": 3,
-         "d": "Lanțul de fulger sare de încă 3 ori."
+         "d": "Chain Lightning sare de încă 3 ori."
         },
         {
          "power": "pierce",
@@ -5013,7 +5013,7 @@
        {
         "power": "procChain",
         "value": 13,
-        "d": "Șansa de fulger gratuit crește la 25%."
+        "d": "Șansa de Chain Lightning gratuit crește la 25%."
        }
       ]
      }
@@ -5030,15 +5030,15 @@
   [
    "event:announce",
    [
-    "Renașterea 2",
-    "Phoenixul și-a recăpătat o pană · setul Cântecul Vijeliei s-a deschis"
+    "Ascension · RESONANT",
+    "Relicvă nouă: Relic of Aureth – Stolen Hours"
    ]
   ],
   [
    "reborn:1",
    {
     "ok": true,
-    "msg": "Renașterea 2!",
+    "msg": "Ascension · RESONANT!",
     "R": 2
    }
   ],
@@ -5054,7 +5054,7 @@
       "ok": true
      },
      {
-      "text": "Învinge gardianul din Moara Fără Râu",
+      "text": "Învinge gardianul din The Riverless Mill",
       "ok": true
      },
      {
@@ -5063,7 +5063,7 @@
      }
     ],
     "rewards": [
-     "25 Pană de Phoenix",
+     "25 Resonant Core",
      "+9 puncte de abilitate",
      "Limita rangului abilităților: 16",
      "+60% daune (permanent, total)",
@@ -5072,20 +5072,20 @@
      "+3% șansă critică (permanent, total)",
      "+30% aur găsit (permanent, total)",
      "-5% timp de reîncărcare (permanent, total)",
-     "Se deschide setul Pașii Amurgului",
-     "Noi adâncuri"
+     "Se deschide relicva Relic of Maltheron – Last Breath",
+     "Noi Descent Chambers"
     ],
     "set": {
      "id": "umbra",
      "r": 3,
      "nt": 9,
-     "n": "Pașii Amurgului",
+     "n": "Relic of Maltheron – Last Breath",
      "color": "#a05cff",
-     "lore": "Nimeni nu i-a văzut chipul; doar rănile.",
+     "lore": "Lama care știe când se termină o viață.",
      "pieces": {
       "weapon": {
        "wtype": "sword",
-       "n": "Lama Amurgului",
+       "n": "Maltheron's Final Edge",
        "stats": {
         "dmgPct": 25,
         "crit": 5,
@@ -5093,28 +5093,28 @@
        }
       },
       "helm": {
-       "n": "Masca fără Chip",
+       "n": "Faceless Mourning Mask",
        "stats": {
         "crit": 4,
         "maxHp": 150
        }
       },
       "gloves": {
-       "n": "Ghearele Nopții",
+       "n": "Talons of the Last Hour",
        "stats": {
         "aps": 8,
         "critDmg": 30
        }
       },
       "boots": {
-       "n": "Tălpile Tăcerii",
+       "n": "Soles of Quiet Endings",
        "stats": {
         "ms": 12,
         "crit": 3
        }
       },
       "ring": {
-       "n": "Inelul Ultimei Răsuflări",
+       "n": "Ring of the Last Breath",
        "stats": {
         "critDmg": 35,
         "dmgPct": 10
@@ -5139,7 +5139,7 @@
         {
          "power": "dashInvuln",
          "value": 1,
-         "d": "Saltul te face invulnerabil încă 1 secundă."
+         "d": "Abyss Step te face invulnerabil încă 1 secundă."
         }
        ]
       },
@@ -5184,15 +5184,15 @@
   [
    "event:announce",
    [
-    "Renașterea 3",
-    "Phoenixul și-a recăpătat o pană · setul Pașii Amurgului s-a deschis"
+    "Ascension · TRANSCENDENT",
+    "Relicvă nouă: Relic of Maltheron – Last Breath"
    ]
   ],
   [
    "reborn:2",
    {
     "ok": true,
-    "msg": "Renașterea 3!",
+    "msg": "Ascension · TRANSCENDENT!",
     "R": 3
    }
   ],
@@ -5208,7 +5208,7 @@
       "ok": true
      },
      {
-      "text": "Învinge gardianul din Orga de Gheață",
+      "text": "Învinge gardianul din The Frozen Organ",
       "ok": true
      },
      {
@@ -5217,7 +5217,7 @@
      }
     ],
     "rewards": [
-     "30 Pană de Phoenix",
+     "30 Resonant Core",
      "+12 puncte de abilitate",
      "Limita rangului abilităților: 18",
      "+90% daune (permanent, total)",
@@ -5227,34 +5227,34 @@
      "+25% daune critice (permanent, total)",
      "+40% aur găsit (permanent, total)",
      "-10% timp de reîncărcare (permanent, total)",
-     "Se deschide setul Răsuflarea Roșie",
-     "Noi adâncuri"
+     "Se deschide relicva Relic of Syrelath – Living Wound",
+     "Noi Descent Chambers"
     ],
     "set": {
      "id": "sange",
      "r": 4,
      "nt": 11,
-     "n": "Răsuflarea Roșie",
+     "n": "Relic of Syrelath – Living Wound",
      "color": "#d0103a",
-     "lore": "Fiecare picătură vărsată se întoarce acasă.",
+     "lore": "Rana care se vindecă hrănindu-se din alții.",
      "pieces": {
       "weapon": {
        "wtype": "axe",
-       "n": "Securea Roșie",
+       "n": "Syrelath's Living Axe",
        "stats": {
         "dmgPct": 28,
         "lifeHit": 25
        }
       },
       "helm": {
-       "n": "Coroana Lacomă",
+       "n": "Crown of Hunger",
        "stats": {
         "maxHp": 300,
         "lifeHit": 15
        }
       },
       "armor": {
-       "n": "Mantia Purpurie",
+       "n": "Mantle of Open Veins",
        "stats": {
         "maxHp": 450,
         "armorPct": 12,
@@ -5262,14 +5262,14 @@
        }
       },
       "gloves": {
-       "n": "Strânsoarea Sângerie",
+       "n": "Grip of the Blooming Wound",
        "stats": {
         "aps": 10,
         "dmgPct": 10
        }
       },
       "amulet": {
-       "n": "Pecetea Răsuflării",
+       "n": "Heartseed Seal",
        "stats": {
         "maxHp": 250,
         "critDmg": 30,
@@ -5303,12 +5303,12 @@
         {
          "power": "whirlDmg",
          "value": 60,
-         "d": "Lovitura circulară: +60% daune."
+         "d": "Whirling Strike: +60% daune."
         },
         {
          "power": "whirlRadius",
          "value": 35,
-         "d": "Raza Loviturii circulare crește cu 35%."
+         "d": "Raza Whirling Strike crește cu 35%."
         },
         {
          "power": "thorns",
@@ -5328,7 +5328,7 @@
        {
         "power": "whirlDmg",
         "value": 60,
-        "d": "Lovitura circulară: încă +60% daune."
+        "d": "Whirling Strike: încă +60% daune."
        }
       ]
      }
@@ -5345,15 +5345,15 @@
   [
    "event:announce",
    [
-    "Renașterea 4",
-    "Phoenixul și-a recăpătat o pană · setul Răsuflarea Roșie s-a deschis"
+    "Ascension · ABYSSWROUGHT",
+    "Relicvă nouă: Relic of Syrelath – Living Wound"
    ]
   ],
   [
    "reborn:3",
    {
     "ok": true,
-    "msg": "Renașterea 4!",
+    "msg": "Ascension · ABYSSWROUGHT!",
     "R": 4
    }
   ],
@@ -5369,7 +5369,7 @@
       "ok": true
      },
      {
-      "text": "Învinge gardianul din Forja Fără Fund",
+      "text": "Învinge gardianul din The Endless Anvil",
       "ok": true
      },
      {
@@ -5378,7 +5378,7 @@
      }
     ],
     "rewards": [
-     "35 Pană de Phoenix",
+     "35 Resonant Core",
      "+15 puncte de abilitate",
      "Limita rangului abilităților: 20",
      "+130% daune (permanent, total)",
@@ -5390,20 +5390,20 @@
      "+10% viteză de mișcare (permanent, total)",
      "+50% aur găsit (permanent, total)",
      "-10% timp de reîncărcare (permanent, total)",
-     "Se deschide setul Aripile Phoenixului",
-     "Noi adâncuri"
+     "Se deschide relicva Relic of Varkhen – Dominion",
+     "Noi Descent Chambers"
     ],
     "set": {
      "id": "morvan",
      "r": 5,
      "nt": 12,
-     "n": "Aripile Phoenixului",
+     "n": "Relic of Varkhen – Dominion",
      "color": "#ffb347",
-     "lore": "Țesute din penele pe care Phoenixul le-a primit înapoi.",
+     "lore": "Varkhen a pus lanț fiecărui element. Când Ancorele s-au rupt, lanțurile au rămas, așteptând o nouă voință.",
      "pieces": {
       "weapon": {
        "wtype": "staff",
-       "n": "Sceptrul Renașterii",
+       "n": "Varkhen's Scepter of Command",
        "stats": {
         "dmgPct": 35,
         "fire": 20,
@@ -5412,7 +5412,7 @@
        }
       },
       "helm": {
-       "n": "Coroana de Jar",
+       "n": "Crown of Dominion",
        "stats": {
         "maxHp": 500,
         "cdr": 8,
@@ -5420,7 +5420,7 @@
        }
       },
       "armor": {
-       "n": "Pieptarul Penelor",
+       "n": "Dominion Plate",
        "stats": {
         "maxHp": 700,
         "armorPct": 15,
@@ -5428,7 +5428,7 @@
        }
       },
       "ring": {
-       "n": "Inelul Cenușii",
+       "n": "Seal of Will",
        "stats": {
         "fire": 15,
         "cold": 15,
@@ -5436,7 +5436,7 @@
        }
       },
       "amulet": {
-       "n": "Ochiul Phoenixului",
+       "n": "Eye of Varkhen",
        "stats": {
         "cdr": 10,
         "critDmg": 40,
@@ -5458,17 +5458,17 @@
         {
          "power": "procFireball",
          "value": 12,
-         "d": "12% șansă de Sferă de foc gratuită la atac."
+         "d": "12% șansă de Fire Orb gratuit la atac."
         },
         {
          "power": "procChain",
          "value": 12,
-         "d": "12% șansă de Lanț de fulger gratuit la atac."
+         "d": "12% șansă de Chain Lightning gratuit la atac."
         },
         {
          "power": "frostVuln",
          "value": 25,
-         "d": "Inamicii loviți de Nova primesc +25% daune."
+         "d": "Inamicii loviți de Frost Nova primesc +25% daune."
         }
        ]
       },
@@ -5477,17 +5477,17 @@
         {
          "power": "fbSplit",
          "value": 3,
-         "d": "Sfera de foc se desparte în 3."
+         "d": "Fire Orb se desparte în 3."
         },
         {
          "power": "chainJumps",
          "value": 4,
-         "d": "Lanțul de fulger sare de încă 4 ori."
+         "d": "Chain Lightning sare de încă 4 ori."
         },
         {
          "power": "frostDouble",
          "value": 1,
-         "d": "Nova de gheață provoacă daune duble."
+         "d": "Frost Nova provoacă daune duble."
         },
         {
          "power": "dmgReduce",
@@ -5510,12 +5510,12 @@
        {
         "power": "procFireball",
         "value": 13,
-        "d": "Sfera de foc gratuită: 25%."
+        "d": "Fire Orb gratuit: 25%."
        },
        {
         "power": "procChain",
         "value": 13,
-        "d": "Fulgerul gratuit: 25%."
+        "d": "Chain Lightning gratuit: 25%."
        }
       ]
      }
@@ -5532,15 +5532,15 @@
   [
    "event:announce",
    [
-    "Renașterea 5",
-    "Phoenixul și-a recăpătat o pană · setul Aripile Phoenixului s-a deschis"
+    "Ascension · UNBOUND",
+    "Relicvă nouă: Relic of Varkhen – Dominion"
    ]
   ],
   [
    "reborn:4",
    {
     "ok": true,
-    "msg": "Renașterea 5!",
+    "msg": "Ascension · UNBOUND!",
     "R": 5
    }
   ],
@@ -5552,7 +5552,7 @@
     "ok": false,
     "reqs": [
      {
-      "text": "Ai atins ultima Renaștere.",
+      "text": "Ai atins ultima treaptă Ascension.",
       "ok": true
      }
     ],
@@ -5563,7 +5563,7 @@
   [
    "event:toast",
    [
-    "Nu îndeplinești condițiile Renașterii.",
+    "Nu îndeplinești condițiile Ascension.",
     "#e5594d"
    ]
   ],
@@ -5571,7 +5571,7 @@
    "reborn:5",
    {
     "ok": false,
-    "msg": "Nu îndeplinești condițiile Renașterii."
+    "msg": "Nu îndeplinești condițiile Ascension."
    }
   ],
   [
@@ -5642,7 +5642,7 @@
      "+50%"
     ],
     [
-     "Renaștere",
+     "Ascension",
      5
     ]
    ]
@@ -5746,7 +5746,7 @@
   [
    "run:announce",
    [
-    "Fântâna Secată",
+    "The Dry Cistern",
     "Învinge 30 de creaturi, apoi gardianul"
    ]
   ],
@@ -5774,20 +5774,20 @@
   [
    "run:bossSpawn",
    [
-    "Fântânarul"
+    "The Cistern Warden"
    ]
   ],
   [
    "run:announce",
    [
-    "Fântânarul",
-    "Cel care a căzut primul"
+    "The Cistern Warden",
+    "First to Fall"
    ]
   ],
   [
    "run:toast",
    [
-    "Fântânarul se înfurie!",
+    "The Cistern Warden se înfurie!",
     "#ff8a6a"
    ]
   ],
@@ -5835,14 +5835,14 @@
   [
    "run:bossDead",
    [
-    "Fântânarul"
+    "The Cistern Warden"
    ]
   ],
   [
    "run:announce",
    [
-    "Fântânarul a căzut!",
-    "Adâncul e curățat"
+    "The Cistern Warden a căzut!",
+    "Descent Chamber curățată"
    ]
   ],
   [
@@ -5880,6 +5880,6 @@
    }
   ]
  ],
- "save": "{\"v\":3,\"level\":1,\"xp\":0,\"R\":5,\"gold\":49598006,\"mats\":{\"stone\":461,\"praf\":1716,\"cristal\":182,\"esenta\":407,\"protect\":17,\"luck\":13},\"potions\":16,\"ranks\":{\"whirl\":1,\"fireball\":1,\"frost\":0,\"chain\":0,\"dash\":1,\"vigor\":0,\"precision\":0},\"equip\":{\"weapon\":null,\"helm\":{\"uid\":4,\"slot\":\"helm\",\"T\":3,\"rarity\":\"set\",\"name\":\"Coiful de Cenușă\",\"base\":{\"armor\":9},\"aff\":{\"maxHp\":40,\"fire\":10,\"mpRegen\":1.5},\"plus\":11,\"stars\":5,\"fail\":1,\"set\":\"jar\",\"setStats\":true,\"lore\":\"Un sihastru a ars în ocne, dar flacăra lui n-a murit.\"},\"armor\":null,\"gloves\":null,\"boots\":null,\"ring\":null,\"amulet\":null},\"bag\":[{\"uid\":3,\"slot\":\"gloves\",\"T\":3,\"rarity\":\"rare\",\"name\":\"Pecetea Felinarului\",\"base\":{\"armor\":7},\"aff\":{\"cold\":16,\"maxMp\":20,\"maxHp\":21},\"plus\":0,\"stars\":0,\"fail\":0},{\"uid\":9001,\"slot\":\"weapon\",\"wtype\":\"bow\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Coarda Vântului\",\"base\":{\"min\":20,\"max\":30,\"aps\":1.5},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"multishot\",\"value\":2,\"d\":\"Tragi încă 2 săgeți deodată.\"}]},{\"uid\":9002,\"slot\":\"weapon\",\"wtype\":\"staff\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Toiagul Cenușii\",\"base\":{\"min\":20,\"max\":30,\"aps\":1.5},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"pierce\",\"value\":3,\"d\":\"Proiectilele străpung 3 inamici.\"}]},{\"uid\":9003,\"slot\":\"weapon\",\"wtype\":\"axe\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Despicătorul de Munți\",\"base\":{\"min\":20,\"max\":30,\"aps\":1.5},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"cleave360\",\"value\":1,\"d\":\"Atacurile corp la corp lovesc în cerc complet.\"}]},{\"uid\":9004,\"slot\":\"amulet\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Inima Lipitorii\",\"base\":{\"armor\":10},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"lifesteal\",\"value\":3,\"d\":\"3% din daune se întorc ca viață.\"}]},{\"uid\":9005,\"slot\":\"gloves\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Strânsoarea Ghețarului\",\"base\":{\"armor\":10},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"frostCdr\",\"value\":50,\"d\":\"Nova de gheață se reîncarcă de 2× mai repede.\"},{\"power\":\"frostDouble\",\"value\":1,\"d\":\"Nova de gheață provoacă daune duble.\"}]},{\"uid\":9006,\"slot\":\"ring\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Pecetea Fulgerului\",\"base\":{\"armor\":10},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"chainJumps\",\"value\":3,\"d\":\"Lanțul de fulger sare de încă 3 ori.\"}]},{\"uid\":9007,\"slot\":\"armor\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Vârtejul de Oțel\",\"base\":{\"armor\":10},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"whirlDmg\",\"value\":80,\"d\":\"Lovitura circulară: +80% daune.\"},{\"power\":\"whirlRadius\",\"value\":25,\"d\":\"Lovitura circulară: rază +25%.\"}]},{\"uid\":9008,\"slot\":\"boots\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Pașii Umbrei\",\"base\":{\"armor\":10},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"dashInvuln\",\"value\":1.2,\"d\":\"Saltul te face invulnerabil încă 1,2 secunde.\"}]},{\"uid\":9009,\"slot\":\"helm\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Coroana Jarului\",\"base\":{\"armor\":10},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"fbRadius\",\"value\":60,\"d\":\"Exploziile Sferei de foc sunt cu 60% mai mari.\"}]}],\"nextUid\":5,\"auto\":{\"on\":true,\"targetPriority\":\"nearest\",\"skills\":{\"whirl\":true,\"fireball\":true,\"frost\":false,\"chain\":true,\"dash\":true},\"potion\":true,\"potionAt\":50,\"repeat\":true,\"next\":false,\"autoSell\":{\"common\":true,\"magic\":true,\"rare\":false,\"legendary\":false},\"autoProtect\":true},\"speed\":2,\"bossKills\":{\"d1\":1,\"d2\":1,\"d3\":1,\"d4\":1,\"d5\":1,\"d6\":1,\"d7\":1,\"d8\":1,\"d9\":1,\"d10\":1,\"d11\":1,\"d12\":1},\"cur\":\"d12\",\"elix\":{\"furie\":3,\"noroc\":3,\"minte\":3},\"shop\":{\"gearMagic\":4,\"gearRare\":2,\"praf\":20},\"pity\":0,\"stats\":{\"kills\":0,\"runs\":0,\"deaths\":0}}",
+ "save": "{\"v\":3,\"level\":1,\"xp\":0,\"R\":5,\"gold\":49598006,\"mats\":{\"stone\":461,\"praf\":1716,\"cristal\":182,\"esenta\":407,\"protect\":17,\"luck\":13},\"potions\":16,\"ranks\":{\"whirl\":1,\"fireball\":1,\"frost\":0,\"chain\":0,\"dash\":1,\"vigor\":0,\"precision\":0},\"equip\":{\"weapon\":null,\"helm\":{\"uid\":4,\"slot\":\"helm\",\"T\":3,\"rarity\":\"set\",\"name\":\"Helm of Cooling Slag\",\"base\":{\"armor\":9},\"aff\":{\"maxHp\":40,\"fire\":10,\"mpRegen\":1.5},\"plus\":11,\"stars\":5,\"fail\":1,\"set\":\"jar\",\"setStats\":true,\"lore\":\"Unelte ale celui care a turnat lumea; materia își amintește focul care a modelat-o.\"},\"armor\":null,\"gloves\":null,\"boots\":null,\"ring\":null,\"amulet\":null},\"bag\":[{\"uid\":3,\"slot\":\"gloves\",\"T\":3,\"rarity\":\"rare\",\"name\":\"Pecetea Felinarului\",\"base\":{\"armor\":7},\"aff\":{\"cold\":16,\"maxMp\":20,\"maxHp\":21},\"plus\":0,\"stars\":0,\"fail\":0},{\"uid\":9001,\"slot\":\"weapon\",\"wtype\":\"bow\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Windstring\",\"base\":{\"min\":20,\"max\":30,\"aps\":1.5},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"multishot\",\"value\":2,\"d\":\"Tragi încă 2 săgeți deodată.\"}]},{\"uid\":9002,\"slot\":\"weapon\",\"wtype\":\"staff\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Cinderstaff\",\"base\":{\"min\":20,\"max\":30,\"aps\":1.5},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"pierce\",\"value\":3,\"d\":\"Proiectilele străpung 3 inamici.\"}]},{\"uid\":9003,\"slot\":\"weapon\",\"wtype\":\"axe\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Mountaincleaver\",\"base\":{\"min\":20,\"max\":30,\"aps\":1.5},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"cleave360\",\"value\":1,\"d\":\"Atacurile corp la corp lovesc în cerc complet.\"}]},{\"uid\":9004,\"slot\":\"amulet\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Leechheart\",\"base\":{\"armor\":10},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"lifesteal\",\"value\":3,\"d\":\"3% din daune se întorc ca viață.\"}]},{\"uid\":9005,\"slot\":\"gloves\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Glacier's Grip\",\"base\":{\"armor\":10},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"frostCdr\",\"value\":50,\"d\":\"Frost Nova se reîncarcă de 2× mai repede.\"},{\"power\":\"frostDouble\",\"value\":1,\"d\":\"Frost Nova provoacă daune duble.\"}]},{\"uid\":9006,\"slot\":\"ring\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Thunderseal\",\"base\":{\"armor\":10},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"chainJumps\",\"value\":3,\"d\":\"Chain Lightning sare de încă 3 ori.\"}]},{\"uid\":9007,\"slot\":\"armor\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Steel Maelstrom\",\"base\":{\"armor\":10},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"whirlDmg\",\"value\":80,\"d\":\"Whirling Strike: +80% daune.\"},{\"power\":\"whirlRadius\",\"value\":25,\"d\":\"Whirling Strike: rază +25%.\"}]},{\"uid\":9008,\"slot\":\"boots\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Shadowstep Greaves\",\"base\":{\"armor\":10},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"dashInvuln\",\"value\":1.2,\"d\":\"Abyss Step te face invulnerabil încă 1,2 secunde.\"}]},{\"uid\":9009,\"slot\":\"helm\",\"T\":3,\"rarity\":\"legendary\",\"name\":\"Kilnhelm\",\"base\":{\"armor\":10},\"aff\":{\"dmgPct\":5},\"plus\":0,\"stars\":0,\"fail\":0,\"powers\":[{\"power\":\"fbRadius\",\"value\":60,\"d\":\"Exploziile Fire Orb sunt cu 60% mai mari.\"}]}],\"nextUid\":5,\"auto\":{\"on\":true,\"targetPriority\":\"nearest\",\"skills\":{\"whirl\":true,\"fireball\":true,\"frost\":false,\"chain\":true,\"dash\":true},\"potion\":true,\"potionAt\":50,\"repeat\":true,\"next\":false,\"autoSell\":{\"common\":true,\"magic\":true,\"rare\":false,\"legendary\":false},\"autoProtect\":true},\"speed\":2,\"bossKills\":{\"d1\":1,\"d2\":1,\"d3\":1,\"d4\":1,\"d5\":1,\"d6\":1,\"d7\":1,\"d8\":1,\"d9\":1,\"d10\":1,\"d11\":1,\"d12\":1},\"cur\":\"d12\",\"elix\":{\"furie\":3,\"noroc\":3,\"minte\":3},\"shop\":{\"gearMagic\":4,\"gearRare\":2,\"praf\":20},\"pity\":0,\"stats\":{\"kills\":0,\"runs\":0,\"deaths\":0}}",
  "runSave": "{\"v\":3,\"level\":2,\"xp\":46,\"R\":0,\"gold\":365,\"mats\":{\"stone\":7,\"praf\":6,\"cristal\":1,\"esenta\":0,\"protect\":0,\"luck\":0},\"potions\":1,\"ranks\":{\"whirl\":1,\"fireball\":1,\"frost\":0,\"chain\":0,\"dash\":1,\"vigor\":0,\"precision\":0},\"equip\":{\"weapon\":{\"uid\":1,\"slot\":\"weapon\",\"wtype\":\"sword\",\"T\":1,\"rarity\":\"common\",\"name\":\"Sabie ruginită\",\"base\":{\"min\":6,\"max\":9,\"aps\":1.5},\"aff\":{},\"plus\":0,\"stars\":0,\"fail\":0},\"helm\":null,\"armor\":null,\"gloves\":null,\"boots\":null,\"ring\":null,\"amulet\":null},\"bag\":[{\"uid\":2,\"slot\":\"armor\",\"T\":1,\"rarity\":\"magic\",\"name\":\"Cămașă de zale de Umbră\",\"base\":{\"armor\":12},\"aff\":{\"dmgPct\":5,\"light\":11},\"plus\":0,\"stars\":0,\"fail\":0},{\"uid\":6,\"slot\":\"weapon\",\"T\":1,\"rarity\":\"rare\",\"name\":\"Pecetea Felinarului\",\"base\":{\"min\":7,\"max\":10,\"aps\":1.28},\"aff\":{\"dmgPct\":7,\"maxHp\":12,\"gold\":14,\"mpRegen\":1.4},\"plus\":0,\"stars\":0,\"fail\":0,\"wtype\":\"staff\"},{\"uid\":7,\"slot\":\"ring\",\"T\":1,\"rarity\":\"magic\",\"name\":\"Inel de argint de Ger\",\"base\":{},\"aff\":{\"light\":10,\"aps\":6},\"plus\":0,\"stars\":0,\"fail\":0},{\"uid\":10,\"slot\":\"amulet\",\"T\":1,\"rarity\":\"rare\",\"name\":\"Umbra Cenușii\",\"base\":{},\"aff\":{\"dmgPct\":7,\"maxMp\":9,\"cold\":13},\"plus\":0,\"stars\":0,\"fail\":0},{\"uid\":11,\"slot\":\"weapon\",\"T\":1,\"rarity\":\"rare\",\"name\":\"Gheara Lunii\",\"base\":{\"min\":6,\"max\":11,\"aps\":1.54},\"aff\":{\"maxMp\":9,\"lifeHit\":2,\"maxHp\":14},\"plus\":0,\"stars\":0,\"fail\":0,\"wtype\":\"bow\"},{\"uid\":9,\"slot\":\"weapon\",\"T\":1,\"rarity\":\"rare\",\"name\":\"Strigătul Cenușii\",\"base\":{\"min\":6,\"max\":10,\"aps\":1.32},\"aff\":{\"gold\":16,\"mpRegen\":1.6,\"cold\":13},\"plus\":0,\"stars\":0,\"fail\":0,\"wtype\":\"staff\"}],\"nextUid\":12,\"auto\":{\"on\":true,\"targetPriority\":\"nearest\",\"skills\":{\"whirl\":true,\"fireball\":true,\"frost\":true,\"chain\":true,\"dash\":true},\"potion\":true,\"potionAt\":40,\"repeat\":true,\"next\":false,\"autoSell\":{\"common\":true,\"magic\":false,\"rare\":false,\"legendary\":false},\"autoProtect\":true},\"speed\":1,\"bossKills\":{\"d1\":1},\"cur\":\"d1\",\"elix\":{\"furie\":0,\"noroc\":0,\"minte\":0},\"shop\":{\"gearMagic\":4,\"gearRare\":2,\"praf\":20},\"pity\":1,\"stats\":{\"kills\":41,\"runs\":1,\"deaths\":0}}"
 }

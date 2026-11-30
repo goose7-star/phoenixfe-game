@@ -462,7 +462,7 @@ function drawOverlay(Game){
   const F=(w,s)=>`${w} ${s}px "Alegreya Sans","Segoe UI",sans-serif`;
   octx.font=F(700,12);
   for(const d of Game.drops||[]){if(d.kind!=='item'||!d.item||(d.item.rarity==='common'&&!d.item.set))continue;if(Math.hypot(d.x-P.x,d.y-P.y)>330)continue;const s=toScreen(d.x,.7,d.y);if(!s.ok)continue;
-    const name=d.item.name||'';const w=octx.measureText(name).width+10;octx.fillStyle='rgba(7,8,10,.78)';octx.fillRect(s.x-w/2,s.y-16,w,16);octx.fillStyle=itemColor(d.item);octx.fillText(name,s.x,s.y-4)}
+    const name=Game.itemName(d.item)||'';const w=octx.measureText(name).width+10;octx.fillStyle='rgba(7,8,10,.78)';octx.fillRect(s.x-w/2,s.y-16,w,16);octx.fillStyle=itemColor(d.item);octx.fillText(name,s.x,s.y-4)}
   for(const e of Game.enemies||[]){if(e.dead)continue;if(Math.abs(e.x-P.x)>700||Math.abs(e.y-P.y)>600)continue;
     const h=e.boss?(BOSS_H[e.kind]||2.5):(ENT_H[e.type]||1.2)*(e.elite?1.2:1);const s=toScreen(e.x,h,e.y);if(!s.ok)continue;
     if(e.boss){continue}
