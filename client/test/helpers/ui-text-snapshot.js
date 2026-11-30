@@ -9,20 +9,23 @@ const { snapshot } = require('./text-snapshot.js');
 
 const TABS = ['dung', 'hero', 'bag', 'forge', 'shop', 'skills', 'reborn', 'settings'];
 
-async function capture(page, label) {
-  return page.evaluate(lbl => {
+async function capture(page, label, only) {
+  // așteaptă două cadre ca HUD-ul să fie la zi
+  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+  return page.evaluate(([lbl, only]) => {
     const vis = el => el && !el.closest('[hidden]');
-    const ids = ['title', 'hud', 'sheet', 'cardWrap', 'reward', 'death'];
+    const ids = only || ['title', 'hud', 'sheet', 'cardWrap', 'reward', 'death'];
+    const inScope = el => !only || only.some(id => document.getElementById(id).contains(el));
     const text = {};
     for (const id of ids) { const el = document.getElementById(id); if (vis(el)) text[id] = el.innerText.replace(/[ \t]+\n/g, '\n').trim(); }
     const attrs = new Set();
     for (const el of document.querySelectorAll('[aria-label],[title],[placeholder],[alt]')) {
-      if (!vis(el)) continue;
+      if (!vis(el) || !inScope(el)) continue;
       for (const a of ['aria-label', 'title', 'placeholder', 'alt']) if (el.hasAttribute(a)) attrs.add(a + '=' + el.getAttribute(a));
     }
-    const opts = [...document.querySelectorAll('option')].filter(vis).map(o => o.textContent);
+    const opts = [...document.querySelectorAll('option')].filter(o => vis(o) && inScope(o)).map(o => o.textContent);
     return { label: lbl, docTitle: document.title, text, attrs: [...attrs].sort(), options: opts };
-  }, label);
+  }, [label, only || null]);
 }
 
 // Click prin DOM: bannerul de anunț (BACKLOG B-1) poate acoperi butoanele; aici testăm textele, nu clicurile.
@@ -67,12 +70,12 @@ async function uiSnapshot(browser, url, saves) {
     // Moarte
     await page.evaluate(() => { const P = Game.P; for (let i = 0; i < 600 && !P.dead; i++) { P.inv = 0; Game.hazards.push({ id: Game.nid(), x: P.x, y: P.y, r: 200, t: 0, delay: 0, dmg: 1e12, c: '#fff' }); window.__upd(1 / 60); } });
     await page.waitForSelector('#death:not([hidden])', { timeout: 60000 }); await page.waitForTimeout(100);
-    out.push(await capture(page, name + ':death'));
+    out.push(await capture(page, name + ':death', ['death']));
     // Răsplată: coborâre reală, simulată cu sămânță fixă
     await page.evaluate(() => { document.getElementById('death').hidden = true; Game.seed(9); Game.startRun('d1'); });
     await page.evaluate(() => { let t = 0; while (Game.state === 'play' && t < 900) { window.__upd(1 / 60); t += 1 / 60; } return Game.state; });
     const won = await page.evaluate(() => Game.state);
-    if (won === 'reward') { await page.waitForSelector('#reward:not([hidden])', { timeout: 60000 }); await page.waitForTimeout(100); out.push(await capture(page, name + ':reward')); }
+    if (won === 'reward') { await page.waitForSelector('#reward:not([hidden])', { timeout: 60000 }); await page.waitForTimeout(100); out.push(await capture(page, name + ':reward', ['reward'])); }
     else out.push({ label: name + ':reward', state: won });
     out.push({ label: name + ':errors', errors });
     await context.close();

@@ -468,25 +468,9 @@
   "label": "fresh:death",
   "docTitle": "Adâncurile lui Morvan",
   "text": {
-   "hud": "Nivel\n1\n0 / 100\n0\n0\n0\nUciși 0 / 30\nFântâna Secată\nA\n1\nA\n2\nA\n3\nA\n4\nA\n3,0\n␣\nQ\n5\nAUTO\n1×",
    "death": "Felinarul a pâlpâit\nAi căzut în Fântâna Secată. Prada adunată rămâne a ta; jumătate din aurul acestei coborâri s-a pierdut.\nReia coborârea\nAlege alt adânc\nReiau în 5s\nOprește"
   },
-  "attrs": [
-   "aria-label=Deschide meniul (I)",
-   "aria-label=Lanț de fulger",
-   "aria-label=Lovitură circulară",
-   "aria-label=Lumea jocului",
-   "aria-label=Nova de gheață",
-   "aria-label=Poțiune",
-   "aria-label=Salt",
-   "aria-label=Sferă de foc",
-   "title=Aur",
-   "title=Cremene",
-   "title=Experiență",
-   "title=Luptă automată (T)",
-   "title=Pulbere de Felinar",
-   "title=Viteza jocului"
-  ],
+  "attrs": [],
   "options": []
  },
  {
@@ -1855,52 +1839,22 @@
   "label": "rich:death",
   "docTitle": "Adâncurile lui Morvan",
   "text": {
-   "hud": "Nivel\n1\n0 / 2726\n49,6M\n461\n1.716\nUciși 0 / 60\nInima lui Morvan\nA\n1\nA\n2\n3\nA\n4\nA\n2,7\n␣\nQ\n16\nAUTO\n2×",
    "death": "Felinarul a pâlpâit\nAi căzut în Inima lui Morvan. Prada adunată rămâne a ta; jumătate din aurul acestei coborâri s-a pierdut.\nReia coborârea\nAlege alt adânc"
   },
-  "attrs": [
-   "aria-label=Deschide meniul (I)",
-   "aria-label=Lanț de fulger",
-   "aria-label=Lovitură circulară",
-   "aria-label=Lumea jocului",
-   "aria-label=Nova de gheață",
-   "aria-label=Poțiune",
-   "aria-label=Salt",
-   "aria-label=Sferă de foc",
-   "title=Aur",
-   "title=Cremene",
-   "title=Experiență",
-   "title=Luptă automată (T)",
-   "title=Pulbere de Felinar",
-   "title=Renașterea V",
-   "title=Viteza jocului"
-  ],
+  "attrs": [],
   "options": []
  },
  {
   "label": "rich:reward",
   "docTitle": "Adâncurile lui Morvan",
   "text": {
-   "hud": "Nivel\n1\n2720 / 2726\n49,6M\n467\n1.730\nAdânc curățat\nFântâna Secată\nA\n1\nA\n2\n3\nA\n4\nA\n1,4\n␣\nQ\n17\nAUTO\n2×",
    "reward": "Răsplata\nFântâna Secată · Fântânarul a căzut\nTăcerea Sângelui\nGheara Lunii\nJalea Iernii\nStrigătul Ciorii\n696\n94 XP\n14\n6\n1\nRepetă coborârea\nMai adânc: Vatra Stinsă\nAlege alt adânc"
   },
   "attrs": [
-   "aria-label=Deschide meniul (I)",
-   "aria-label=Lanț de fulger",
-   "aria-label=Lovitură circulară",
-   "aria-label=Lumea jocului",
-   "aria-label=Nova de gheață",
-   "aria-label=Poțiune",
-   "aria-label=Salt",
-   "aria-label=Sferă de foc",
    "title=Aur",
    "title=Cremene",
-   "title=Experiență",
    "title=Lacrimă de Sare",
-   "title=Luptă automată (T)",
-   "title=Pulbere de Felinar",
-   "title=Renașterea V",
-   "title=Viteza jocului"
+   "title=Pulbere de Felinar"
   ],
   "options": []
  },
@@ -2833,50 +2787,22 @@
   "label": "run:death",
   "docTitle": "Adâncurile lui Morvan",
   "text": {
-   "hud": "Nivel\n2\n0 / 112\n365\n7\n6\nUciși 0 / 30\nFântâna Secată\nA\n1\nA\n2\nA\n3\nA\n4\nA\n3,0\n␣\nQ\n3\nAUTO\n1×",
    "death": "Felinarul a pâlpâit\nAi căzut în Fântâna Secată. Prada adunată rămâne a ta; jumătate din aurul acestei coborâri s-a pierdut.\nReia coborârea\nAlege alt adânc"
   },
-  "attrs": [
-   "aria-label=Deschide meniul (I)",
-   "aria-label=Lanț de fulger",
-   "aria-label=Lovitură circulară",
-   "aria-label=Lumea jocului",
-   "aria-label=Nova de gheață",
-   "aria-label=Poțiune",
-   "aria-label=Salt",
-   "aria-label=Sferă de foc",
-   "title=Aur",
-   "title=Cremene",
-   "title=Experiență",
-   "title=Luptă automată (T)",
-   "title=Pulbere de Felinar",
-   "title=Viteza jocului"
-  ],
+  "attrs": [],
   "options": []
  },
  {
   "label": "run:reward",
   "docTitle": "Adâncurile lui Morvan",
   "text": {
-   "hud": "Nivel\n3\n82 / 124\n649\n12\n14\nAdânc curățat\nFântâna Secată\nA\n1\nA\n2\nA\n3\nA\n4\nA\n␣\nQ\n3\nAUTO\n1×",
    "reward": "Răsplata\nFântâna Secată · Fântânarul a căzut\nArc scurt de Urs\nRana Cetății\nStrigătul Lupului\nFuria Lunii\nJalea Cetății\nCoiful de Cenușă\nMușcătura Iernii\n284\n193 XP\n8\n5\n1\nRepetă coborârea\nAlege alt adânc"
   },
   "attrs": [
-   "aria-label=Deschide meniul (I)",
-   "aria-label=Lanț de fulger",
-   "aria-label=Lovitură circulară",
-   "aria-label=Lumea jocului",
-   "aria-label=Nova de gheață",
-   "aria-label=Poțiune",
-   "aria-label=Salt",
-   "aria-label=Sferă de foc",
    "title=Aur",
    "title=Cremene",
-   "title=Experiență",
    "title=Lacrimă de Sare",
-   "title=Luptă automată (T)",
-   "title=Pulbere de Felinar",
-   "title=Viteza jocului"
+   "title=Pulbere de Felinar"
   ],
   "options": []
  },
