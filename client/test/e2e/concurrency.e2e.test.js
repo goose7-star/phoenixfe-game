@@ -62,17 +62,17 @@ for (const [label, v4, url] of [['calea veche (B-5)', false, '/client/index.html
   });
 }
 
-test('ÎNAINTE / mod de rezervă (Web Locks indisponibil): ambele file pot scrie — limitarea documentată a modului fără lacăt', { timeout: 300000 }, async () => {
+test('mod strict: fără Web Locks, nicio filă nu pornește sesiunea și nu scrie (înainte de revizia 4, ambele puteau scrie)', { timeout: 300000 }, async () => {
   const { context, page: A, errors } = await newPage(browser);
   await context.addInitScript(() => { try { Object.defineProperty(navigator, 'locks', { value: undefined }); } catch (e) {} });
   await context.addInitScript(seed, [V3, false]);
-  await A.goto(server.base + '/client/index.html'); await ready(A);
-  const B = await context.newPage(); await B.goto(server.base + '/client/index.html'); await ready(B);
-  assert.equal(await A.evaluate(() => Game.writer()), 'unsupported');
-  assert.equal(await B.evaluate(() => Game.writer()), 'unsupported');
-  await B.evaluate(() => { window.__writes = 0; });
-  for (const p of [A, B]) { await p.$eval('#titleIn [data-act="continue"]', b => b.click()); await p.waitForFunction(() => Game.state === 'play'); await p.evaluate(() => { Game.update = () => {}; }); }
-  await B.evaluate(() => { Game.G.gold = 7; Game.save(); });
-  assert.ok(await B.evaluate(() => window.__writes) > 0, 'fără lacăt, a doua filă poate scrie (protejată doar de verificarea B-5, care nu e atomică)');
+  await A.goto(server.base + '/client/index.html'); await A.waitForSelector('#titleIn .no-safe-save', { timeout: 60000 });
+  const B = await context.newPage(); await B.goto(server.base + '/client/index.html'); await B.waitForSelector('#titleIn .no-safe-save', { timeout: 60000 });
+  for (const p of [A, B]) {
+    assert.equal(await p.evaluate(() => Game.writer()), 'unsupported');
+    await p.evaluate(() => { Game.G.gold = 7; Game.save(); Game.newGame(); Game.startRun('d1'); Game.save(); });
+    assert.equal(await p.evaluate(() => window.__writes), 0, 'zero scrieri');
+  }
+  assert.equal(await A.evaluate(() => localStorage.getItem('morvan-save-v3')), V3, 'v3 intact');
   assert.deepEqual(errors, []); await context.close();
 });

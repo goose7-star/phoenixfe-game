@@ -85,3 +85,14 @@ Toate testele lucrează pe **copii în memorie** ale celor patru fixture-uri rea
 | --- | --- |
 | `client/test/unit/concurrency.test.js` (14) | Reproducere deterministă, pe calea veche (B-5) și pe v4. **Înainte**, fără lacăt: (1) verificări simultane: fila B salvează exact între verificarea și scrierea filei A; (2) cache întârziat: o filă scrie exact după ce cealaltă tocmai a salvat. Ambele suprascriu progresul; limitarea modului de rezervă e confirmată. **După**, cu lacăt (Web Locks simulat cu aceeași semantică): fila fără lacăt nu scrie niciodată, nici la pornire, nici prin acțiunile din Setări; închiderea filei care scrie nu blochează salvarea, iar după reîncărcare cealaltă filă pornește de la ultimul progres. Plus: `acquireWriter` fără API, cu eroare, cu răspuns întârziat și cu reîncercare |
 | `client/test/e2e/concurrency.e2e.test.js` (4) | Două file reale în Chromium, pe HTTP: 300 de salvări simultane din fiecare filă; fila a doua face **0 scrieri**; după închiderea primei file, browserul eliberează lacătul; după reîncărcare, fila a doua continuă de la ultimul progres. Calea veche, v4 și fișierul construit; plus modul fără Web Locks (limitarea documentată) |
+
+### Modul strict fără Web Locks (P1.4, revizia 4)
+
+| Test | Ce verifică |
+| --- | --- |
+| `client/test/unit/strict.test.js` | `acquireWriter` pentru: API absent, eroare la cerere, promisiune respinsă, timeout, lacăt obținut, lacăt deținut de altă filă. Pentru fiecare variantă fără drept de scriere, pe calea veche și pe v4, pe toate cele 4 fixture-uri: zero scrieri și ștergeri, nicio conversie, v3 identic, v4 și toate copiile identice, joc nou, coborâre, revenire, restaurare, progres vechi și ștergerea copiilor refuzate, sesiune nepornită (strict). Cu lacăt obținut: comportament normal. Valoarea implicită din cod e modul strict; salvările v4 rămân dezactivate implicit |
+| `client/test/e2e/strict.e2e.test.js` | Browser real (Chromium, HTTP), surse și fișierul construit, calea veche și v4. Pentru API absent, eroare la cerere și timeout: ecranul cu mesajul, fără „Continuă” și „Joc nou”; acțiunile de salvare refuzate; `localStorage` identic octet cu octet înainte și după (v3 original, v4, copiile, marcajul) |
+| `client/test/e2e/concurrency.e2e.test.js` | Plus: două file fără Web Locks, ambele în mod strict, zero scrieri |
+| `client/test/e2e/saves-v4.e2e.test.js` | B-5 ca a doua linie de apărare: fila care scrie nu suprascrie o salvare scrisă de o versiune fără lacăt |
+
+În testele unitare, `client/test/helpers/load.js` pornește jocul ca filă care deține lacătul (`writer: true`). Testele de concurență și de mod strict transmit explicit `false` sau `'unsupported'`.

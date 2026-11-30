@@ -170,7 +170,8 @@ function create(store,opts){
     lastWritten=env;return {ok:true,env:back.env};
   }
   /* ----- pornirea ----- */
-  function boot(){const r=boot0();if(readOnly){blocked='other-tab-open';info.readOnly=true}return r}
+  // readOnlyCode: 'other-tab-open' (altă filă deține lacătul) sau 'no-safe-save' (mod strict: fără Web Locks).
+  function boot(){const r=boot0();if(readOnly){blocked=opts.readOnlyCode||'other-tab-open';info.readOnly=true}return r}
   function boot0(){
     issues.length=0;blocked=null;info={};
     const marker=parse(get(KEYS.marker));
@@ -215,7 +216,10 @@ function create(store,opts){
     lastWritten=E;if(state==='new')state='active';return {ok:true};
   }
   /* ----- revenirea la versiunea veche ----- */
+  // Filă fără drept de scriere (altă filă scrie sau mod strict): orice operație de salvare e refuzată explicit.
+  const ro=()=>readOnly?{ok:false,code:opts.readOnlyCode||'other-tab-open'}:null;
   function rollback(){
+    if(ro())return ro();
     if(get(KEYS.marker)!=null)return {ok:true,already:true};
     if(checkGameData(get(KEYS.v3)))return {ok:false,code:'no-v3'};
     const E=get(KEYS.v4);const e=checkEnvelope(E);if(!e.ok)return {ok:false,code:'v4-invalid',detail:e.reason};
@@ -235,6 +239,7 @@ function create(store,opts){
   }
   /* ----- restaurarea unei copii ----- */
   function restore(id){
+    if(ro())return ro();
     const marker=parse(get(KEYS.marker));
     if(id==null&&marker)id=marker.snapshotId;
     let T=id!=null?targetOf(id):null;
@@ -252,6 +257,7 @@ function create(store,opts){
   }
   /* ----- continuă VELTHARIS cu progresul din versiunea veche (v3 curent) ----- */
   function useV3(){
+    if(ro())return ro();
     const marker=parse(get(KEYS.marker));
     if(marker){const key=KEYS.snapPrefix+marker.snapshotId;const c=checkSnapshot(get(key),key);
       if(!(c.ok&&c.snap.sha256===marker.sha256)){const cur=get(KEYS.v4);if(!(checkEnvelope(cur).ok&&sha256(cur)===marker.sha256))return {ok:false,code:'backup-unverified'}}}
@@ -261,9 +267,10 @@ function create(store,opts){
     return {ok:true};
   }
   /* ----- joc nou peste o salvare VELTHARIS (acțiune explicită) ----- */
-  function protectForNewGame(){const p=protectV4('before-new-game');return p.ok?{ok:true}:{ok:false,code:'protect-failed'}}
+  function protectForNewGame(){if(ro())return ro();const p=protectV4('before-new-game');return p.ok?{ok:true}:{ok:false,code:'protect-failed'}}
   /* ----- ștergerea unei copii (doar explicit, de jucător) ----- */
   function deleteSnapshot(id){
+    if(ro())return ro();
     const marker=parse(get(KEYS.marker));
     if(marker&&marker.snapshotId===id)return {ok:false,code:'backup-needed'};
     const key=KEYS.snapPrefix+id;if(get(key)==null)return {ok:false,code:'no-verified-copy'};

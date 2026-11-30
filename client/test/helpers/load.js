@@ -8,7 +8,7 @@ const CLIENT = path.resolve(__dirname, '..', '..');
 const SAVE_KEY = 'morvan-save-v3';
 
 // storage: alt obiect de stocare (de ex. FaultStore); v4: activează salvările v4 (window.VELTHARIS_SAVE_V4).
-function loadGame({ seed, save, mathRandom, storage, v4 } = {}) {
+function loadGame({ seed, save, mathRandom, storage, v4, writer } = {}) {
   const store = {};
   if (save !== undefined) store[SAVE_KEY] = typeof save === 'string' ? save : JSON.stringify(save);
   const sandbox = {
@@ -21,6 +21,9 @@ function loadGame({ seed, save, mathRandom, storage, v4 } = {}) {
   const ctx = vm.createContext(sandbox);
   for (const f of ['strings.ro.js', 'data.js', 'save.js', 'game.js']) vm.runInContext(fs.readFileSync(path.join(CLIENT, f), 'utf8'), ctx, { filename: f });
   const Game = sandbox.Game || sandbox.window.Game;
+  // În teste, fila e considerată deținătoarea lacătului de scriere (în browser îl cere main.js). Testele de concurență și
+  // de mod strict transmit explicit writer: false / 'unsupported' (opțiunea `writer`, sau direct Game.init({writer})).
+  const init0 = Game.init; Game.init = o => init0(o || { writer: writer === undefined ? true : writer });
   if (seed !== undefined) Game.seed(seed);
   return { Game, store, ctx, sandbox };
 }

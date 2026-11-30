@@ -117,36 +117,28 @@ for (const [label, url] of TARGETS) {
   });
 }
 
-// Cu Web Locks, a doua filă nu scrie deloc (client/test/e2e/concurrency.e2e.test.js). Aici: modul de rezervă (fără
-// Web Locks), unde verificarea B-5 e protecția pentru cazurile secvențiale.
-test('B-5 prin interfață, mod de rezervă fără Web Locks: fila pornită fără salvare nu suprascrie salvarea creată în altă filă; două file vechi', { timeout: 600000 }, async () => {
-  const { context: c0 } = await newPage(browser); await c0.close();
-  const { context, page: A, errors } = await (async () => {
-    const r = await newPage(browser);
-    await r.context.addInitScript(() => { try { Object.defineProperty(navigator, 'locks', { value: undefined }); } catch (e) {} });
-    await r.context.addInitScript(seedScript, [null, false]);
-    await r.page.goto(server.base + '/client/index.html'); await titleReady(r.page); return r;
-  })();
-  assert.equal(await A.evaluate(() => Game.writer()), 'unsupported');
+// B-5 ca a doua linie de apărare: fila care deține lacătul (calea veche) față de o scriere externă fără lacăt
+// (de exemplu o copie veche a jocului de pe main, care nu cunoaște lacătul). Fila nu suprascrie salvarea apărută.
+test('B-5 prin interfață: fila care scrie nu suprascrie o salvare scrisă între timp de o versiune fără lacăt; după reîncărcare o vede', { timeout: 600000 }, async () => {
+  const { context, page: A, errors } = await open('/client/index.html', null, false);
+  assert.equal(await A.evaluate(() => Game.writer()), true);
   assert.ok(await A.isVisible('#titleIn [data-act="newGame"]'));
-  const B = await context.newPage(); await B.goto(server.base + '/client/index.html'); await titleReady(B);
-  await clk(B, '#titleIn [data-act="newGame"]'); await B.waitForFunction(() => Game.state === 'play');
-  await playUI(B, 40000); const saved = (await storage(B))[K.v3];
-  // fila A: „Începe coborârea” nu mai poate suprascrie
+  // „versiunea veche fără lacăt” scrie direct o salvare, dintr-o pagină a aceleiași origini
+  const X = await context.newPage(); await X.goto(server.base + '/__blank');
+  await X.evaluate(v => localStorage.setItem('morvan-save-v3', v), V3['r0-set-plus7.json']);
+  const saved = V3['r0-set-plus7.json'];
+  // fila A: „Începe coborârea” nu o mai poate suprascrie
   await clk(A, '#titleIn [data-act="newGame"]');
   assert.equal((await storage(A))[K.v3], saved);
   assert.ok((await A.$$eval('.toast', t => t.map(x => x.textContent))).some(t => /altă filă/.test(t)), 'jucătorul e anunțat');
-  // ascunderea / reîncărcarea filei A
-  await A.evaluate(() => Game.save()); assert.equal((await storage(A))[K.v3], saved);
+  await A.evaluate(() => Game.save()); assert.equal((await storage(A))[K.v3], saved, 'nici salvarea la ascundere');
+  assert.equal(await A.evaluate(() => Game.saveBlocked()), 'other-tab');
+  // reîncărcarea filei A: vede salvarea și scrie din nou normal
   await A.reload(); await titleReady(A);
-  assert.equal((await storage(A))[K.v3], saved);
-  assert.ok(await A.isVisible('#titleIn [data-act="continue"]'), 'după reîncărcare, fila A vede salvarea');
-  // două file vechi cu aceeași salvare
-  await clk(A, '#titleIn [data-act="continue"]'); await A.waitForFunction(() => Game.state === 'play');
-  await B.reload(); await titleReady(B); await clk(B, '#titleIn [data-act="continue"]'); await B.waitForFunction(() => Game.state === 'play');
-  await playUI(A, 1000); const afterA = (await storage(A))[K.v3];
-  await playUI(B, 2000); assert.equal((await storage(B))[K.v3], afterA, 'a doua filă nu suprascrie progresul primei');
-  assert.equal(await B.evaluate(() => Game.saveBlocked()), 'other-tab');
+  assert.ok(await A.isVisible('#titleIn [data-act="continue"]'));
+  const G = await playUI(A, 1000);
+  assert.equal((await storage(A))[K.v3], G, 'după reîncărcare salvează, pornind de la salvarea apărută');
+  assert.equal(JSON.parse(G).level, JSON.parse(saved).level);
   assert.deepEqual(errors, []); await context.close();
 });
 

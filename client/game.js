@@ -41,8 +41,13 @@ const v4Enabled=()=>typeof window!=='undefined'&&window.VELTHARIS_SAVE_V4===true
 // după pornirea ei). Formatul salvării nu se schimbă. Se anunță o singură dată prin evenimentul 'saveBlocked'.
 let lsSeen=null,lsBlocked=false,lsCode='other-tab';
 // writer: true = această filă deține lacătul de scriere; false = altă filă scrie (fila nu scrie deloc);
-// 'unsupported' = fără Web Locks: rămân doar verificările de mai jos (nu sunt atomice între file; limitare documentată).
+// 'unsupported' = fără Web Locks: mod strict, fila nu scrie deloc. Verificările B-5 rămân a doua linie de apărare a filei
+// care scrie (de ex. față de o versiune veche fără lacăt).
+// MOD STRICT (fail-closed): 'unsupported' NU mai înseamnă „scrie cu verificări”, ci „nu scrie deloc”: nici v3, nici v4,
+// nici copii, nici conversie, nici joc nou; interfața nu pornește sesiunea (mesaj: browser compatibil și HTTPS).
+// Implicit (fără opțiuni) e tot modul strict; doar main.js transmite rezultatul lacătului.
 let writer='unsupported';Game.writer=()=>writer;
+const noWriteCode=()=>writer===false?'other-tab-open':writer===true?null:'no-safe-save';
 const lsRead=()=>{try{return localStorage.getItem(LS)}catch(e){return null}};
 const lsConflict=()=>{if(lsBlocked)return true;if(lsRead()!==lsSeen){lsBlocked=true;lsCode='other-tab';emit('saveBlocked','other-tab');return true}return false};
 let smWarned=false;
@@ -360,8 +365,8 @@ function setState(s){Game.state=s;emit('stateChange',s)}
 // ---- lifecycle ----
 Game.init=(opts)=>{let s=null;
   writer=opts&&opts.writer!==undefined?opts.writer:'unsupported';
-  if(v4Enabled()){SM=window.VSAVE.create(localStorage,{readOnly:writer===false});Game.saves=SM;const b=SM.boot();if(b.data!=null){try{s=JSON.parse(b.data)}catch(e){s=null}}}
-  else{lsBlocked=writer===false;lsCode=writer===false?'other-tab-open':'other-tab';lsSeen=lsRead();try{s=JSON.parse(lsSeen)}catch(e){}}
+  if(v4Enabled()){SM=window.VSAVE.create(localStorage,{readOnly:writer!==true,readOnlyCode:noWriteCode()});Game.saves=SM;const b=SM.boot();if(b.data!=null){try{s=JSON.parse(b.data)}catch(e){s=null}}}
+  else{lsBlocked=writer!==true;lsCode=noWriteCode()||'other-tab';lsSeen=lsRead();try{s=JSON.parse(lsSeen)}catch(e){}}
   Game.G=s&&s.v===3?Object.assign(freshG(),s):freshG();Game.G.auto=Object.assign(JSON.parse(JSON.stringify(D.AUTO_DEFAULT)),Game.G.auto||{});
   if(!Game.G.equip.weapon&&!Game.G.bag.length&&Game.G.level===1&&!s)giveStarter(Game.G);
   Game.P=freshP();recalc();Game.P.hp=S.maxHp;Game.P.mp=S.maxMp;buildWorld(0);setState('title')};
@@ -371,7 +376,8 @@ Game.newGame=()=>{
   if(SM){if(SM.blocked)return fail(TX.saveBlocked);if(SM.state!=='new'){const p=SM.protectForNewGame();if(!p.ok)return fail(TX.saveBlocked)}}
   else if(lsConflict())return fail(TX.saveBlocked);
   Game.G=freshG();commit(G=>giveStarter(G));Game.save();Game.P=freshP();recalc();Game.P.hp=S.maxHp;Game.P.mp=S.maxMp;return ok()};
-Game.startRun=dId=>{const d=DUN[dId||Game.G.cur];if(!d)return fail(TX.unknownDepth);const st=Game.dungeonState(d);if(!st.unlocked)return fail(st.reason);
+Game.sessionAllowed=()=>writer!=='unsupported';
+Game.startRun=dId=>{if(writer==='unsupported')return fail(TX.noSafeSave);const d=DUN[dId||Game.G.cur];if(!d)return fail(TX.unknownDepth);const st=Game.dungeonState(d);if(!st.unlocked)return fail(st.reason);
   commit(G=>{G.cur=d.id;if(G.potions<3)G.potions=3});Game.P=freshP();recalc();Game.P.hp=S.maxHp;Game.P.mp=S.maxMp;
   Game.run={d,kills:0,quota:d.kills,bossSpawned:false,boss:null,bossT:-1,endT:-1,t:0,gold:0,xp:0,loot:[],mats:{}};
   buildWorld(d.theme);spawnT=1.2;setState('play');emit('announce',d.n,TX.runAnnSub(d.kills));return ok()};

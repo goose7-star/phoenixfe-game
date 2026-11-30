@@ -165,6 +165,7 @@ window.STR={
     unknownDepth:'Adânc necunoscut.',runAnnSub:k=>`Învinge ${k} de creaturi, apoi gardianul`,
     bossDown:n=>`${n} a căzut!`,bossDownSub:'Adâncul e curățat',
     noPotions:'Nu mai ai poțiuni.',fullHp:'Viața e plină.',notLearned:n=>`${n} nu e învățată.`,noMana:'Mană insuficientă',noTarget:'Niciun inamic în rază',
+    noSafeSave:'Salvarea protejată nu e disponibilă în acest browser sau pe această conexiune. Folosește un browser compatibil (Chrome/Edge 69+, Firefox 96+, Safari 15.4+) și adresa HTTPS a jocului.',
     saveBlockedOpen:'Jocul e deschis și în altă filă, care salvează progresul. Ca progresul să nu se suprascrie, această filă nu salvează. Închide cealaltă filă și reîncarcă pagina aceasta.',
     saveBlocked:'Salvarea a fost schimbată din altă filă sau versiune. Ca să nu se piardă acel progres, această filă nu mai salvează. Reîncarcă pagina.',
     bossEnrage:n=>`${n} se înfurie!`,bossSummon:'Gardianul ridică morții!',bossSpiral:'Vrăjitoarea țese o spirală!'
@@ -180,6 +181,7 @@ window.STR={
     hud:{level:'Nivel',reborn:'Renaștere',xp:'Experiență',autoTitle:'Luptă automată (T)',auto:'AUTO',speed:'Viteza jocului',menu:'Deschide meniul (I)',
       sheet:'Meniu',closeMenu:'Închide meniul',potion:'Poțiune',rebornBadge:r=>`Renașterea ${r}`,cleared:'Adânc curățat',
       kills:(k,q)=>`<span>Uciși <b>${k}</b> / ${q}</span>`},
+    noSafeSave:{title:'Salvarea protejată nu e disponibilă',text:'Jocul nu pornește, pentru că progresul tău nu ar putea fi salvat în siguranță: browserul sau conexiunea nu permit coordonarea salvării între file. Folosește un browser compatibil (Chrome sau Edge 69+, Firefox 96+, Safari 15.4+) și deschide jocul prin adresa HTTPS. Salvările existente nu au fost atinse.'},
     titleScreen:{blurb:'Coboară sub muntele lui Morvan cu ultima flacără a Phoenixului. Felinarul te poartă singur la luptă; tu alegi drumul, armura și momentul renașterii.',
       cont:'Continuă',level:n=>`Nivelul ${n}`,reborn:r=>` · Renașterea ${r}`,confirmNew:'Apasă din nou: salvarea se șterge',newGame:'Joc nou',start:'Începe coborârea',ver:'v3 · prototip'},
     tabError:'Nu am putut afișa această pagină.',
@@ -238,6 +240,7 @@ window.STR={
       choiceInvalid:'Salvarea VELTHARIS nu a trecut verificarea. Nimic nu a fost șters.',
       rolledBack:'Revenire făcută. Copia VELTHARIS e păstrată.',restored:'Copia a fost restaurată.',usedV3:'Continui cu progresul din versiunea veche.',deleted:'Copia a fost ștearsă.',
       blocked:{'migration-failed':'Salvarea nu a putut fi convertită. Joci din salvarea veche, dar progresul nou nu se salvează.',
+        'no-safe-save':'Salvarea protejată nu e disponibilă în acest browser sau pe această conexiune. Folosește un browser compatibil (Chrome/Edge 69+, Firefox 96+, Safari 15.4+) și adresa HTTPS a jocului.',
         'other-tab-open':'Jocul e deschis și în altă filă, care salvează progresul. Ca progresul să nu se suprascrie, această filă nu salvează. Închide cealaltă filă și reîncarcă pagina aceasta.',
         'other-tab':'Jocul a fost salvat din altă filă. Ca să nu se piardă acel progres, această filă nu mai salvează. Reîncarcă pagina.',
         'rolled-back-elsewhere':'Ai revenit la salvarea veche în altă filă. Această filă nu mai salvează. Reîncarcă pagina.',

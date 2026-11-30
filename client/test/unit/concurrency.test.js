@@ -46,22 +46,17 @@ const fresh = async v4 => { const st = new FaultStore({ 'morvan-save-v3': V3 });
 for (const v4 of [false, true]) {
   const label = v4 ? 'v4' : 'calea veche (B-5)';
 
-  test(`ÎNAINTE (${label}, fără lacăt): verificări simultane — fila B salvează între verificarea și scrierea filei A`, async () => {
-    const st = await fresh(v4);
+  // Înainte de revizia 4, fără Web Locks ambele file scriau și se suprascriau (reprodus la commit 994a9a1).
+  // De la revizia 4 (mod strict), fără lacăt nicio filă nu scrie: aceleași intercalări nu mai pot pierde progres.
+  test(`MOD STRICT (${label}, fără lacăt): aceleași intercalări — nicio filă nu scrie`, async () => {
+    const st = await fresh(v4); const before = st.snapshot();
     const A = await openTab(st, v4, null), B = await openTab(st, v4, null);
-    assert.equal(A.writer(), 'unsupported');
+    assert.equal(A.writer(), 'unsupported'); assert.equal(B.writer(), 'unsupported');
     A.G.gold = 111111; B.G.gold = 222222;
-    let n = 0; st.afterGet = { key: KEY(v4), when: () => ++n === (v4 ? 2 : 1), fn: () => B.save() };
-    A.save();
-    assert.equal(goldOnDisk(st, v4), 111111, 'reprodus: progresul filei B e suprascris (limitarea modului fără lacăt)');
-  });
-
-  test(`ÎNAINTE (${label}, fără lacăt): cache întârziat — fila scrie exact după ce cealaltă tocmai a salvat`, async () => {
-    const st = await fresh(v4); const va = st.view(), vb = st.view();
-    const A = await openTab(va, v4, null), B = await openTab(vb, v4, null);
-    A.G.gold = 111111; B.G.gold = 222222;
-    A.save(); B.save();
-    assert.equal(goldOnDisk(st, v4), 222222, 'reprodus: progresul filei A e suprascris (limitarea modului fără lacăt)');
+    let n = 0; st.afterGet = { key: KEY(v4), when: () => ++n === 1, fn: () => B.save() };
+    const ops0 = st.ops.length; A.save(); B.save();
+    assert.deepEqual(st.ops.slice(ops0).filter(([o]) => o !== 'get'), [], 'zero scrieri');
+    assert.deepEqual(st.snapshot(), before, 'stocarea neschimbată');
   });
 
   test(`DUPĂ (${label}, cu lacăt): verificări simultane — fila fără lacăt nu scrie niciodată`, async () => {

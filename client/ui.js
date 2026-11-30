@@ -124,6 +124,7 @@ function showTitle(){
   let confirmNew=false;
   const draw=()=>{
     const g=G();
+    if(!safe(()=>Game.sessionAllowed(),true)){els.titleIn.innerHTML=`<div class="tag">${esc(GAME_TAG)}</div><div class="saves-choice no-safe-save" role="alert"><h2>${U.noSafeSave.title}</h2><p class="blurb">${U.noSafeSave.text}</p></div>`;return}
     if(Game.saves&&Game.saves.state==='choice'){els.titleIn.innerHTML=`<div class="tag">${esc(GAME_TAG)}</div>${savesChoiceHTML()}`;return}
     els.titleIn.innerHTML=`<div class="tag">${esc(GAME_TAG)}</div>
     <h1>${esc(GAME_TITLE).replace(' lui ','<span>lui ')}${GAME_TITLE.includes(' lui ')?'</span>':''}</h1>

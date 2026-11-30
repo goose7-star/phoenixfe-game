@@ -140,7 +140,13 @@ Fila care a restaurat nu mai scrie până la reîncărcare, ca jocul vechi din m
 
 *Compatibilitate.* Web Locks e disponibil în Chrome/Edge 69+, Firefox 96+ și Safari 15.4+, **doar în context sigur** (HTTPS sau localhost).
 
-*Modul de rezervă* (browser fără Web Locks, pagină pe HTTP simplu, eroare, sau niciun răspuns în 2 s): rămân verificările B-5 și v4, care prind cazurile secvențiale, dar **nu garantează excluderea în cazul scrierilor strict simultane**. Limitarea e documentată și testată.
+*Modul strict (fail-closed), decizia proprietarului, revizia 4.* Fără un lacăt de scriere sigur (Web Locks absent, eroare la cerere, promisiune respinsă sau niciun răspuns în 2 s), fila **nu scrie nimic**:
+- nici `morvan-save-v3`, nici `veltharis-save`;
+- nu creează, nu modifică și nu șterge copii;
+- nu face conversia v3 → v4;
+- nu permite joc nou, coborâre, revenire sau restaurare.
+
+Interfața **nu pornește sesiunea**. Pe ecranul de titlu apare doar mesajul: salvarea protejată nu e disponibilă; folosește un browser compatibil și adresa HTTPS. `Game.init()` apelat fără rezultatul lacătului e tot modul strict; doar `main.js` transmite rezultatul. Verificările B-5/v4 rămân a doua linie de apărare a filei care scrie, de exemplu față de o versiune veche fără lacăt.
 
 *Pentru activare:* jocul trebuie servit pe HTTPS. Versiunea „veche” servită pentru revenire trebuie să fie construită din aceeași ramură, cu salvările v4 oprite, ca să folosească același lacăt; versiunea de pe `main` nu îl cunoaște.
 
