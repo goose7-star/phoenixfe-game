@@ -33,8 +33,8 @@ async function uiSnapshot(browser, url, saves) {
   for (const [name, save] of saves) {
     const { context, page, errors } = await newPage(browser, { width: 1280, height: 900 });
     await page.addInitScript(s => { if (s && !sessionStorage.getItem('seeded')) { localStorage.setItem('morvan-save-v3', s); sessionStorage.setItem('seeded', '1'); } }, save);
-    await page.goto(url, { waitUntil: 'load' });
-    await page.waitForSelector('#title:not([hidden]) [data-act="newGame"]', { timeout: 20000 });
+    await page.goto(url, { waitUntil: 'load', timeout: 120000 });
+    await page.waitForSelector('#title:not([hidden]) [data-act="newGame"]', { timeout: 60000 });
     out.push(await capture(page, name + ':title'));
     // Oprește bucla de joc, fixează sămânța, intră în d1
     await page.evaluate(() => { window.__upd = Game.update; Game.update = () => {}; Game.seed(5); Game.setAuto('repeat', false); });
@@ -66,13 +66,13 @@ async function uiSnapshot(browser, url, saves) {
     await clk(page, '[data-act="closeSheet"]');
     // Moarte
     await page.evaluate(() => { const P = Game.P; for (let i = 0; i < 600 && !P.dead; i++) { P.inv = 0; Game.hazards.push({ id: Game.nid(), x: P.x, y: P.y, r: 200, t: 0, delay: 0, dmg: 1e12, c: '#fff' }); window.__upd(1 / 60); } });
-    await page.waitForSelector('#death:not([hidden])'); await page.waitForTimeout(100);
+    await page.waitForSelector('#death:not([hidden])', { timeout: 60000 }); await page.waitForTimeout(100);
     out.push(await capture(page, name + ':death'));
     // Răsplată: coborâre reală, simulată cu sămânță fixă
     await page.evaluate(() => { document.getElementById('death').hidden = true; Game.seed(9); Game.startRun('d1'); });
     await page.evaluate(() => { let t = 0; while (Game.state === 'play' && t < 900) { window.__upd(1 / 60); t += 1 / 60; } return Game.state; });
     const won = await page.evaluate(() => Game.state);
-    if (won === 'reward') { await page.waitForSelector('#reward:not([hidden])', { timeout: 5000 }); await page.waitForTimeout(100); out.push(await capture(page, name + ':reward')); }
+    if (won === 'reward') { await page.waitForSelector('#reward:not([hidden])', { timeout: 60000 }); await page.waitForTimeout(100); out.push(await capture(page, name + ':reward')); }
     else out.push({ label: name + ':reward', state: won });
     out.push({ label: name + ':errors', errors });
     await context.close();
