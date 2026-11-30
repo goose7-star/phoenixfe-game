@@ -1,10 +1,11 @@
 # Roadmap
 
-Fiecare fază necesită **aprobarea explicită a proprietarului** înainte de start. Starea curentă: Faza 0 în lucru; fazele 1–8 neîncepute. Rebrandul „VELTHARIS – BEYOND THE ABYSS” este doar **planificat** (Faza 1); până atunci titlul rămâne „Adâncurile lui Morvan”, iar lore-ul Phoenix rămâne neschimbat până la redefinire.
+Fiecare fază necesită **aprobarea explicită a proprietarului** înainte de start. Starea curentă: Faza 0 închisă pe 2026-11-30 (cu criteriul de echilibru acceptat ca baseline); fazele 1–8 și etapa de echilibru neîncepute. Rebrandul „VELTHARIS – BEYOND THE ABYSS” este doar **planificat** (Faza 1); până atunci titlul rămâne „Adâncurile lui Morvan”, iar lore-ul Phoenix rămâne neschimbat până la redefinire.
 
 | Fază | Nume | Stare |
 | --- | --- | --- |
-| 0 | Bază tehnică | în lucru |
+| 0 | Bază tehnică | închisă (excepție: echilibru acceptat ca baseline) |
+| E | Optimizarea echilibrului | neîncepută, cere aprobare |
 | 1 | Fundația VELTHARIS | neîncepută |
 | 2 | Motor izometric | neîncepută |
 | 3 | Personaj | neîncepută |
@@ -14,7 +15,7 @@ Fiecare fază necesită **aprobarea explicită a proprietarului** înainte de st
 | 7 | Fundație online | neîncepută |
 | 8 | Lansare | neîncepută |
 
-## Faza 0 — Bază tehnică (în lucru)
+## Faza 0 — Bază tehnică (închisă, vezi `docs/MILESTONE-0.md`)
 - **Scop:** build în Node, sămânță pentru `Game.rng()`, teste node:test și Playwright, test de compatibilitate a salvărilor v3, CI, `CLAUDE.md`, agenți, roadmap; revizia branch-ului `claude/wip-echipament-3d`. Detalii: `docs/MILESTONE-0.md`.
 - **Dependențe:** niciuna.
 - **Agenți:** engine, qa, game-director (docs/CI).
@@ -67,3 +68,11 @@ Fiecare fază necesită **aprobarea explicită a proprietarului** înainte de st
 - **Dependențe:** Faza 7.
 - **Agenți:** game-director, qa, engine, ui-ux.
 - **Poartă:** raport QA final, aprobare scrisă a proprietarului.
+
+## Etapa E — Optimizarea echilibrului (neîncepută)
+
+- **Scop:** reglarea dificultății temniței d1 și a progresiei de început, pornind de la baseline-ul din `docs/TESTING.md` (15/20 pe semințele 1–20, 61,5% pe semințele 1–200).
+- **Dependențe:** Faza 0. Schimbă gameplay-ul, deci cere aprobare separată.
+- **Agenți:** game-systems, combat-ai; QA verifică.
+- **Poartă:** ținta de victorie aprobată de proprietar, măsurată cu aceeași metodă (semințe fixe, aceeași definiție a victoriei).
+

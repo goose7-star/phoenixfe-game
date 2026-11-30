@@ -1,6 +1,6 @@
 # Milestone 0 – Bază tehnică
 
-Status: în lucru · Branch: `claude/m0-fundatie` (pornit din `claude/joc-v3`, commit `f0b6ed7`)
+Status: ÎNCHIS (aprobat de proprietar pe 2026-11-30) cu o excepție documentată: criteriul de echilibru M0.3 este ACCEPTAT CA BASELINE, nu PASS · Branch: `claude/m0-fundatie` (pornit din `claude/joc-v3`, commit `f0b6ed7`)
 Aprobat de proprietar cu condițiile de mai jos. Milestone-ul următor nu începe fără o nouă aprobare.
 
 ## Ce NU se schimbă (garanție)
@@ -46,3 +46,20 @@ Un agent QA separat rulează din nou build-ul, toate testele și verificarea sal
 - Documente și definiții de agenți: **Sonnet**.
 - Verificări repetitive QA: **Haiku**; raportul QA final: **Sonnet**.
 - Coordonare și integrare: sesiunea principală. Niciun agent Opus în M0.
+
+## Închidere
+
+| Pas | Rezultat final |
+| --- | --- |
+| M0.1 Build | PASS |
+| M0.2 Sămânță | PASS |
+| M0.3 Echilibru d1 (≥ 16/20) | **ACCEPTAT CA BASELINE, NU PASS**: 15/20 măsurat pe echilibrul nemodificat. Optimizarea echilibrului se mută într-o etapă separată (vezi `docs/ROADMAP.md`). Pragul de regresie 13/20 rămâne în teste. |
+| M0.3 Economie | PASS |
+| M0.3b Salvări | PASS |
+| M0.4 E2E | PASS |
+| M0.5 CI | PASS (run verde pe HEAD-ul verificat de QA) |
+| M0.6 Documente și agenți | PASS |
+| M0.7 Revizia echipamentului 3D | PASS ca revizie; branch-ul `claude/wip-echipament-3d` rămâne separat și NEAPROBAT pentru integrare |
+
+Probleme rămase, mutate în `docs/BACKLOG.md`, nerezolvate în M0.
+

@@ -33,3 +33,21 @@ E2E local, fără internet: `THREE_LOCAL=/cale/three.min.js` (r128) servește th
 - `browser-d1-run`: capturată din jocul real în Chromium headless (`helpers/capture-browser-save.js`): `client/index.html`, joc nou, d1 jucat până se termină rularea, șirul citit din `localStorage` neschimbat.
 
 Testele le încarcă doar pentru citire; ultimul test verifică sha256 neschimbat. Test de rollback (fără migrare în M0): snapshot -> încărcare -> `Game.save()` -> echivalență (nivel, xp, R, aur, materiale, poțiuni, ranguri, echipament, rucsac, bossKills) -> restaurare -> șirul stocat e identic byte cu originalul și se reîncarcă cu aceleași valori.
+
+## Clarificare: de unde vin cifrele de echilibru (verificat 2026-11-30)
+
+Toate cifrele folosesc aceeași configurație și aceeași metodă: joc nou (nivel 1, doar sabia de start), temnița `d1`, `dt = 1/60`, plafon 600 s, aceeași definiție a victoriei (de mai sus), prin aceleași funcții `loadGame` + `runDungeon` din `client/test/helpers/load.js`. Diferă doar ce semințe se folosesc și câte rulări.
+
+| Cifră | Semințe | Rulări | Rezultat | Rol |
+| --- | --- | --- | --- | --- |
+| 15/20 (75%) | 1–20, fixe | 20 | Reproductibil exact (de agentul de teste, de QA și de coordonator) | Măsurarea criteriului M0.3 |
+| 123/200 (61,5%) | 1–200, fixe | 200 | Reproductibil exact; semințele 1–20 sunt incluse | Estimare mai stabilă a ratei reale |
+| Prag 13/20 | 1–20 (aceeași rulare ca 15/20) | 20 | Trece, pentru că 15 ≥ 13 | Plasă de siguranță contra regresiilor, NU acceptarea echilibrului |
+| ~53–67% | fără sămânță (`Math.random`) | 100 | Variază la fiecare rulare (53/100 la agent, 67/100 la verificare) | Doar orientativ, nu e folosit în criterii |
+
+Diferența dintre 75% (20 de semințe) și 61,5% (200 de semințe) e eroare de eșantionare: la 20 de rulări, un rezultat de 15 e compatibil cu o rată reală de ~60%. Rata de referință pentru etapa de echilibru este 61,5% (semințele 1–200).
+
+Notă: `npm run sim` afișează timpul minim și maxim pentru TOATE rulările, inclusiv înfrângerile. „53 s” din raportul QA este o înfrângere (sămânța 19 moare la 53,2 s); victoriile pe semințele 1–20 durează 90,8–115,7 s, toate în fereastra 60–180 s.
+
+Statut: criteriul ≥ 16/20 este **ACCEPTAT CA BASELINE, NU PASS** (decizia proprietarului). Optimizarea echilibrului este o etapă separată.
+
