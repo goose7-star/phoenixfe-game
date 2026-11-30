@@ -5,10 +5,11 @@
   "description": "Adâncurile lui Morvan - joc ARPG 3D în browser",
   "scripts": {
     "build": "node tools/build.mjs client dist/index.html",
-    "test": "node --test client/test/unit",
-    "test:e2e": "node --test client/test/e2e",
+    "test": "node --test \"client/test/unit/**/*.test.js\"",
+    "test:e2e": "node --test \"client/test/e2e/**/*.test.js\"",
     "sim": "node client/test/helpers/sim.js client"
   },
+  "engines": { "node": ">=22" },
   "devDependencies": {
     "playwright": "1.63.0"
   }
