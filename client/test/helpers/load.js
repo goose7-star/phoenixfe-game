@@ -23,15 +23,27 @@ function loadGame({ seed, save, mathRandom } = {}) {
   return { Game, store, ctx, sandbox };
 }
 
-// Runs a dungeon headless at 60 fps until the run leaves 'play'. Returns a plain summary.
-function runDungeon(Game, id, maxT = 600) {
+// Runs a dungeon headless: Game.update(DT) is called until the run leaves 'play' or MAX_T simulated seconds pass.
+// DURATION = sum of dt fed to Game.update (simulated game time). Reaching MAX_T = timeout (counts as NOT won).
+// VICTORY = 'runEnd' event with win:true AND Game.state==='reward' AND bossKills[id] incremented.
+const DT = 1 / 60, MAX_T = 600;
+function runDungeon(Game, id, maxT = MAX_T) {
   const events = [];
+  const onRunEnd = d => events.push({ n: 'runEnd', win: d.win });
+  const onDeath = () => events.push({ n: 'death' });
+  Game.on('runEnd', onRunEnd); Game.on('death', onDeath);
+  const g = Game.G, gold0 = g.gold, xp0 = g.xp, lvl0 = g.level, bk0 = g.bossKills[id] || 0, deaths0 = g.stats.deaths;
   Game.startRun(id);
-  const dt = 1 / 60;
   let t = 0;
-  while (Game.state === 'play' && t < maxT) { Game.update(dt); t += dt; }
+  while (Game.state === 'play' && t < maxT) { Game.update(DT); t += DT; }
   const r = Game.run;
-  return { state: Game.state, win: Game.state === 'reward', t, runT: r.t, kills: r.kills, level: Game.G.level, gold: Game.G.gold, potions: Game.G.potions, bag: Game.G.bag.length, events };
+  const timedOut = Game.state === 'play';
+  const win = !timedOut && Game.state === 'reward' && events.some(e => e.n === 'runEnd' && e.win) && (g.bossKills[id] || 0) === bk0 + 1;
+  return {
+    win, timedOut, state: Game.state, t, events,
+    end: { hp: Game.P.hp, maxHp: Game.S.maxHp, dead: !!Game.P.dead, level: g.level, levelStart: lvl0, xp: g.xp, xpStart: xp0, potions: g.potions, deaths: g.stats.deaths - deaths0, kills: r.kills, quota: r.quota, bossSpawned: r.bossSpawned, gold: g.gold, goldGained: g.gold - gold0 },
+    level: g.level, kills: r.kills, gold: g.gold, potions: g.potions, bag: g.bag.length,
+  };
 }
 
-module.exports = { loadGame, runDungeon, CLIENT, SAVE_KEY };
+module.exports = { loadGame, runDungeon, DT, MAX_T, CLIENT, SAVE_KEY };
