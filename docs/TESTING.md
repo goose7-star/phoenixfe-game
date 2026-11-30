@@ -1,0 +1,35 @@
+# Teste (Milestone 0)
+
+Structura oficială rămâne `client/` plat (nu există `client/src/`). Testele sunt în `client/test/{unit,e2e,fixtures,helpers}`.
+
+| Comandă | Ce face |
+| --- | --- |
+| `npm run build` | `tools/build.mjs` (port Node al `tools/build.py`) -> `dist/index.html`, fișier unic |
+| `npm test` | teste `node:test` pe logica din `game.js` (fără browser); necesită Node >= 22 |
+| `npm run test:e2e` | Playwright/Chromium pe `client/index.html` (file://) ȘI pe `dist/index.html` (reconstruit la start) |
+| `npm run sim` | simulare manuală d1 (`RUNS=200 npm run sim` pentru distribuție) |
+
+E2E local, fără internet: `THREE_LOCAL=/cale/three.min.js` (r128) servește three.js de pe disc; în CI se încarcă de pe CDN. Fonturile Google sunt mereu blocate. CI are nevoie de `npx playwright install --with-deps chromium`.
+
+## Aleatoriul
+
+`Game.seed(n)` instalează un PRNG determinist (mulberry32) pentru `Game.rng` (economie) și `Game.crand` (luptă). `Game.seed()` fără argument revine la `Math.random`. Jocul nu apelează niciodată `seed`; fără el, ambele folosesc `Math.random()` (testat). Cele 3 apeluri `Math.random` din `render.js` sunt doar vizuale și rămân neschimbate.
+
+## Definiții pentru testul de echilibru d1 (`client/test/unit/balance.test.js`)
+
+- **Configurare:** `Game.newGame()` (nivel 1, doar sabia de start), `Game.seed(s)` cu s = 1..20, temnița `d1`.
+- **VICTORIE:** simultan (1) eveniment `runEnd` cu `win:true`, (2) `Game.state === 'reward'`, (3) `G.bossKills.d1` crește cu exact 1 (bossul a murit). Eveniment `death` / starea `dead` = înfrângere.
+- **DURATA:** timp de joc simulat = suma `dt` date lui `Game.update`, cu `dt = 1/60 s` (nu timp real). Plafon `MAX_T = 600 s`: o rulare încă în `play` la plafon este TIMEOUT și NU e victorie. Fiecare victorie trebuie să dureze 60-180 s.
+- **Starea personajului la final:** hp/maxHp, mort sau nu, nivel (și nivel la start), xp, poțiuni rămase, morți în rulare, ucideri față de cotă, aur și aur câștigat (net, după pierderea de 50% la moarte).
+- **Limite verificate:** toate valorile finite; `0 <= hp <= maxHp`; victorie => hp > 0, 0 morți, ucideri >= cotă, aur câștigat > 0, nivel >= nivel start; înfrângere => hp = 0, mort, exact 1 deces; xp >= 0; poțiuni în [0, 99].
+- **Criteriu de acceptare:** >= 16/20 victorii. **Măsurat pe balansul neschimbat: 15/20** (seeds 1-20; 123/200 pe seeds 1-200). Balansul nu se reglează în M0, deci acea asertare e marcată `todo` (raportată, nu strică CI); un prag de regresie (>= 13/20 pe aceleași seed-uri deterministe) este impus.
+- Distribuție măsurată (seeds 1-20): timp victorie min/mediană/max = 90.8 / 98.5 / 115.7 s; hp final (fracție din maxHp) 0.44 / 0.67 / 0.92.
+
+## Salvări (fixtures)
+
+`client/test/fixtures/saves/*.json` sunt salvări v3 reale (cheia `morvan-save-v3`, `v:3`):
+
+- `fresh`, `r0-set-plus7`, `r1-materials`: generate cu motorul real, seed fix (`helpers/make-fixtures.js`).
+- `browser-d1-run`: capturată din jocul real în Chromium headless (`helpers/capture-browser-save.js`): `client/index.html`, joc nou, d1 jucat până se termină rularea, șirul citit din `localStorage` neschimbat.
+
+Testele le încarcă doar pentru citire; ultimul test verifică sha256 neschimbat. Test de rollback (fără migrare în M0): snapshot -> încărcare -> `Game.save()` -> echivalență (nivel, xp, R, aur, materiale, poțiuni, ranguri, echipament, rucsac, bossKills) -> restaurare -> șirul stocat e identic byte cu originalul și se reîncarcă cu aceleași valori.
