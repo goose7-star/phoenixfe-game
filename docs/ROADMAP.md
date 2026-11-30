@@ -1,6 +1,6 @@
 # Roadmap
 
-Fiecare fază necesită **aprobarea explicită a proprietarului** înainte de start. Starea curentă: Faza 0 închisă pe 2026-11-30 (cu criteriul de echilibru acceptat ca baseline); fazele 1–8 și etapa de echilibru neîncepute. Rebrandul „VELTHARIS – BEYOND THE ABYSS” este doar **planificat** (Faza 1); până atunci titlul rămâne „Adâncurile lui Morvan”, iar lore-ul Phoenix rămâne neschimbat până la redefinire.
+Fiecare fază necesită **aprobarea explicită a proprietarului** înainte de start. Starea curentă: Faza 0 închisă pe 2026-11-30 (cu criteriul de echilibru acceptat ca baseline); fazele 1–8 și etapa de echilibru neîncepute. Identitatea oficială este **VELTHARIS – BEYOND THE ABYSS**, independentă de PHOENIX (`docs/IDENTITY.md`). Ea intră în joc prin Faza 1; până atunci prototipul păstrează, neatins, vechiul titlu și elementele Phoenix, care sunt **eliminate din canon** și programate pentru înlocuire.
 
 | Fază | Nume | Stare |
 | --- | --- | --- |
@@ -22,10 +22,10 @@ Fiecare fază necesită **aprobarea explicită a proprietarului** înainte de st
 - **Poartă de acceptare:** criteriile M0.1–M0.7 verificate prin rulare; CI verde; raport QA semnat pe copie curată.
 
 ## Faza 1 — Fundația VELTHARIS (neîncepută)
-- **Scop:** branding „VELTHARIS – BEYOND THE ABYSS” (planificat), rolul Phoenix în noul univers, localizare (sistem de texte, mai multe limbi), migrare salvare la v4 cu migrare din v3.
-- **Dependențe:** Faza 0; decizie a proprietarului asupra lore-ului.
+- **Scop:** identitatea VELTHARIS – BEYOND THE ABYSS în joc (nume, texte, simboluri, efecte), eliminarea completă a Phoenix și a numelui Morvan, textele într-un singur fișier pregătit pentru localizare, salvări v4 cu migrare din v3. Fără schimbări de mecanici. Plan complet: `docs/PHASE-1.md`; regula: `docs/IDENTITY.md`.
+- **Dependențe:** Faza 0; aprobarea proprietarului pentru `docs/PHASE-1.md`, tabelul de redenumiri, `docs/LORE.md` și `docs/VISUAL_IDENTITY.md`.
 - **Agenți:** game-director, ui-ux, engine, game-systems, qa.
-- **Poartă:** salvările v3 existente se migrează fără pierderi (fixture-uri); textele trec printr-un sistem de localizare; build și teste verzi.
+- **Poartă:** criteriile A1–A9 din `docs/PHASE-1.md` verificate prin rulare și semnate de QA.
 
 ## Faza 2 — Motor izometric (neîncepută)
 - **Scop:** cameră și randare izometrică. O eventuală reorganizare a fișierelor din `client/` se face doar cu aprobare separată.

@@ -21,6 +21,8 @@ DO NOT use any of those names/terms or that hero look. Our identity:
 
 **Which UI spec wins:** the UI designer's FIRST handback (v1: "Fier forjat și lumânare", iron plates, ember, Grenze fonts, full CSS) is the base. Its later "v2 mood patch" is REJECTED where it conflicts with the rules above (no Cinzel, no hooded hero, no gold rune circle under the hero, no crimson CTA). From v2 you MAY take only: the ambient amethyst glow + drifting motes on menu/title/reward screens, `.btn-stone`, `.rune-mark`-style circular section icons (with our own glyphs), and the warmer-black tint. Keep ember as the primary accent; gold only for currency/legendary.
 
+> **ÎNLOCUIT (2026-11-30):** secțiunile 0b și 0c descriu identitatea prototipului (Morvan, Phoenix). Regula în vigoare este `docs/IDENTITY.md`; numele noi sunt propuse în `docs/LORE.md` și `docs/PHASE-1.md`. Textul de mai jos rămâne doar ca descriere a prototipului actual, până la rescrierea din Faza 1.
+
 ## 0b. CANONICAL NAMES (owner: "everything original") — these OVERRIDE every name in the design spec
 World: the Lantern-bearer descends under the mountain of Morvan: salt mines (theme 0), dead forges (theme 1), frozen caves (theme 2).
 Dungeons (id: name — boss kind → boss name, title):
