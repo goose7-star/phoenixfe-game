@@ -401,3 +401,8 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation;padding
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .loot{animation-delay:0s!important}.mote{display:none}
 }
+
+/* salvări v4 (P1.4): vizibile doar cu salvările v4 activate */
+.warn-text{margin:6px 0 0;color:#e9a04a;font-size:13px}
+.saves-choice{max-width:520px;margin:0 auto;text-align:center}
+.saves-choice h2{margin:8px 0}

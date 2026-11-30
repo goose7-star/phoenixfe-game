@@ -7,17 +7,19 @@ const vm = require('node:vm');
 const CLIENT = path.resolve(__dirname, '..', '..');
 const SAVE_KEY = 'morvan-save-v3';
 
-function loadGame({ seed, save, mathRandom } = {}) {
+// storage: alt obiect de stocare (de ex. FaultStore); v4: activează salvările v4 (window.VELTHARIS_SAVE_V4).
+function loadGame({ seed, save, mathRandom, storage, v4 } = {}) {
   const store = {};
   if (save !== undefined) store[SAVE_KEY] = typeof save === 'string' ? save : JSON.stringify(save);
   const sandbox = {
     console, Math: Object.create(Math),
-    localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
+    localStorage: storage || { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } },
   };
+  if (v4) sandbox.VELTHARIS_SAVE_V4 = true;
   if (mathRandom) sandbox.Math.random = mathRandom;
   sandbox.window = sandbox;
   const ctx = vm.createContext(sandbox);
-  for (const f of ['strings.ro.js', 'data.js', 'game.js']) vm.runInContext(fs.readFileSync(path.join(CLIENT, f), 'utf8'), ctx, { filename: f });
+  for (const f of ['strings.ro.js', 'data.js', 'save.js', 'game.js']) vm.runInContext(fs.readFileSync(path.join(CLIENT, f), 'utf8'), ctx, { filename: f });
   const Game = sandbox.Game || sandbox.window.Game;
   if (seed !== undefined) Game.seed(seed);
   return { Game, store, ctx, sandbox };

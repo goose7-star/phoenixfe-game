@@ -67,3 +67,14 @@ Generatoarele: `client/test/helpers/text-snapshot.js` și `client/test/helpers/u
 `ui.json` a fost generat pe codul din `main` (5d87c77), înainte de orice schimbare. `logic.json` e identic cu ieșirea codului din `main`, cu o singură diferență intenționată: `DATA.ELITE_AFF` conține acum id-uri (`iute`, `ferecat`, `fumegand`, `insetat`) în loc de nume afișate; numele vin din `STR.eliteAff`, iar textul afișat al elitelor e același.
 
 La pasul P1.3 (aplicarea numelor noi), aceste instantanee se regenerează intenționat; diferența lor este chiar lista schimbărilor de text, revizuită înainte de aprobare.
+
+## Salvări v4 (Faza 1, P1.4)
+
+Toate testele lucrează pe **copii în memorie** ale celor patru fixture-uri reale; hash-ul fișierelor e verificat la final (neschimbat). Testele de browser rulează într-un profil izolat (context Playwright nou, gol, distrus la final), cu salvările v4 pornite doar în pagina de test.
+
+| Test | Ce verifică |
+| --- | --- |
+| `client/test/unit/saves-v4.test.js` (44 de teste) | SHA-256: vectori oficiali (inclusiv un milion de „a”) și 800+ șiruri comparate cu `node:crypto` (diacritice, emoji, surogate izolate, toate lungimile 0–300); migrarea și identitatea exactă a șirului v3 pentru fiecare fixture; hash-ul verificat la citire (5 feluri de alterare); fiecare punct de întrerupere la migrare, revenire și întoarcere (înainte și după fiecare scriere); salvare nouă, plic invalid, v3 invalid, scriere refuzată; file vechi și file paralele; copia dinaintea revenirii; revenirea și întoarcerea exactă; scenariile de eroare cerute (copie nescrisă, incompletă, hash greșit, închidere în timpul revenirii sau al întoarcerii, file simultane, revenire repetată); nicio scriere pe `morvan-save-v3`; modul dezactivat implicit |
+| `client/test/e2e/saves-v4.e2e.test.js` | Pe surse și pe fișierul construit: migrarea celor 4 copii (hash calculat în browser = `node:crypto`); fluxul complet din interfață: progres nou → revenire în doi pași → versiunea veche încarcă progresul original → întoarcere → salvare identică octet cu octet și stare de joc identică |
+| `client/test/helpers/fault-store.js` | Stocarea de test: jurnal de operații, scriere refuzată, scriere incompletă, „închiderea browserului” înainte/după oricare scriere, scriere dintr-o „altă filă” |
+| `docs/verification/saves-v4-evidence.js` | Dovezi pe fixture, cu „versiunea veche” = codul real din `main` (`git archive origin/main`); rezultat în `docs/verification/saves-v4-evidence.result.json` |

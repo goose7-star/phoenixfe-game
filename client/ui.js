@@ -124,6 +124,7 @@ function showTitle(){
   let confirmNew=false;
   const draw=()=>{
     const g=G();
+    if(Game.saves&&Game.saves.state==='choice'){els.titleIn.innerHTML=`<div class="tag">${esc(GAME_TAG)}</div>${savesChoiceHTML()}`;return}
     els.titleIn.innerHTML=`<div class="tag">${esc(GAME_TAG)}</div>
     <h1>${esc(GAME_TITLE).replace(' lui ','<span>lui ')}${GAME_TITLE.includes(' lui ')?'</span>':''}</h1>
     <p class="blurb">${U.titleScreen.blurb}</p>
@@ -131,10 +132,11 @@ function showTitle(){
     <ul class="title-menu">
       ${has?`<li><button class="first" data-act="continue">${U.titleScreen.cont}<small>${U.titleScreen.level(g?g.level:1)}${g&&g.R?U.titleScreen.reborn(roman(g.R)):''}</small></button></li>`:''}
       <li><button class="${has?'':'first'} ${confirmNew?'warn':''}" data-act="newGame">${confirmNew?U.titleScreen.confirmNew:(has?U.titleScreen.newGame:U.titleScreen.start)}</button></li>
-    </ul><div class="ver">${U.titleScreen.ver}</div>`;
+    </ul>${savesNotice()}<div class="ver">${U.titleScreen.ver}</div>`;
   };
   draw();
   els.titleIn.onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;
+    if(/^save/.test(b.dataset.act)){saveAct(b.dataset.act);draw();return}
     if(b.dataset.act==='continue'){const g=G();const d=dungeons().find(x=>x.id===g.cur&&safe(()=>Game.dungeonState(x).unlocked,true))||dungeons()[0];startRun(d.id)}
     else{if(has&&!confirmNew){confirmNew=true;draw();return}Game.newGame();startRun(dungeons()[0].id)}};
   els.title.hidden=false;els.hud.hidden=true;
@@ -292,8 +294,54 @@ function tabSettings(){
   h+=secT(T_.game,'t_set');
   h+=seg('speed',[[1,'1×'],[2,'2×']],g.speed||1,T_.speed);
   h+=`<div class="setting"><div><div class="nm">${T_.toTitle}</div><p>${T_.toTitleD}</p></div><button class="btn btn-sm" data-act="toTitle">${T_.toTitleBtn}</button></div>`;
+  if(Game.saves)h+=savesSection();
   h+=`<div class="setting"><div><div class="nm">${T_.wipe}</div><p>${T_.wipeD}</p></div><button class="btn btn-danger btn-sm" data-hold="wipe"><span class="hold"></span><span>${T_.hold}</span></button></div>`;
   return h;
+}
+
+/* ---------- salvări v4 (doar cu window.VELTHARIS_SAVE_V4) ---------- */
+let rbStep=0,delStep=0,v3Step=0;
+const SV=()=>U.saves;
+const svErr=r=>SV().err[r&&r.code]||SV().err.generic;
+function savesSection(){
+  const sm=Game.saves,i=sm.info||{},T_=SV();
+  let h=secT(T_.title,'t_set');
+  h+=`<div class="setting"><div><div class="nm">${T_.where}</div><p>${i.migratedAt?T_.migrated(i.migratedAt):T_.native}${i.v3Changed?' '+T_.v3Changed:''}</p></div></div>`;
+  if(sm.hasV3()){
+    h+=`<div class="setting"><div><div class="nm">${T_.rollback}</div><p>${T_.rollbackD}</p>${rbStep?`<p class="warn-text" role="alert">${T_.rollbackWarn}</p>`:''}</div>`+
+      (rbStep?`<div class="row-btns"><button class="btn btn-danger btn-sm" data-act="saveRollbackConfirm">${T_.rollbackConfirm}</button><button class="btn btn-ghost btn-sm" data-act="saveRollbackCancel">${T_.cancel}</button></div>`
+             :`<button class="btn btn-sm" data-act="saveRollback">${T_.rollbackBtn}</button>`)+`</div>`;
+  }
+  if(i.backup){
+    h+=`<div class="setting"><div><div class="nm">${T_.backup}</div><p>${T_.backupD(i.backup.createdAt)}</p>${delStep?`<p class="warn-text" role="alert">${T_.deleteWarn}</p>`:''}</div>`+
+      (delStep?`<div class="row-btns"><button class="btn btn-danger btn-sm" data-act="saveDeleteConfirm">${T_.deleteConfirm}</button><button class="btn btn-ghost btn-sm" data-act="saveDeleteCancel">${T_.cancel}</button></div>`
+              :`<button class="btn btn-ghost btn-sm" data-act="saveDelete">${T_.deleteBtn}</button>`)+`</div>`;
+  }
+  return h;
+}
+function savesChoiceHTML(){
+  const sm=Game.saves,i=sm.info||{},T_=SV();
+  let h=`<div class="saves-choice" role="region" aria-label="${T_.choiceTitle}"><h2>${T_.choiceTitle}</h2><p class="blurb">${sm.blocked==='rolled-back'?T_.choiceRolledBack:T_.choiceInvalid}</p><ul class="title-menu">`;
+  if(i.restoreFrom)h+=`<li><button class="first" data-act="saveRestore">${T_.restore}<small>${T_.restoreD}</small></button></li>`;
+  if(i.v3)h+=`<li><button class="${v3Step?'warn':''}" data-act="saveUseV3">${v3Step?T_.useV3Confirm:T_.useV3}<small>${T_.useV3D}</small></button></li>`;
+  if(!i.restoreFrom&&!i.v3)h+=`<li><p class="warn-text" role="alert">${T_.noCopy}</p></li>`;
+  return h+'</ul></div>';
+}
+function savesNotice(){
+  const sm=Game.saves;if(!sm||!sm.blocked||sm.state==='choice')return '';
+  return `<p class="warn-text" role="alert">${SV().blocked[sm.blocked]||SV().blocked.generic}</p>`;
+}
+const reloadSoon=()=>setTimeout(()=>{try{location.reload()}catch(e){}},700);
+function saveAct(a){
+  const sm=Game.saves;if(!sm)return;
+  if(a==='saveRollback'){rbStep=1;return}
+  if(a==='saveRollbackCancel'){rbStep=0;return}
+  if(a==='saveRollbackConfirm'){rbStep=0;Game.save();const r=sm.rollback();if(r.ok){toast(SV().rolledBack,'#71d088');reloadSoon()}else toast(svErr(r),'#e5594d');return}
+  if(a==='saveDelete'){delStep=1;return}
+  if(a==='saveDeleteCancel'){delStep=0;return}
+  if(a==='saveDeleteConfirm'){delStep=0;const r=sm.deleteBackup();if(r.ok){sm.info.backup=null;toast(SV().deleted)}else toast(svErr(r),'#e5594d');return}
+  if(a==='saveRestore'){const r=sm.restore();if(r.ok){toast(SV().restored,'#71d088');reloadSoon()}else toast(svErr(r),'#e5594d');return}
+  if(a==='saveUseV3'){if(!v3Step){v3Step=1;return}v3Step=0;const r=sm.useV3();if(r.ok){toast(SV().usedV3,'#71d088');reloadSoon()}else toast(svErr(r),'#e5594d');return}
 }
 
 /* ---------- item card ---------- */
@@ -451,6 +499,7 @@ function act(b,e){
     case 'next':startRun(b.dataset.id);return;
     case 'retry':clearCountdown();els.death.hidden=true;res(Game.retry());return;
     case 'toDung':clearCountdown();els.reward.hidden=true;els.death.hidden=true;openSheet('dung');return;
+    case 'saveRollback':case 'saveRollbackCancel':case 'saveRollbackConfirm':case 'saveDelete':case 'saveDeleteCancel':case 'saveDeleteConfirm':saveAct(a);break;
     case 'stopCd':clearCountdown();const l=$('#cdLine',els.reward.hidden?els.death:els.reward);if(l)l.hidden=true;return;
     default:return;
   }

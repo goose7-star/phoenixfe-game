@@ -32,8 +32,12 @@ const ok=(msg='',x={})=>Object.assign({ok:true,msg},x), fail=msg=>(toast(msg,'#e
 let dirty=false;
 // commit(): the ONLY path that mutates persistent state G. fn receives G; returns its value.
 function commit(fn){const r=fn(Game.G);dirty=true;recalc();return r}
-Game.save=()=>{try{localStorage.setItem(LS,JSON.stringify(Game.G))}catch(e){}dirty=false};
-Game.hasSave=()=>{try{const s=JSON.parse(localStorage.getItem(LS));return !!(s&&s.v===3)}catch(e){return false}};
+// Salvări v4 (client/save.js): DEZACTIVATE implicit; se activează doar cu window.VELTHARIS_SAVE_V4===true (teste, acceptare).
+// Cu ele dezactivate, jocul folosește exact calea veche de mai jos (cheia morvan-save-v3).
+let SM=null;Game.saves=null;
+const v4Enabled=()=>typeof window!=='undefined'&&window.VELTHARIS_SAVE_V4===true&&!!window.VSAVE;
+Game.save=()=>{if(SM){SM.write(JSON.stringify(Game.G));dirty=false;return}try{localStorage.setItem(LS,JSON.stringify(Game.G))}catch(e){}dirty=false};
+Game.hasSave=()=>{if(SM)return SM.state==='active';try{const s=JSON.parse(localStorage.getItem(LS));return !!(s&&s.v===3)}catch(e){return false}};
 function freshG(){
   return {v:3,level:1,xp:0,R:0,gold:0,mats:{stone:0,praf:0,cristal:0,esenta:0,protect:0,luck:0},potions:5,
     ranks:{whirl:1,fireball:1,frost:0,chain:0,dash:1,vigor:0,precision:0},
@@ -341,7 +345,9 @@ function buildWorld(theme){const rooms=genMap();Game.world={map,MW,MH,T,theme,ro
 function setState(s){Game.state=s;emit('stateChange',s)}
 
 // ---- lifecycle ----
-Game.init=()=>{let s=null;try{s=JSON.parse(localStorage.getItem(LS))}catch(e){}
+Game.init=()=>{let s=null;
+  if(v4Enabled()){SM=window.VSAVE.create(localStorage);Game.saves=SM;const b=SM.boot();if(b.data!=null){try{s=JSON.parse(b.data)}catch(e){s=null}}}
+  else{try{s=JSON.parse(localStorage.getItem(LS))}catch(e){}}
   Game.G=s&&s.v===3?Object.assign(freshG(),s):freshG();Game.G.auto=Object.assign(JSON.parse(JSON.stringify(D.AUTO_DEFAULT)),Game.G.auto||{});
   if(!Game.G.equip.weapon&&!Game.G.bag.length&&Game.G.level===1&&!s)giveStarter(Game.G);
   Game.P=freshP();recalc();Game.P.hp=S.maxHp;Game.P.mp=S.maxMp;buildWorld(0);setState('title')};

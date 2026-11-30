@@ -22,7 +22,7 @@ test('textele logicii, tabelele DATA și salvările sunt identice cu instantaneu
 });
 
 test('niciun text în română în afara strings.ro.js (fără comentarii)', () => {
-  for (const f of ['data.js', 'game.js', 'ui.js', 'main.js', 'render.js']) {
+  for (const f of ['data.js', 'save.js', 'game.js', 'ui.js', 'main.js', 'render.js']) {
     const lines = stripComments(read(f)).split('\n');
     const bad = lines.map((l, i) => [i + 1, l]).filter(([, l]) => /[ăâîșțĂÂÎȘȚ]/.test(l));
     assert.deepEqual(bad.map(([n, l]) => `${f}:${n}: ${l.trim().slice(0, 80)}`), []);
@@ -39,7 +39,7 @@ test('strings.ro.js se încarcă singur, înaintea data.js, și conține toate s
   for (const k of ['slot', 'weap', 'arm', 'stat', 'rar', 'leg', 'sets', 'dungeons', 'mats', 'elixirs', 'shops', 'sk', 'en', 'bosses', 'eliteAff', 'gen', 'game', 'ui', 'boot'])
     assert.ok(ctx.STR[k], 'lipsește STR.' + k);
   const order = [...read('index.html').matchAll(/<script src="([^"h][^"]*)"/g)].map(m => m[1]);
-  assert.deepEqual(order, ['strings.ro.js', 'data.js', 'game.js', 'render.js', 'ui.js', 'main.js']);
+  assert.deepEqual(order, ['strings.ro.js', 'data.js', 'save.js', 'game.js', 'render.js', 'ui.js', 'main.js']);
 });
 
 test('afixele elitelor sunt id-uri în logică; numele afișate vin din STR.eliteAff', () => {

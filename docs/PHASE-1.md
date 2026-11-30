@@ -56,7 +56,7 @@ Numărate cu `git grep -iE "phoenix|fenix|morvan"`. Nu se modifică până la ap
 
 ## 3. Tabelul complet de redenumiri (de aprobat înainte de implementare)
 
-> **P1.2 (2026-11-30):** tabelul final, ca date, este `client/renames.ro.js`; forma lizibilă, generată automat, este `docs/RENAMES.md` (214 intrări). Când diferă, **`docs/RENAMES.md` este cel valabil**. Tabelul de mai jos rămâne ca istoric al aprobării. Diferența față de el: legendarul `fbRadius` (decizia D-2, în `docs/reports/P1.2.md`).
+> **P1.2 (2026-11-30):** tabelul final, ca date, este `client/renames.ro.js`; forma lizibilă, generată automat, este `docs/RENAMES.md` (214 intrări). Când diferă, **`docs/RENAMES.md` este cel valabil**. Tabelul de mai jos rămâne ca istoric al aprobării. Diferența față de el: legendarul `fbRadius` este Kilnhelm (decizia D-2, aprobată).
 
 Regula: se schimbă doar **numele afișate**. Niciun identificator salvat nu se schimbă (vezi secțiunea 3.1). Numele comune (tipuri de arme și armuri, afixe, butoane) rămân în română; numele proprii și sistemele trec în engleză. Numele marcate cu † au fost aprobate de proprietar pe 2026-11-30 în locul propunerilor inițiale semnalate la verificarea de originalitate (`docs/NAMES-ORIGINALITY.md`).
 
@@ -103,7 +103,7 @@ Lore-ul fiecărui set se înlocuiește cu identitatea din `docs/LORE.md`; statis
 | chainJumps | Pecetea Fulgerului | Thunderseal |
 | whirlDmg, whirlRadius | Vârtejul de Oțel | Steel Maelstrom |
 | dashInvuln | Pașii Umbrei | Shadowstep Greaves |
-| fbRadius | Coroana Jarului | Crown of Embers (propus la P1.2: Kilnhelm, decizia D-2) |
+| fbRadius | Coroana Jarului | Kilnhelm (decizia D-2, aprobată de proprietar; înlocuiește „Crown of Embers”) |
 
 ### Abyssal Essences (materiale) și obiecte de magazin
 

@@ -41,7 +41,9 @@ Toți identificatorii de mai sus și toate valorile. Migrarea nu transformă nim
 
 ## 4. Ce înseamnă v4
 
-v4 **nu este un format nou de joc**. Este un „plic” care conține salvarea v3 neschimbată, plus date despre migrare. Se scrie sub cheia nouă `veltharis-save`:
+Implementare: `client/save.js` (P1.4). **Dezactivat implicit:** jocul folosește calea veche (doar `morvan-save-v3`) până când pagina setează `window.VELTHARIS_SAVE_V4 = true`. Doar testele îl pornesc; activarea pentru jucători cere aprobarea proprietarului.
+
+v4 **nu este un format nou de joc**. Este un „plic” care conține salvarea v3, plus date despre origine și integritate. Se scrie sub cheia nouă `veltharis-save`:
 
 ```
 {
@@ -49,52 +51,73 @@ v4 **nu este un format nou de joc**. Este un „plic” care conține salvarea v
   "migratedFrom": 3,
   "migratedAt": "2026-12-01T10:00:00.000Z",
   "source": { "key": "morvan-save-v3", "sha256": "<hash al șirului v3 original>", "bytes": 2236 },
-  "data": "<șirul v3 original, copiat ca text, caracter cu caracter>"
+  "dataSha256": "<hash al câmpului data>",
+  "data": "<șirul salvării>"
 }
 ```
 
-- **`data` este un șir de text, nu un obiect.** Copia v3 este astfel păstrată **octet cu octet**, nu doar „echivalentă”: nu se trece prin `JSON.parse`/`JSON.stringify` la migrare.
-- **Hash-ul** stă în `source.sha256` (SHA-256 în hexazecimal, calculat pe octeții UTF-8 ai șirului). Se calculează cu o implementare SHA-256 sincronă, în JavaScript, inclusă în joc: funcționează identic pe `https`, `http` și `file://`, unde `crypto.subtle` poate lipsi. Implementarea se verifică în teste față de vectorii oficiali SHA-256 și față de `node:crypto`.
-- După migrare, la fiecare salvare jocul scrie în `veltharis-save` același plic, cu `data` = `JSON.stringify(Game.G)` actualizat; `source` rămâne cel de la migrare (dovada originii).
-- Mărime: plicul are ~200 de octeți peste salvare (fixture-urile reale au 1,4–2,3 kB), deci cele două chei încap fără grijă în limita de ~5 MB a `localStorage`.
+- La migrare, `data` este **șirul v3 original, copiat caracter cu caracter** (nu trece prin `JSON.parse`/`JSON.stringify`), deci copia e octet cu octet.
+- `source.sha256` = SHA-256 al șirului v3 original (dovada originii; nu se mai schimbă). `dataSha256` = SHA-256 al câmpului `data`, recalculat la fiecare salvare și **verificat la fiecare citire**.
+- SHA-256 se calculează pe octeții UTF-8 ai șirului, cu o implementare sincronă în JavaScript (`VSAVE.sha256`). Codificarea UTF-8 e identică cu `TextEncoder`/`Buffer`: caracterele din afara BMP se codifică pe 4 octeți, iar surogatele izolate devin U+FFFD. Testată cu vectorii oficiali și față de `node:crypto`.
+- Un joc nou (fără v3) scrie plicul fără `migratedFrom`/`source`, cu `createdAt`.
+- Chei folosite: `veltharis-save` (salvarea), `veltharis-save-before-rollback` (copia dinaintea revenirii), `veltharis-rollback` (marcajul revenirii), `veltharis-save-quarantine` (copia unei salvări VELTHARIS invalide, păstrată înainte de orice suprascriere). Cheia `morvan-save-v3` e doar citită: modulul refuză prin construcție să o scrie sau să o șteargă.
 
-## 5. Migrarea pas cu pas și verificarea integrității
+## 5. Pornirea, migrarea și întreruperile
 
-La pornire, `SaveManager`:
+La pornire, `SaveManager.boot()`:
 
-1. Dacă `veltharis-save` există și e **valid** (JSON corect, `schema: 4`, `data` e șir, `JSON.parse(data)` are `v: 3` și câmpurile din secțiunea 2) → jocul îl folosește. Gata.
-2. Dacă `veltharis-save` există dar e invalid → e tratat ca migrare neterminată: se șterge **doar** `veltharis-save` și se continuă cu pasul 3. Problema se înregistrează pentru QA.
-3. Dacă `morvan-save-v3` există → **migrare**:
-   1. `src = localStorage.getItem('morvan-save-v3')` (doar citire).
-   2. Validare: `JSON.parse(src)` reușește, `v === 3`, câmpurile obligatorii există. Dacă nu: migrarea nu se face, nu se scrie nimic, jocul afișează un mesaj și nu suprascrie nicio cheie; problema se înregistrează pentru QA.
-   3. `hash = sha256(src)`; se construiește plicul cu `data = src`.
-   4. Un singur `setItem('veltharis-save', plic)` (o scriere `localStorage` e atomică: fie apare toată, fie deloc).
-   5. **Verificarea copiei:** se citește înapoi `veltharis-save` și se cere: `envelope.data === src` (comparare de șiruri, caracter cu caracter), `sha256(envelope.data) === envelope.source.sha256`, iar `morvan-save-v3` citit din nou e tot identic cu `src`. Dacă oricare eșuează: se șterge `veltharis-save`, jocul continuă pe v3 doar în citire și afișează un mesaj.
-4. Altfel → joc nou, scris direct în `veltharis-save` (fără `source`).
+1. Dacă există marcajul `veltharis-rollback` → stare **alegere** (secțiunea 6). Nu se scrie nimic.
+2. Dacă `veltharis-save` e valid (JSON, `schema: 4`, `dataSha256` corect, date de joc valide, sursă completă) → stare **activă**. Dacă `morvan-save-v3` s-a schimbat de la migrare (hash diferit de `source.sha256`), se înregistrează pentru QA și se arată în Setări; nu se combină și nu se suprascrie nimic.
+3. Altfel, dacă `morvan-save-v3` există și e valid → **migrare**:
+   1. citește v3 (doar citire) și îl validează;
+   2. dacă există un `veltharis-save` invalid, îl copiază întâi, verificat, în `veltharis-save-quarantine` (nu se șterge niciodată fără copie);
+   3. scrie plicul printr-un singur `setItem` (atomic);
+   4. îl citește înapoi și cere: plic valid, `data === v3` caracter cu caracter, `sha256(data) === source.sha256`, `morvan-save-v3` neschimbat. Dacă nu trece, jocul rulează din v3 **fără să salveze** și afișează un mesaj.
+4. Dacă `morvan-save-v3` există dar e invalid → stare **blocată**; nu se scrie nimic.
+5. Altfel → joc nou, scris direct ca v4 (o salvare v4 invalidă existentă e pusă întâi în carantină).
 
-**Dacă browserul se închide în timpul migrării:**
+**Salvările obișnuite** (la `commit` și la 10 s) rescriu doar `veltharis-save`. Înainte de fiecare scriere, modulul verifică două lucruri:
+- dacă există marcajul de revenire, nu mai scrie;
+- dacă salvarea de pe disc nu e cea scrisă ultima dată de această filă (altă filă a salvat), nu mai scrie.
 
-| Momentul închiderii | Ce găsește jocul la pornirea următoare | Ce face |
-| --- | --- | --- |
-| înainte de pasul 4 | doar `morvan-save-v3` | reia migrarea de la început |
-| în timpul pasului 4 | doar `morvan-save-v3` (scrierea nu s-a făcut) sau plicul complet | reia migrarea sau folosește plicul, după verificarea de la punctul 1 |
-| după pasul 4, înainte de verificare | plicul complet | îl verifică la punctul 1 (inclusiv hash-ul); dacă nu trece, îl șterge și reia migrarea |
+Ca să nu se piardă progres, fila care nu mai poate salva îi spune jucătorului să reîncarce pagina.
 
-În toate cazurile, `morvan-save-v3` nu a fost atinsă, deci progresul nu se poate pierde.
+**Întreruperi la migrare** (închiderea browserului înainte sau după fiecare scriere): la pornirea următoare, fie plicul lipsește (migrarea se reia), fie e complet și verificat. `morvan-save-v3` nu e atinsă în niciun caz. Dovezi: `client/test/unit/saves-v4.test.js` și `docs/verification/saves-v4-evidence.result.json`.
 
-**O filă veche deschisă în paralel:** o versiune veche a jocului poate continua să scrie în `morvan-save-v3` după migrare. Jocul nou nu combină cele două: folosește `veltharis-save`, iar dacă hash-ul curent al `morvan-save-v3` diferă de `source.sha256`, înregistrează asta pentru QA și arată în Setări că există o salvare veche mai nouă, disponibilă prin revenire (secțiunea 6). Nu alege automat și nu suprascrie nimic.
+## 6. Revenirea la salvarea veche (reversibilă) și întoarcerea la VELTHARIS
 
-## 6. Restaurarea vechii salvări
+Cerința proprietarului: revenirea nu are voie să însemne pierderea progresului VELTHARIS, iar întoarcerea trebuie să restaureze exact salvarea v4 de dinainte.
 
-- În Setări: butonul **„Revino la salvarea dinaintea migrării”**, cu confirmare în doi pași. E disponibil doar cât timp `morvan-save-v3` există și trece validarea.
-- **Avertisment afișat înainte de confirmare:** progresul făcut după migrare se pierde, pentru că se reia salvarea veche exact cum era.
-- Pași:
-  1. se copiază plicul curent în `veltharis-save-before-rollback` (copie de siguranță; o singură copie, suprascrisă la o nouă revenire);
-  2. se șterge `veltharis-save`;
-  3. pagina se reîncarcă; la pornire nu există `veltharis-save`, deci se face o migrare nouă din `morvan-save-v3`.
-- Rezultat: jucătorul continuă în versiunea VELTHARIS a jocului, cu progresul exact din `morvan-save-v3`. Revenirea înseamnă „înapoi la progresul vechi”, nu „înapoi la versiunea veche a jocului”.
-- Dacă revenirea e întreruptă după pasul 1, `veltharis-save` încă există și jocul pornește normal pe el; butonul poate fi apăsat din nou.
-- `morvan-save-v3` nu e atinsă de revenire.
+**Revenirea** (Setări → „Revino…”, apoi „Confirm revenirea”; doi pași):
+
+1. Dacă revenirea e deja activă, nu face nimic (cererile repetate nu schimbă nimic și nu înlocuiesc copia).
+2. Cere un `morvan-save-v3` valid (altfel nu există la ce reveni) și un `veltharis-save` valid. Jocul salvează întâi starea curentă.
+3. Scrie `veltharis-save-before-rollback` = `{kind, schema:1, createdAt, sha256, bytes, envelope: <șirul v4 exact>}`.
+4. Îl citește înapoi și cere: format valid, `sha256(envelope)` corect, lungime corectă, `envelope` identic cu `veltharis-save`, iar `veltharis-save` neschimbat între timp. **Abia după această verificare** continuă.
+5. Scrie marcajul `veltharis-rollback` = `{at, backupSha256}`. Dacă `veltharis-save` s-a schimbat între timp (o altă filă a salvat), șterge marcajul și anulează: progresul acelei file nu se pierde.
+6. `veltharis-save` **nu se șterge**: progresul există de două ori (salvarea și copia). `morvan-save-v3` nu e atinsă și rămâne sursa versiunii vechi.
+
+Versiunea veche a jocului (care citește doar `morvan-save-v3`) încarcă progresul original. Verificat cu codul real din `main`.
+
+**Versiunea nouă, după revenire:** pornește pe ecranul „Alege progresul”, fără să scrie nimic.
+- **Restaurează progresul VELTHARIS:** folosește copia verificată, care trebuie să aibă hash-ul din marcaj. Dacă copia e deteriorată, folosește `veltharis-save` păstrat, dacă hash-ul lui corespunde. Scrie exact acel șir în `veltharis-save`, îl verifică prin citire înapoi, apoi șterge marcajul. Rezultatul e identic octet cu octet cu salvarea dinaintea revenirii.
+- **Continuă cu progresul din versiunea veche** (cere o a doua apăsare): migrează `morvan-save-v3` curent. Copia VELTHARIS rămâne păstrată și validă.
+- Copia **nu se șterge singură**, nici după întoarcere. Se poate șterge doar din Setări, în doi pași, și doar dacă revenirea nu e activă și copia nu e singura salvare VELTHARIS validă.
+
+**Cazuri de eroare.** În toate rămâne cel puțin o copie validă a progresului; verificat prin teste.
+
+| Situație | Ce se întâmplă |
+| --- | --- |
+| copia nu poate fi scrisă (ex. lipsă de spațiu) | revenirea se oprește; nu se schimbă nimic |
+| copia e scrisă incomplet | respinsă la verificare; revenirea se oprește; reîncercarea reușește |
+| hash-ul copiei nu corespunde | întoarcerea folosește `veltharis-save` păstrat, dacă hash-ul lui corespunde; dacă nici el nu e valid, refuză și nu inventează nimic (`morvan-save-v3` rămâne valid) |
+| browserul se închide în timpul revenirii (oricare scriere) | la repornire fie revenirea nu s-a făcut (salvarea intactă), fie e completă (copie verificată și salvare păstrate) |
+| browserul se închide în timpul întoarcerii (oricare scriere) | marcajul rămâne până la sfârșit, deci întoarcerea se reia; rezultatul e exact |
+| file paralele: o filă nouă | după revenire nu mai poate salva; o scriere între copie și marcaj anulează revenirea |
+| file paralele: o filă veche (v3) | modificările ei rămân în `morvan-save-v3`; copia nu e afectată |
+| revenire repetată | nu schimbă nimic și nu înlocuiește copia |
+
+**Cerință de găzduire.** `localStorage` e separat pe fiecare origine (domeniu și protocol). Versiunea veche și cea nouă trebuie servite de pe aceeași origine (de exemplu `phoenixfe.ro/` și `phoenixfe.ro/v3/`), altfel nu văd aceleași salvări.
 
 ## 7. Catalogul de obiecte: texte salvate și afișare
 
